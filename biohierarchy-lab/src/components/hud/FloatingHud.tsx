@@ -4,6 +4,7 @@ import {
   Award,
   BookOpen,
   Circle,
+  Compass,
   Columns2,
   Eye,
   EyeOff,
@@ -13,6 +14,7 @@ import {
   Microscope,
   Minimize,
   RotateCcw,
+  Target,
   User,
 } from 'lucide-react';
 import { useLab } from '../../store/LabContext';
@@ -37,6 +39,8 @@ export const FloatingHud: React.FC = () => {
     openGlossary,
     resetCamera,
     setReportOpen,
+    labMode,
+    setLabMode,
   } = useLab();
 
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -166,6 +170,38 @@ export const FloatingHud: React.FC = () => {
         data-no-pan="true"
         className="pointer-events-auto fixed top-16 sm:top-5 right-4 sm:right-5 flex flex-wrap items-center justify-end gap-1.5"
       >
+        {/* Lab mode: Jelajah (guided, analogies shown) vs Misi (challenge, hints only after 2 wrong tries) */}
+        <div role="radiogroup" aria-label="Mode Lab" className="frosted-hud rounded-full p-1 flex items-center gap-0.5">
+          {(
+            [
+              { id: 'explore', label: 'Jelajah', title: 'Mode Jelajah: analogi & panduan ditampilkan', icon: <Compass className="w-3.5 h-3.5" /> },
+              { id: 'mission', label: 'Misi', title: 'Mode Misi: tantangan tanpa panduan, petunjuk muncul setelah 2× salah', icon: <Target className="w-3.5 h-3.5" /> },
+            ] as const
+          ).map((m) => {
+            const active = labMode === m.id;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => setLabMode(m.id)}
+                title={m.title}
+                className={`px-2.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                  active
+                    ? m.id === 'mission'
+                      ? 'bg-amber-500 text-white shadow-sm'
+                      : 'bg-emerald-600 text-white shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-900/5'
+                }`}
+              >
+                {m.icon}
+                <span className="hidden sm:inline">{m.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
         {/* Digital Lab Report Button */}
         <button
           type="button"

@@ -21,17 +21,24 @@ import {
 } from 'lucide-react';
 import {
   computeEyeOptics,
+  computeMagnifier,
   computeMirrorOrLens,
+  LUP_FOCAL_CM,
+  magnifierMaxAccommodationObjectCm,
+  NEAR_POINT_CM,
   computePeriscopeStatus,
   computeRefraction,
   MEDIUM_PRESETS,
-  type CorrectionLensType,
   type EyeCondition,
   type InstrumentId,
   type ModuleId,
   type OpticsComponentType,
 } from '../../physics/opticsEngine';
 import { useOptics, type CameraPreset } from '../../store/OpticsContext';
+import { EyeCorrectionPanel } from './EyeCorrectionPanel';
+import { FreeBenchPanel } from './FreeBenchPanel';
+import { ScreenPanel } from './ScreenPanel';
+import { useBench, useSingleOptic } from '../three/rayLabDerived';
 
 const MODULE_TABS: { id: ModuleId; label: string; icon: React.ReactNode }[] = [
   { id: 'bench', label: 'Sifat & Bias', icon: <Sun className="w-3.5 h-3.5" /> },
@@ -39,6 +46,14 @@ const MODULE_TABS: { id: ModuleId; label: string; icon: React.ReactNode }[] = [
   { id: 'eye', label: 'Mata', icon: <ScanEye className="w-3.5 h-3.5" /> },
   { id: 'instruments', label: 'Alat Optik', icon: <Telescope className="w-3.5 h-3.5" /> },
 ];
+
+const OPTIC_LABELS: Record<OpticsComponentType, string> = {
+  plane_mirror: 'Cermin Datar',
+  concave_mirror: 'Cermin Cekung',
+  convex_mirror: 'Cermin Cembung',
+  convex_lens: 'Lensa Cembung',
+  concave_lens: 'Lensa Cekung',
+};
 
 const CAMERA_PRESETS: { id: CameraPreset; label: string }[] = [
   { id: 'iso', label: 'Isometrik 3D' },
@@ -94,6 +109,13 @@ export const OpticsHud: React.FC = () => {
     setShowPrincipalRays,
     showVirtualExtensions,
     setShowVirtualExtensions,
+    rayLabMode,
+    setRayLabMode,
+    screenEnabled,
+    screenDistanceCm,
+    setScreenDistanceCm,
+    benchObjectXCm,
+    benchScreenXCm,
     // Module 3
     eyeCondition,
     setEyeCondition,
@@ -102,9 +124,8 @@ export const OpticsHud: React.FC = () => {
     eyeLightIntensity,
     setEyeLightIntensity,
     eyeCorrectionType,
-    setEyeCorrectionType,
     eyeCorrectionDiopter,
-    setEyeCorrectionDiopter,
+    eyePatient,
     // Module 4
     instrumentId,
     setInstrumentId,
@@ -112,8 +133,6 @@ export const OpticsHud: React.FC = () => {
     setCameraFocusPos,
     cameraAperture,
     setCameraAperture,
-    lupAccommodated,
-    setLupAccommodated,
     lupObjectCm,
     setLupObjectCm,
     microscopeShift,
@@ -169,9 +188,13 @@ export const OpticsHud: React.FC = () => {
         lightIntensity: eyeLightIntensity,
         correctionDiopter: eyeCorrectionDiopter,
         correctionType: eyeCorrectionType,
+        patient: eyePatient,
       }),
-    [eyeCondition, eyeObjectMode, eyeLightIntensity, eyeCorrectionDiopter, eyeCorrectionType]
+    [eyeCondition, eyeObjectMode, eyeLightIntensity, eyeCorrectionDiopter, eyeCorrectionType, eyePatient]
   );
+
+  const single = useSingleOptic();
+  const bench = useBench();
 
   const periscopeRes = useMemo(
     () => computePeriscopeStatus(periscopeAngle1, periscopeAngle2),
@@ -200,13 +223,57 @@ export const OpticsHud: React.FC = () => {
       return;
     }
 
+    if (activeModule === 'raylab' && rayLabMode === 'bench') {
+      const sys = bench.system;
+      const fin = sys.finalImage;
+      const lensText = sys.activeLenses
+        .map((l) => `${l.kind === 'convex' ? '+' : '−'}${l.focalCm} cm @${l.xCm} cm`)
+        .join('; ');
+      const onScreen = screenEnabled && bench.capture.status === 'tajam';
+      const last = sys.activeLenses[sys.activeLenses.length - 1];
+      // A single lens gives a (s, s') point for the 1/s–1/s' graph.
+      const data =
+        sys.activeLenses.length === 1 && last
+          ? {
+              optic: last.kind === 'convex' ? 'Lensa Cembung' : 'Lensa Cekung',
+              focalCm: last.focalCm,
+              sCm: last.xCm - benchObjectXCm,
+              sPrimeCm: onScreen ? benchScreenXCm - last.xCm : fin && !fin.isInfinity ? Number((fin.xCm - last.xCm).toFixed(2)) : null,
+              fromScreen: onScreen,
+            }
+          : undefined;
+      addLog(
+        'Modul 2 — Bangku Optik Bebas',
+        `Benda @${benchObjectXCm} cm; lensa: ${lensText || '—'}`,
+        !fin
+          ? 'Tidak ada lensa yang dilalui cahaya'
+          : fin.isInfinity
+            ? 'Bayangan akhir di tak terhingga'
+            : `Bayangan akhir @${fin.xCm.toFixed(1)} cm, M = ${bench.system.magnification.toFixed(2)}× (${fin.isReal ? 'nyata' : 'maya'})${onScreen ? ' — tajam di layar' : ''}`,
+        data
+      );
+      return;
+    }
+
     if (activeModule === 'raylab') {
+      const onScreen = screenEnabled && single.capture.status === 'tajam';
+      const opticLabel = OPTIC_LABELS[opticsType];
       addLog(
         'Modul 2 — Cermin & Lensa',
-        `${opticsType} (f=${focalLengthCm}cm, s=${objectDistanceCm}cm)`,
-        mirrorLensRes.isInfinity
+        `${opticLabel} (f=${focalLengthCm}cm, s=${objectDistanceCm}cm)`,
+        (mirrorLensRes.isInfinity
           ? 'Bayangan di Tak Terhingga'
-          : `s' = ${mirrorLensRes.imageDistanceCm}cm, M = ${mirrorLensRes.magnification}× (${mirrorLensRes.properties.join(', ')})`
+          : `s' = ${mirrorLensRes.imageDistanceCm}cm, M = ${mirrorLensRes.magnification}× (${mirrorLensRes.properties.join(', ')})`) +
+          (onScreen ? ` — layar tajam di ${screenDistanceCm} cm` : ''),
+        opticsType === 'plane_mirror'
+          ? undefined
+          : {
+              optic: opticLabel,
+              focalCm: focalLengthCm,
+              sCm: objectDistanceCm,
+              sPrimeCm: onScreen ? screenDistanceCm : mirrorLensRes.imageDistanceCm,
+              fromScreen: onScreen,
+            }
       );
       return;
     }
@@ -214,7 +281,7 @@ export const OpticsHud: React.FC = () => {
     if (activeModule === 'eye') {
       addLog(
         'Modul 3 — Lab Mata',
-        `Kondisi: ${eyeCondition} (${eyeObjectMode})`,
+        `Kondisi: ${eyeCondition} (${eyeObjectMode}), PP=${eyePatient.nearPointCm} cm, PR=${Number.isFinite(eyePatient.farPointCm) ? `${eyePatient.farPointCm} cm` : '∞'}`,
         `Lensa: ${eyeCorrectionType} (${eyeCorrectionDiopter} D) → ${eyeRes.isSharp ? 'Tajam di Retina' : eyeRes.statusText}`
       );
       return;
@@ -296,6 +363,28 @@ export const OpticsHud: React.FC = () => {
         )}
 
         {activeModule === 'raylab' && (
+          <div className="frosted-hud rounded-full p-1 flex items-center gap-0.5">
+            {(
+              [
+                ['single', 'Satu Komponen'],
+                ['bench', 'Bangku Optik Bebas'],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setRayLabMode(id)}
+                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer ${
+                  rayLabMode === id ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-900/5'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {activeModule === 'raylab' && rayLabMode === 'single' && (
           <div className="frosted-hud rounded-full p-1 flex flex-wrap items-center gap-0.5">
             {(
               [
@@ -659,7 +748,9 @@ export const OpticsHud: React.FC = () => {
               )}
 
               {/* MODULE 2 CONTROLS */}
-              {activeModule === 'raylab' && (
+              {activeModule === 'raylab' && rayLabMode === 'bench' && <FreeBenchPanel />}
+
+              {activeModule === 'raylab' && rayLabMode === 'single' && (
                 <div className="space-y-3">
                   <p className="text-[11px] text-slate-500">
                     Geser slider di bawah atau <strong>seret langsung lilin 3D</strong> di meja optik!
@@ -748,6 +839,19 @@ export const OpticsHud: React.FC = () => {
                       ))}
                     </div>
                   </div>
+
+                  <ScreenPanel
+                    capture={single.capture}
+                    picture={single.picture}
+                    shape={single.shape}
+                    value={screenDistanceCm}
+                    min={2}
+                    max={45}
+                    onChange={setScreenDistanceCm}
+                    valueLabel={`Jarak layar dari ${mirrorLensRes.isMirror ? 'cermin' : 'lensa'}`}
+                    measuredSPrimeCm={screenDistanceCm}
+                    opticName={mirrorLensRes.isMirror ? 'cermin' : 'lensa'}
+                  />
                 </div>
               )}
 
@@ -816,60 +920,7 @@ export const OpticsHud: React.FC = () => {
                     />
                   </label>
 
-                  <label className="block space-y-1">
-                    <span className="font-bold text-slate-700">Lensa Kacamata Koreksi</span>
-                    <select
-                      value={eyeCorrectionType}
-                      onChange={(e) => {
-                        const t = e.target.value as CorrectionLensType;
-                        setEyeCorrectionType(t);
-                        if (t === 'concave') setEyeCorrectionDiopter(-2.5);
-                        else if (t === 'convex') setEyeCorrectionDiopter(2.5);
-                        else if (t === 'bifocal') setEyeCorrectionDiopter(2.25);
-                        else if (t === 'cylindrical') setEyeCorrectionDiopter(-0.3);
-                        else setEyeCorrectionDiopter(0);
-                      }}
-                      className="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white font-semibold"
-                    >
-                      <option value="none">Tanpa Lensa</option>
-                      <option value="concave">Lensa Cekung (- / Negatif)</option>
-                      <option value="convex">Lensa Cembung (+ / Positif)</option>
-                      <option value="bifocal">Lensa Rangkap (Bifokal)</option>
-                      <option value="cylindrical">Lensa Silinder</option>
-                    </select>
-                  </label>
-
-                  {eyeCorrectionType !== 'none' && (
-                    <label className="block space-y-1">
-                      <div className="flex justify-between font-semibold">
-                        <span>Kekuatan Lensa (Dioptri)</span>
-                        <span className="font-mono-tech font-bold text-sky-700">
-                          {eyeCorrectionDiopter > 0 ? '+' : ''}
-                          {eyeCorrectionDiopter.toFixed(2)} D
-                        </span>
-                      </div>
-                      <input
-                        type="range"
-                        min={-4.5}
-                        max={4.5}
-                        step={0.25}
-                        value={eyeCorrectionDiopter}
-                        onChange={(e) => setEyeCorrectionDiopter(Number(e.target.value))}
-                        className="w-full accent-sky-600 cursor-pointer"
-                      />
-                    </label>
-                  )}
-
-                  <div
-                    className={`rounded-xl p-2.5 border text-[11px] space-y-1 ${
-                      eyeRes.isSharp
-                        ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
-                        : 'bg-rose-50 border-rose-200 text-rose-900'
-                    }`}
-                  >
-                    <div className="font-bold">{eyeRes.statusText}</div>
-                    <div className="text-slate-600">{eyeRes.recommendedFix}</div>
-                  </div>
+                  <EyeCorrectionPanel eyeRes={eyeRes} />
                 </div>
               )}
 
@@ -918,49 +969,71 @@ export const OpticsHud: React.FC = () => {
 
                   {instrumentId === 'lup' && (
                     <>
-                      <div className="grid grid-cols-2 gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => setLupAccommodated(true)}
-                          className={`py-1.5 rounded-xl font-bold border text-[11px] cursor-pointer ${
-                            lupAccommodated
-                              ? 'bg-sky-600 text-white border-sky-600'
-                              : 'bg-white text-slate-700 border-slate-200'
-                          }`}
-                        >
-                          Akomodasi Maks
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setLupAccommodated(false)}
-                          className={`py-1.5 rounded-xl font-bold border text-[11px] cursor-pointer ${
-                            !lupAccommodated
-                              ? 'bg-sky-600 text-white border-sky-600'
-                              : 'bg-white text-slate-700 border-slate-200'
-                          }`}
-                        >
-                          Tak Berakomodasi
-                        </button>
-                      </div>
-                      <label className="block space-y-1">
-                        <div className="flex justify-between font-semibold">
-                          <span>Jarak Benda (s &lt; f=12cm)</span>
-                          <span className="font-mono-tech">{lupObjectCm} cm</span>
-                        </div>
-                        <input
-                          type="range"
-                          min={3}
-                          max={11}
-                          value={lupObjectCm}
-                          onChange={(e) => setLupObjectCm(Number(e.target.value))}
-                          className="w-full accent-sky-600 cursor-pointer"
-                        />
-                      </label>
-                      <div className="rounded-xl bg-sky-50 border border-sky-200 p-2.5 font-mono-tech text-[11px] text-sky-900">
-                        Perbesaran (M) ={' '}
-                        {(lupAccommodated ? 12 / lupObjectCm + 1 : 12 / lupObjectCm).toFixed(2)}×
-                        (Maya, Tegak, Diperbesar)
-                      </div>
+                      {(() => {
+                        const lup = computeMagnifier(lupObjectCm);
+                        const sMax = magnifierMaxAccommodationObjectCm();
+                        const modeBtn = (active: boolean) =>
+                          `py-1.5 rounded-xl font-bold border text-[11px] cursor-pointer ${
+                            active ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200'
+                          }`;
+                        const modeText: Record<typeof lup.mode, string> = {
+                          'akomodasi-maks': `Akomodasi maksimum: bayangan tepat di titik dekat (${NEAR_POINT_CM} cm).`,
+                          'tak-berakomodasi': 'Tak berakomodasi: benda di titik fokus, bayangan di tak hingga.',
+                          berakomodasi: `Berakomodasi sebagian: bayangan di antara titik dekat dan tak hingga.`,
+                          'terlalu-dekat': `Bayangan lebih dekat dari titik dekat (${NEAR_POINT_CM} cm), mata tidak dapat melihatnya dengan jelas.`,
+                        };
+                        return (
+                          <>
+                            <div className="grid grid-cols-2 gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => setLupObjectCm(sMax)}
+                                className={modeBtn(lup.mode === 'akomodasi-maks')}
+                              >
+                                Akomodasi Maks
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setLupObjectCm(LUP_FOCAL_CM)}
+                                className={modeBtn(lup.mode === 'tak-berakomodasi')}
+                              >
+                                Tak Berakomodasi
+                              </button>
+                            </div>
+                            <label className="block space-y-1">
+                              <div className="flex justify-between font-semibold">
+                                <span>Jarak Benda (s ≤ f = {LUP_FOCAL_CM} cm)</span>
+                                <span className="font-mono-tech">{lupObjectCm.toFixed(1)} cm</span>
+                              </div>
+                              <input
+                                type="range"
+                                min={3}
+                                max={LUP_FOCAL_CM}
+                                step={0.1}
+                                value={lupObjectCm}
+                                onChange={(e) => setLupObjectCm(Number(e.target.value))}
+                                className="w-full accent-sky-600 cursor-pointer"
+                              />
+                            </label>
+                            <div className="rounded-xl bg-sky-50 border border-sky-200 p-2.5 font-mono-tech text-[11px] text-sky-900 space-y-1">
+                              <div>
+                                {lup.mode === 'tak-berakomodasi'
+                                  ? `M = Sn/f = ${NEAR_POINT_CM}/${LUP_FOCAL_CM}`
+                                  : lup.mode === 'akomodasi-maks'
+                                    ? `M = Sn/f + 1 = ${NEAR_POINT_CM}/${LUP_FOCAL_CM} + 1`
+                                    : `M = Sn/s = ${NEAR_POINT_CM}/${lupObjectCm.toFixed(1)}`}{' '}
+                                = {lup.angularMagnification.toFixed(2)}×
+                              </div>
+                              <div>
+                                s&apos; ={' '}
+                                {Number.isFinite(lup.imageDistanceCm) ? `${lup.imageDistanceCm.toFixed(1)} cm` : '−∞'}{' '}
+                                (Maya, Tegak, Diperbesar)
+                              </div>
+                              <div className="font-sans text-[10.5px] text-sky-800">{modeText[lup.mode]}</div>
+                            </div>
+                          </>
+                        );
+                      })()}
                     </>
                   )}
 

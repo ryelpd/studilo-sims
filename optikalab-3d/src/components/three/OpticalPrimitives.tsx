@@ -1,7 +1,77 @@
-import React, { useMemo, useRef } from 'react';
-import { useFrame, useLoader } from '@react-three/fiber';
+import React, { useEffect, useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
 import { Billboard, Line, Text } from '@react-three/drei';
 import * as THREE from 'three';
+import { getBrushedMetalMaps } from './pbr/textures';
+
+// ---------------------------------------------------------------------------
+// Shared PBR material presets
+// ---------------------------------------------------------------------------
+
+/** Top of the optical rail as rendered by the scenes (rail y = -1.95, half-height 0.11). */
+export const RAIL_TOP_Y = -1.84;
+
+export const ANODIZED_BLACK = { color: '#1d2025', metalness: 0.72, roughness: 0.42 } as const;
+const STAINLESS = { color: '#c9ced4', metalness: 1, roughness: 0.28 } as const;
+
+/** HDR colour (values > 1) so the bloom pass picks it up as a light source. */
+function useHdrColor(color: string, intensity: number) {
+  return useMemo(() => new THREE.Color(color).multiplyScalar(intensity), [color, intensity]);
+}
+
+/** Dispose a geometry created in useMemo once it is replaced or unmounted. */
+function useDisposable<T extends { dispose: () => void }>(obj: T) {
+  useEffect(() => () => obj.dispose(), [obj]);
+  return obj;
+}
+
+// ---------------------------------------------------------------------------
+// Laboratory mounts: post + post-holder + rail carrier
+// ---------------------------------------------------------------------------
+
+interface PostMountProps {
+  /** Local y where the post meets the optic (bottom of the mount ring). */
+  topY: number;
+  /** Local y of the rail top. */
+  baseY?: number;
+}
+
+/** Stainless optical post in a black post-holder, clamped to a rail carrier. */
+export const PostMount3D: React.FC<PostMountProps> = ({ topY, baseY = RAIL_TOP_Y }) => {
+  const span = topY - baseY;
+  if (span <= 0.05) return null;
+  const carrierH = 0.12;
+  const holderH = Math.min(span * 0.55, 0.9);
+  const postBottom = baseY + carrierH;
+  return (
+    <group>
+      {/* Rail carrier */}
+      <mesh position={[0, baseY + carrierH / 2, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.55, carrierH, 0.95]} />
+        <meshStandardMaterial {...ANODIZED_BLACK} />
+      </mesh>
+      {/* Thumbscrew */}
+      <mesh position={[0, baseY + carrierH / 2, 0.55]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+        <cylinderGeometry args={[0.06, 0.06, 0.16, 16]} />
+        <meshStandardMaterial {...STAINLESS} />
+      </mesh>
+      {/* Post holder */}
+      <mesh position={[0, postBottom + holderH / 2, 0]} castShadow>
+        <cylinderGeometry args={[0.1, 0.1, holderH, 24]} />
+        <meshStandardMaterial {...ANODIZED_BLACK} />
+      </mesh>
+      {/* Stainless post */}
+      <mesh position={[0, (postBottom + topY) / 2, 0]} castShadow>
+        <cylinderGeometry args={[0.065, 0.065, topY - postBottom, 20]} />
+        <meshStandardMaterial {...STAINLESS} />
+      </mesh>
+    </group>
+  );
+};
+
+// ---------------------------------------------------------------------------
+// Light rays
+// ---------------------------------------------------------------------------
 
 interface RayBeam3DProps {
   start: [number, number, number];
@@ -16,7 +86,7 @@ export const RayBeam3D: React.FC<RayBeam3DProps> = ({
   start,
   end,
   color = '#ef4444',
-  radius = 0.032,
+  radius = 0.026,
   opacity = 0.95,
   animatePhoton = true,
 }) => {
@@ -32,7 +102,12 @@ export const RayBeam3D: React.FC<RayBeam3DProps> = ({
       q.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
     }
     return { mid: m, length: len, quaternion: q, startVec: s, endVec: e };
-  }, [start, end]);
+  }, [start[0], start[1], start[2], end[0], end[1], end[2]]);
+
+  // Laser core is emitted light: HDR so it blooms; the halo is a faint additive scatter.
+  const coreColor = useHdrColor(color, 3.2 * opacity);
+  const haloColor = useHdrColor(color, 1);
+  const photonColor = useHdrColor('#ffffff', 6);
 
   useFrame(({ clock }) => {
     if (!animatePhoton || !photonRef.current || length < 0.05) return;
@@ -44,33 +119,34 @@ export const RayBeam3D: React.FC<RayBeam3DProps> = ({
 
   return (
     <group>
-      {/* Core laser beam */}
       <mesh position={mid} quaternion={quaternion}>
-        <cylinderGeometry args={[radius, radius, length, 10]} />
-        <meshStandardMaterial
-          color={color}
-          emissive={color}
-          emissiveIntensity={1.6}
+        <cylinderGeometry args={[radius, radius, length, 10, 1, true]} />
+        <meshBasicMaterial color={coreColor} transparent={opacity < 1} opacity={Math.min(1, opacity + 0.05)} fog={false} />
+      </mesh>
+      <mesh position={mid} quaternion={quaternion}>
+        <cylinderGeometry args={[radius * 3, radius * 3, length, 12, 1, true]} />
+        <meshBasicMaterial
+          color={haloColor}
           transparent
-          opacity={opacity}
-          roughness={0.2}
+          opacity={opacity * 0.16}
+          depthWrite={false}
+          blending={THREE.AdditiveBlending}
+          fog={false}
         />
       </mesh>
-      {/* Soft outer glow halo */}
-      <mesh position={mid} quaternion={quaternion}>
-        <cylinderGeometry args={[radius * 2.1, radius * 2.1, length, 10]} />
-        <meshBasicMaterial color={color} transparent opacity={opacity * 0.22} depthWrite={false} />
-      </mesh>
-      {/* Traveling light pulse */}
       {animatePhoton && (
         <mesh ref={photonRef} position={start}>
-          <sphereGeometry args={[radius * 2.3, 12, 12]} />
-          <meshBasicMaterial color="#ffffff" />
+          <sphereGeometry args={[radius * 2.2, 12, 12]} />
+          <meshBasicMaterial color={photonColor} fog={false} />
         </mesh>
       )}
     </group>
   );
 };
+
+// ---------------------------------------------------------------------------
+// Virtual-ray extensions (dashed)
+// ---------------------------------------------------------------------------
 
 interface DashedRay3DProps {
   points: [number, number, number][];
@@ -100,13 +176,22 @@ export const DashedRay3D: React.FC<DashedRay3DProps> = ({
   );
 };
 
+// ---------------------------------------------------------------------------
+// Optical glass
+// ---------------------------------------------------------------------------
+
 interface GlassLens3DProps {
   variant: 'convex' | 'concave' | 'bifocal' | 'cylindrical';
   height?: number;
   thickness?: number;
   position?: [number, number, number];
   rotation?: [number, number, number];
+  /** Glass tint, used as the volume attenuation colour. */
   color?: string;
+  /** Stand the lens on a post + carrier down to the rail (only for upright lenses on the bench). */
+  mounted?: boolean;
+  /** No retaining ring (e.g. the crystalline lens inside the eye). */
+  bare?: boolean;
 }
 
 export const GlassLens3D: React.FC<GlassLens3DProps> = ({
@@ -116,166 +201,192 @@ export const GlassLens3D: React.FC<GlassLens3DProps> = ({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   color = '#7dd3fc',
+  mounted = false,
+  bare = false,
 }) => {
-  const geometry = useMemo(() => {
-    const halfH = height / 2;
-    const pts: THREE.Vector2[] = [];
-    const steps = 20;
+  const geometry = useDisposable(
+    useMemo(() => {
+      const halfH = height / 2;
+      const pts: THREE.Vector2[] = [];
+      const steps = 32;
+      // A real lens keeps a thin cylindrical edge so the mount ring has something to hold.
+      const edge = thickness * 0.08;
 
-    if (variant === 'convex' || variant === 'bifocal') {
-      // Lathe profile rotated around Y, then we'll rotate mesh around X so axis lies on X
-      for (let i = 0; i <= steps; i++) {
-        const t = i / steps;
-        const r = t * halfH;
-        const bulge = Math.sqrt(Math.max(0, 1 - t * t)) * thickness;
-        pts.push(new THREE.Vector2(r, bulge));
+      if (variant === 'convex' || variant === 'bifocal') {
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          pts.push(new THREE.Vector2(t * halfH, edge + Math.sqrt(Math.max(0, 1 - t * t)) * thickness));
+        }
+        for (let i = steps; i >= 0; i--) {
+          const t = i / steps;
+          pts.push(new THREE.Vector2(t * halfH, -(edge + Math.sqrt(Math.max(0, 1 - t * t)) * thickness)));
+        }
+        return new THREE.LatheGeometry(pts, 64);
       }
-      for (let i = steps; i >= 0; i--) {
-        const t = i / steps;
-        const r = t * halfH;
-        const bulge = -Math.sqrt(Math.max(0, 1 - t * t)) * thickness;
-        pts.push(new THREE.Vector2(r, bulge));
-      }
-      return new THREE.LatheGeometry(pts, 40);
-    }
 
-    if (variant === 'concave') {
-      const centerHalf = thickness * 0.25;
-      const edgeHalf = thickness * 0.95;
-      for (let i = 0; i <= steps; i++) {
-        const t = i / steps;
-        const r = t * halfH;
-        const y = centerHalf + t * t * (edgeHalf - centerHalf);
-        pts.push(new THREE.Vector2(r, y));
+      if (variant === 'concave') {
+        const centerHalf = thickness * 0.25;
+        const edgeHalf = thickness * 0.95;
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          pts.push(new THREE.Vector2(t * halfH, centerHalf + t * t * (edgeHalf - centerHalf)));
+        }
+        for (let i = steps; i >= 0; i--) {
+          const t = i / steps;
+          pts.push(new THREE.Vector2(t * halfH, -(centerHalf + t * t * (edgeHalf - centerHalf))));
+        }
+        return new THREE.LatheGeometry(pts, 64);
       }
-      for (let i = steps; i >= 0; i--) {
-        const t = i / steps;
-        const r = t * halfH;
-        const y = -(centerHalf + t * t * (edgeHalf - centerHalf));
-        pts.push(new THREE.Vector2(r, y));
-      }
-      return new THREE.LatheGeometry(pts, 40);
-    }
 
-    // Cylindrical extruded slab
-    const shape = new THREE.Shape();
-    shape.moveTo(-thickness * 0.4, -halfH);
-    shape.quadraticCurveTo(thickness * 0.65, 0, -thickness * 0.4, halfH);
-    shape.lineTo(-thickness * 0.85, halfH);
-    shape.lineTo(-thickness * 0.85, -halfH);
-    shape.closePath();
-    const geom = new THREE.ExtrudeGeometry(shape, {
-      depth: height * 0.65,
-      bevelEnabled: true,
-      bevelThickness: 0.04,
-      bevelSize: 0.04,
-    });
-    geom.center();
-    return geom;
-  }, [variant, height, thickness]);
+      // Cylindrical extruded slab
+      const shape = new THREE.Shape();
+      shape.moveTo(-thickness * 0.4, -halfH);
+      shape.quadraticCurveTo(thickness * 0.65, 0, -thickness * 0.4, halfH);
+      shape.lineTo(-thickness * 0.85, halfH);
+      shape.lineTo(-thickness * 0.85, -halfH);
+      shape.closePath();
+      const geom = new THREE.ExtrudeGeometry(shape, {
+        depth: height * 0.65,
+        bevelEnabled: true,
+        bevelThickness: 0.04,
+        bevelSize: 0.04,
+        curveSegments: 24,
+      });
+      geom.center();
+      return geom;
+    }, [variant, height, thickness])
+  );
 
-  const meshRot: [number, number, number] =
-    variant === 'cylindrical' ? [0, 0, 0] : [0, 0, Math.PI / 2];
+  // Crown glass: near-colourless, tint only builds up through the volume.
+  const attenuation = useMemo(() => new THREE.Color(color).lerp(new THREE.Color('#ffffff'), 0.45), [color]);
+
+  const meshRot: [number, number, number] = variant === 'cylindrical' ? [0, 0, 0] : [0, 0, Math.PI / 2];
+  const ringTube = Math.max(0.05, thickness * 0.16);
+  const ringRadius = height / 2 + ringTube * 0.4;
 
   return (
     <group position={position} rotation={rotation}>
       <mesh geometry={geometry} rotation={meshRot} castShadow>
         <meshPhysicalMaterial
-          color={color}
-          transparent
-          opacity={0.48}
-          roughness={0.08}
-          metalness={0.05}
-          transmission={0.55}
+          color="#ffffff"
+          transmission={1}
+          thickness={thickness * 2}
+          roughness={0.03}
+          metalness={0}
           ior={1.52}
-          clearcoat={1}
+          dispersion={0.6}
+          attenuationColor={attenuation}
+          attenuationDistance={2.2}
+          specularIntensity={1}
+          envMapIntensity={1.3}
           side={THREE.DoubleSide}
         />
       </mesh>
-      {/* Subtle lens rim ring */}
-      {variant !== 'cylindrical' && (
-        <mesh rotation={[0, Math.PI / 2, 0]}>
-          <torusGeometry args={[height / 2, 0.04, 12, 48]} />
-          <meshStandardMaterial color="#0284c7" metalness={0.55} roughness={0.35} />
+      {/* Black anodised retaining ring */}
+      {variant !== 'cylindrical' && !bare && (
+        <mesh rotation={[0, Math.PI / 2, 0]} castShadow>
+          <torusGeometry args={[ringRadius, ringTube, 16, 96]} />
+          <meshStandardMaterial {...ANODIZED_BLACK} />
         </mesh>
       )}
       {variant === 'bifocal' && (
         <mesh position={[0, -height * 0.22, 0]} rotation={[0, Math.PI / 2, 0]}>
-          <ringGeometry args={[0.1, height * 0.22, 24, 1, 0, Math.PI]} />
-          <meshBasicMaterial color="#0ea5e9" transparent opacity={0.35} side={THREE.DoubleSide} />
+          <ringGeometry args={[0.1, height * 0.22, 32, 1, 0, Math.PI]} />
+          <meshPhysicalMaterial
+            color="#e0f2fe"
+            transparent
+            opacity={0.25}
+            roughness={0.05}
+            side={THREE.DoubleSide}
+            depthWrite={false}
+          />
         </mesh>
       )}
+      {mounted && variant !== 'cylindrical' && <PostMount3D topY={-ringRadius - ringTube} />}
     </group>
   );
 };
+
+// ---------------------------------------------------------------------------
+// Mirrors
+// ---------------------------------------------------------------------------
 
 interface CurvedMirror3DProps {
   variant: 'plane' | 'concave' | 'convex';
   height?: number;
   position?: [number, number, number];
+  /** Stand the mirror on a post + carrier down to the rail. */
+  mounted?: boolean;
 }
 
 export const CurvedMirror3D: React.FC<CurvedMirror3DProps> = ({
   variant,
   height = 3.4,
   position = [0, 0, 0],
+  mounted = false,
 }) => {
   const { frontGeo, backGeo } = useMemo(() => {
     if (variant === 'plane') {
-      const f = new THREE.BoxGeometry(0.1, height, height * 0.85);
-      const b = new THREE.BoxGeometry(0.14, height + 0.14, height * 0.85 + 0.14);
+      const f = new THREE.BoxGeometry(0.06, height, height * 0.85);
+      f.translate(-0.04, 0, 0);
+      const b = new THREE.BoxGeometry(0.1, height + 0.12, height * 0.85 + 0.12);
+      b.translate(0.04, 0, 0);
       return { frontGeo: f, backGeo: b };
     }
+    // Cylinder axis is rotated onto Z so the mirror's cross-section is an arc in the XY plane.
+    // After rotateX(π/2) a cylinder vertex at angle θ lies at (r·sinθ, −r·cosθ).
+    //  - concave (centre of curvature at x = −R): arc around θ = +π/2, vertex at x = 0
+    //  - convex  (centre of curvature at x = +R): arc around θ = −π/2, vertex at x = 0
     const radius = 5.4;
     const arcAngle = 0.64;
-    const f = new THREE.CylinderGeometry(
-      radius,
-      radius,
-      height * 0.85,
-      36,
-      1,
-      true,
-      variant === 'concave' ? -arcAngle / 2 : Math.PI - arcAngle / 2,
-      arcAngle
-    );
-    const b = new THREE.CylinderGeometry(
-      radius + (variant === 'concave' ? 0.12 : -0.12),
-      radius + (variant === 'concave' ? 0.12 : -0.12),
-      height * 0.85 + 0.1,
-      36,
-      1,
-      true,
-      variant === 'concave' ? -arcAngle / 2 : Math.PI - arcAngle / 2,
-      arcAngle
-    );
-    return { frontGeo: f, backGeo: b };
+    const thetaMid = variant === 'concave' ? Math.PI / 2 : -Math.PI / 2;
+    const centreX = variant === 'concave' ? -radius : radius;
+    const backRadius = radius + (variant === 'concave' ? 0.12 : -0.12);
+    const build = (r: number, h: number) => {
+      const g = new THREE.CylinderGeometry(r, r, h, 64, 1, true, thetaMid - arcAngle / 2, arcAngle);
+      g.rotateX(Math.PI / 2);
+      g.translate(centreX, 0, 0);
+      return g;
+    };
+    return { frontGeo: build(radius, height * 0.85), backGeo: build(backRadius, height * 0.85 + 0.1) };
   }, [variant, height]);
 
-  const offsetX = variant === 'plane' ? 0 : variant === 'concave' ? -5.4 : 5.4;
-  const rotZ = variant === 'plane' ? 0 : Math.PI / 2;
+  useEffect(
+    () => () => {
+      frontGeo.dispose();
+      backGeo.dispose();
+    },
+    [frontGeo, backGeo]
+  );
+
+  const halfArc = variant === 'plane' ? height / 2 : 5.4 * Math.sin(0.32);
 
   return (
     <group position={position}>
-      <group
-        position={[offsetX, 0, 0]}
-        rotation={[variant === 'plane' ? 0 : Math.PI / 2, 0, rotZ]}
-      >
-        <mesh geometry={frontGeo} castShadow>
-          <meshStandardMaterial
-            color="#f8fafc"
-            metalness={0.96}
-            roughness={0.05}
-            envMapIntensity={1.6}
-            side={THREE.DoubleSide}
-          />
-        </mesh>
-        <mesh geometry={backGeo}>
-          <meshStandardMaterial color="#334155" metalness={0.5} roughness={0.6} side={THREE.DoubleSide} />
-        </mesh>
-      </group>
+      {/* Front-surface protected silver */}
+      <mesh geometry={frontGeo} castShadow>
+        <meshPhysicalMaterial
+          color="#f4f6f8"
+          metalness={1}
+          roughness={0.02}
+          envMapIntensity={1.5}
+          clearcoat={0.4}
+          clearcoatRoughness={0.05}
+          side={THREE.DoubleSide}
+        />
+      </mesh>
+      {/* Black anodised backing plate */}
+      <mesh geometry={backGeo} castShadow>
+        <meshStandardMaterial {...ANODIZED_BLACK} side={THREE.DoubleSide} />
+      </mesh>
+      {mounted && <PostMount3D topY={-halfArc - 0.06} />}
     </group>
   );
 };
+
+// ---------------------------------------------------------------------------
+// Optical rail
+// ---------------------------------------------------------------------------
 
 interface OpticalRail3DProps {
   length?: number;
@@ -283,7 +394,39 @@ interface OpticalRail3DProps {
   showRuler?: boolean;
   focalCm?: number;
   showFocalMarkers?: boolean;
+  /** Scene x of the ruler's zero; when omitted the labels show the distance from the centre. */
+  rulerZeroX?: number;
 }
+
+/** Engraved millimetre scale on the rail's front face: minor tick every 1 cm, major every 5 cm. */
+const RailScale: React.FC<{ length: number; z: number; y: number }> = ({ length, z, y }) => {
+  const ref = useRef<THREE.InstancedMesh>(null);
+  const ticks = useMemo(() => {
+    const arr: { x: number; major: boolean }[] = [];
+    const n = Math.floor(length / 2 / 0.2);
+    for (let i = -n; i <= n; i++) arr.push({ x: i * 0.2, major: i % 5 === 0 });
+    return arr;
+  }, [length]);
+
+  useEffect(() => {
+    const mesh = ref.current;
+    if (!mesh) return;
+    const m = new THREE.Matrix4();
+    ticks.forEach((t, i) => {
+      const h = t.major ? 0.085 : 0.045;
+      m.makeScale(1, h, 1).setPosition(t.x, y + 0.035 - h / 2, z);
+      mesh.setMatrixAt(i, m);
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+  }, [ticks, y, z]);
+
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, ticks.length]}>
+      <boxGeometry args={[0.012, 1, 0.004]} />
+      <meshStandardMaterial color="#e8eaed" roughness={0.6} metalness={0} />
+    </instancedMesh>
+  );
+};
 
 export const OpticalRail3D: React.FC<OpticalRail3DProps> = ({
   length = 17,
@@ -291,11 +434,9 @@ export const OpticalRail3D: React.FC<OpticalRail3DProps> = ({
   showRuler = false,
   focalCm = 15,
   showFocalMarkers = false,
+  rulerZeroX,
 }) => {
-  const metalTex = useLoader(THREE.TextureLoader, '/textures/optical-metal.webp');
-  metalTex.wrapS = metalTex.wrapT = THREE.RepeatWrapping;
-  metalTex.repeat.set(4, 1);
-
+  const brushed = useMemo(() => getBrushedMetalMaps([Math.max(1, length / 3), 1]), [length]);
   const fU = focalCm / 5;
 
   const ticks = useMemo(() => {
@@ -304,13 +445,40 @@ export const OpticalRail3D: React.FC<OpticalRail3DProps> = ({
     return arr;
   }, []);
 
+  // Profile: wide base (y-0.11 .. y+0.03) with a narrower dovetail ridge on top (.. y+0.11).
+  const baseH = 0.14;
+  const ridgeH = 0.08;
+  const baseW = 1.0;
+  const ridgeW = 0.46;
+
   return (
     <group>
-      {/* Brushed anodized rail */}
-      <mesh position={[0, y, 0]} receiveShadow>
-        <boxGeometry args={[length, 0.22, 1.1]} />
-        <meshStandardMaterial map={metalTex} metalness={0.45} roughness={0.45} />
+      <mesh position={[0, y - 0.11 + baseH / 2, 0]} castShadow receiveShadow>
+        <boxGeometry args={[length, baseH, baseW]} />
+        <meshStandardMaterial
+          {...ANODIZED_BLACK}
+          roughnessMap={brushed.roughnessMap}
+          normalMap={brushed.normalMap}
+          normalScale={new THREE.Vector2(0.25, 0.25)}
+        />
       </mesh>
+      <mesh position={[0, y + 0.03 + ridgeH / 2, 0]} castShadow receiveShadow>
+        <boxGeometry args={[length, ridgeH, ridgeW]} />
+        <meshStandardMaterial
+          {...ANODIZED_BLACK}
+          roughnessMap={brushed.roughnessMap}
+          normalMap={brushed.normalMap}
+          normalScale={new THREE.Vector2(0.25, 0.25)}
+        />
+      </mesh>
+      {/* End caps */}
+      {[-1, 1].map((side) => (
+        <mesh key={side} position={[(side * (length + 0.06)) / 2, y - 0.11 + baseH / 2 + 0.01, 0]} castShadow>
+          <boxGeometry args={[0.06, baseH + 0.04, baseW + 0.04]} />
+          <meshStandardMaterial color="#2b2f36" metalness={0.5} roughness={0.5} />
+        </mesh>
+      ))}
+      <RailScale length={length} z={baseW / 2 + 0.003} y={y - 0.11 + baseH / 2} />
 
       {/* Principal optical axis line */}
       <Line
@@ -318,7 +486,7 @@ export const OpticalRail3D: React.FC<OpticalRail3DProps> = ({
           [-length / 2, 0, 0],
           [length / 2, 0, 0],
         ]}
-        color="#94a3b8"
+        color="#64748b"
         lineWidth={1.2}
         dashed
         dashSize={0.25}
@@ -338,11 +506,11 @@ export const OpticalRail3D: React.FC<OpticalRail3DProps> = ({
             .map((m) => (
               <group key={m.label} position={[m.x, 0, 0]}>
                 <mesh>
-                  <sphereGeometry args={[0.09, 12, 12]} />
-                  <meshStandardMaterial color="#0f172a" />
+                  <sphereGeometry args={[0.08, 16, 16]} />
+                  <meshStandardMaterial color="#0f172a" metalness={0.3} roughness={0.4} />
                 </mesh>
                 <Billboard position={[0, -0.35, 0.1]}>
-                  <Text fontSize={0.28} color="#0f172a" anchorX="center" anchorY="middle">
+                  <Text fontSize={0.28} color="#0f172a" anchorX="center" anchorY="middle" outlineWidth={0.012} outlineColor="#ffffff">
                     {m.label}
                   </Text>
                 </Billboard>
@@ -353,16 +521,16 @@ export const OpticalRail3D: React.FC<OpticalRail3DProps> = ({
 
       {/* Optional 3D Ruler ticks (Alat Ukur) */}
       {showRuler && (
-        <group position={[0, y + 0.13, 0.56]}>
+        <group position={[0, y + 0.13, 0.62]}>
           {ticks.map((x) => (
             <group key={x} position={[x, 0, 0]}>
               <mesh>
                 <boxGeometry args={[0.03, 0.04, 0.14]} />
                 <meshBasicMaterial color="#0284c7" />
               </mesh>
-              <Billboard position={[0, 0.14, 0.1]}>
-                <Text fontSize={0.22} color="#0369a1" anchorX="center">
-                  {`${Math.abs(x * 5)}cm`}
+              <Billboard position={[0, -0.12, 0.42]}>
+                <Text fontSize={0.22} color="#0369a1" anchorX="center" outlineWidth={0.02} outlineColor="#ffffff">
+                  {`${rulerZeroX === undefined ? Math.abs(x * 5) : Math.round((x - rulerZeroX) * 5)}cm`}
                 </Text>
               </Billboard>
             </group>
@@ -438,12 +606,18 @@ export const Protractor3D: React.FC<Protractor3DProps> = ({
   );
 };
 
+// ---------------------------------------------------------------------------
+// Object candle / image
+// ---------------------------------------------------------------------------
+
 interface CandleOrArrow3DProps {
   x: number;
   heightU: number; // signed: negative if inverted
   isVirtual?: boolean;
   isObject?: boolean;
   label?: string;
+  /** Where the object's stand meets a surface (rail top by default). */
+  standBaseY?: number;
 }
 
 export const CandleOrArrow3D: React.FC<CandleOrArrow3DProps> = ({
@@ -452,53 +626,93 @@ export const CandleOrArrow3D: React.FC<CandleOrArrow3DProps> = ({
   isVirtual = false,
   isObject = false,
   label,
+  standBaseY = RAIL_TOP_Y,
 }) => {
-  const flameRef = useRef<THREE.Mesh>(null);
+  const flameRef = useRef<THREE.Group>(null);
   const absH = Math.max(0.25, Math.abs(heightU));
   const inverted = heightU < 0;
 
   useFrame(({ clock }) => {
-    if (flameRef.current) {
-      const s = 1 + Math.sin(clock.getElapsedTime() * 11) * 0.07;
-      flameRef.current.scale.set(1, s, 1);
-    }
+    if (!flameRef.current) return;
+    const t = clock.getElapsedTime();
+    const s = 1 + Math.sin(t * 11) * 0.06 + Math.sin(t * 23.7) * 0.03;
+    flameRef.current.scale.set(1 - (s - 1) * 0.5, s, 1 - (s - 1) * 0.5);
+    flameRef.current.rotation.z = Math.sin(t * 3.1) * 0.04;
   });
 
   const bodyH = absH * 0.72;
   const flameH = absH * 0.28;
-  const opacity = isVirtual ? 0.48 : 0.96;
-  const bodyColor = isObject ? '#f8fafc' : isVirtual ? '#38bdf8' : '#fb923c';
-  const flameColor = isVirtual ? '#0ea5e9' : '#f59e0b';
+  const bodyR = 0.14;
+
+  // Real images are drawn in amber wax, the object in ivory wax, virtual images as a cyan "ghost".
+  const waxColor = isObject ? '#f3ede1' : '#f59e5b';
+  const flameCore = useHdrColor(isVirtual ? '#9be7ff' : '#ffe3a1', isVirtual ? 2.2 : 7);
+  const flameOuter = useHdrColor(isVirtual ? '#38bdf8' : '#ff8a2a', isVirtual ? 1 : 2.6);
 
   return (
-    <group position={[x, 0, 0]} rotation={[0, 0, inverted ? Math.PI : 0]}>
-      {/* Wax cylinder */}
-      <mesh position={[0, bodyH / 2, 0]} castShadow={!isVirtual}>
-        <cylinderGeometry args={[0.14, 0.16, bodyH, 16]} />
-        <meshStandardMaterial
-          color={bodyColor}
-          transparent={isVirtual}
-          opacity={opacity}
-          roughness={0.35}
-        />
-      </mesh>
-      {/* Flame cone */}
-      <mesh ref={flameRef} position={[0, bodyH + flameH / 2, 0]}>
-        <coneGeometry args={[0.13, flameH, 14]} />
-        <meshStandardMaterial
-          color={flameColor}
-          emissive={flameColor}
-          emissiveIntensity={isVirtual ? 0.6 : 1.5}
-          transparent={isVirtual}
-          opacity={opacity}
-        />
-      </mesh>
+    <group position={[x, 0, 0]}>
+      <group rotation={[0, 0, inverted ? Math.PI : 0]}>
+        {/* Wax body */}
+        <mesh position={[0, bodyH / 2, 0]} castShadow={!isVirtual} receiveShadow={!isVirtual}>
+          <cylinderGeometry args={[bodyR, bodyR * 1.08, bodyH, 32]} />
+          {isVirtual ? (
+            <meshPhysicalMaterial
+              color="#7dd3fc"
+              emissive="#0ea5e9"
+              emissiveIntensity={0.45}
+              transparent
+              opacity={0.42}
+              roughness={0.2}
+              depthWrite={false}
+            />
+          ) : (
+            <meshPhysicalMaterial
+              color={waxColor}
+              roughness={0.55}
+              transmission={0.22}
+              thickness={0.35}
+              attenuationColor={isObject ? '#f1cf96' : '#f08a3c'}
+              attenuationDistance={0.35}
+              sheen={0.5}
+              sheenColor="#fff4e0"
+              sheenRoughness={0.6}
+            />
+          )}
+        </mesh>
+        {/* Wick */}
+        <mesh position={[0, bodyH + flameH * 0.12, 0]}>
+          <cylinderGeometry args={[0.012, 0.012, flameH * 0.25, 6]} />
+          <meshStandardMaterial color="#1a1410" roughness={0.9} transparent={isVirtual} opacity={isVirtual ? 0.4 : 1} />
+        </mesh>
+        {/* Flame: bright core + soft additive envelope (bloom does the glow) */}
+        <group ref={flameRef} position={[0, bodyH + flameH * 0.15, 0]}>
+          <mesh position={[0, flameH * 0.32, 0]} scale={[1, 1.9, 1]}>
+            <sphereGeometry args={[flameH * 0.2, 16, 16]} />
+            <meshBasicMaterial color={flameCore} transparent opacity={isVirtual ? 0.6 : 1} fog={false} />
+          </mesh>
+          <mesh position={[0, flameH * 0.4, 0]} scale={[1, 2.1, 1]}>
+            <sphereGeometry args={[flameH * 0.3, 16, 16]} />
+            <meshBasicMaterial
+              color={flameOuter}
+              transparent
+              opacity={isVirtual ? 0.25 : 0.4}
+              depthWrite={false}
+              blending={THREE.AdditiveBlending}
+              fog={false}
+            />
+          </mesh>
+        </group>
+      </group>
+      {/* Objects stand on a post down to the rail; images are optical, they float. */}
+      {isObject && !inverted && <PostMount3D topY={0} baseY={standBaseY} />}
       {label && (
-        <Billboard position={[0, absH + 0.35, 0]}>
+        <Billboard position={[0, inverted ? -absH - 0.35 : absH + 0.35, 0]}>
           <Text
             fontSize={0.26}
             color={isVirtual ? '#0284c7' : '#0f172a'}
             anchorX="center"
+            outlineWidth={0.014}
+            outlineColor="#ffffff"
           >
             {label}
           </Text>
@@ -507,6 +721,10 @@ export const CandleOrArrow3D: React.FC<CandleOrArrow3DProps> = ({
     </group>
   );
 };
+
+// ---------------------------------------------------------------------------
+// Laser source
+// ---------------------------------------------------------------------------
 
 interface LaserEmitter3DProps {
   position: [number, number, number];
@@ -519,27 +737,43 @@ export const LaserEmitter3D: React.FC<LaserEmitter3DProps> = ({
   rotationZ = 0,
   beamColor = '#ef4444',
 }) => {
+  const apertureColor = useHdrColor(beamColor, 5);
+  const brushed = useMemo(() => getBrushedMetalMaps([1, 1]), []);
   return (
     <group position={position} rotation={[0, 0, rotationZ]}>
-      {/* Main gunmetal body */}
+      {/* Anodised housing */}
       <mesh castShadow>
-        <cylinderGeometry args={[0.17, 0.21, 0.95, 24]} />
-        <meshStandardMaterial color="#1e293b" metalness={0.75} roughness={0.28} />
+        <cylinderGeometry args={[0.17, 0.2, 0.95, 40]} />
+        <meshStandardMaterial
+          {...ANODIZED_BLACK}
+          roughnessMap={brushed.roughnessMap}
+          normalMap={brushed.normalMap}
+          normalScale={new THREE.Vector2(0.2, 0.2)}
+        />
       </mesh>
-      {/* Brass/gold precision collar */}
-      <mesh position={[0, 0.36, 0]}>
-        <cylinderGeometry args={[0.19, 0.19, 0.16, 24]} />
-        <meshStandardMaterial color="#d97706" metalness={0.85} roughness={0.22} />
+      {/* Knurled brass focus collar */}
+      <mesh position={[0, 0.36, 0]} castShadow>
+        <cylinderGeometry args={[0.19, 0.19, 0.16, 40]} />
+        <meshStandardMaterial color="#c8953a" metalness={1} roughness={0.3} />
       </mesh>
-      {/* Glowing emitter aperture */}
-      <mesh position={[0, 0.49, 0]}>
-        <sphereGeometry args={[0.1, 14, 14]} />
-        <meshBasicMaterial color={beamColor} />
+      {/* Output window */}
+      <mesh position={[0, 0.455, 0]}>
+        <cylinderGeometry args={[0.12, 0.12, 0.02, 32]} />
+        <meshPhysicalMaterial color="#ffffff" transmission={1} roughness={0.02} thickness={0.02} ior={1.5} />
       </mesh>
-      {/* Rear power cap */}
-      <mesh position={[0, -0.5, 0]}>
-        <cylinderGeometry args={[0.14, 0.14, 0.08, 16]} />
-        <meshStandardMaterial color="#dc2626" metalness={0.4} roughness={0.4} />
+      {/* Emitting aperture */}
+      <mesh position={[0, 0.47, 0]}>
+        <sphereGeometry args={[0.055, 16, 16]} />
+        <meshBasicMaterial color={apertureColor} fog={false} />
+      </mesh>
+      {/* Rear cap with power LED */}
+      <mesh position={[0, -0.5, 0]} castShadow>
+        <cylinderGeometry args={[0.15, 0.15, 0.08, 32]} />
+        <meshStandardMaterial {...STAINLESS} />
+      </mesh>
+      <mesh position={[0.1, -0.5, 0.1]}>
+        <sphereGeometry args={[0.025, 8, 8]} />
+        <meshBasicMaterial color={apertureColor} fog={false} />
       </mesh>
     </group>
   );

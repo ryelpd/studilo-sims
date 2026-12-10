@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type {
   AssessmentProgress,
   CellSubMode,
@@ -143,6 +143,12 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [bioZoomValue, setBioZoomValueState] = useState<number>(92);
 
   const [progress, setProgress] = useState<AssessmentProgress>(loadProgress);
+  // Synchronous mirror of wrong-attempt counts: the setProgress updater may run after
+  // recordWrongAttempt returns, so the count it reports must not depend on it.
+  const wrongAttemptsRef = useRef<Record<string, number>>(progress.wrongAttemptsByKey);
+  useEffect(() => {
+    wrongAttemptsRef.current = progress.wrongAttemptsByKey;
+  }, [progress.wrongAttemptsByKey]);
 
   useEffect(() => {
     try {
@@ -233,9 +239,9 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   const recordWrongAttempt = useCallback((challengeKey: string, category?: 'cell' | 'tissue') => {
-    let nextCount = 1;
+    const nextCount = (wrongAttemptsRef.current[challengeKey] ?? 0) + 1;
+    wrongAttemptsRef.current = { ...wrongAttemptsRef.current, [challengeKey]: nextCount };
     setProgress((p) => {
-      nextCount = (p.wrongAttemptsByKey[challengeKey] ?? 0) + 1;
       return {
         ...p,
         cellBuilderMistakes: category === 'cell' ? p.cellBuilderMistakes + 1 : p.cellBuilderMistakes,
