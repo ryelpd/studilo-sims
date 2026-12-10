@@ -218,3 +218,63 @@ export function getWaterRippleMaps(repeat: [number, number] = [3, 3]): PbrMaps {
   cache.set(key, maps);
   return maps;
 }
+
+/**
+ * Braided polyester rope (the kind used for wave demonstrations): two sets of strands
+ * crossing at ±45° give the diamond braid, with a contrasting tracer strand. U runs along
+ * the rope, V around it; tile U along the length.
+ */
+export function getBraidedRopeMaps(repeat: [number, number] = [40, 1]): PbrMaps & { map: THREE.Texture } {
+  const key = `rope:${repeat.join('x')}`;
+  const hit = cache.get(key);
+  if (hit?.map) return hit as PbrMaps & { map: THREE.Texture };
+
+  const size = 128;
+  const rand = mulberry32(77);
+  const height = new Float32Array(size * size);
+  const albedo = makeCanvas(size);
+  const img = albedo.ctx.createImageData(size, size);
+  const strands = 4; // strands per tile in each direction
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const u = x / size;
+      const v = y / size;
+      const a = (u + v) * strands;
+      const b = (u - v) * strands;
+      const fa = a - Math.floor(a);
+      const fb = b - Math.floor(b);
+      // Over-under weave: which strand is on top alternates every crossing.
+      const aTop = (Math.floor(a) + Math.floor(b)) % 2 === 0;
+      const ha = Math.sin(fa * Math.PI);
+      const hb = Math.sin(fb * Math.PI);
+      const h = (aTop ? ha * 1.0 + hb * 0.55 : hb * 1.0 + ha * 0.55) / 1.55 + (rand() - 0.5) * 0.08;
+      height[y * size + x] = h;
+      const tracer = !aTop && Math.floor(b) % strands === 0;
+      const shade = 0.55 + 0.45 * h;
+      const i = (y * size + x) * 4;
+      const base = tracer ? [235, 236, 232] : [31, 104, 150];
+      img.data[i] = base[0] * shade;
+      img.data[i + 1] = base[1] * shade;
+      img.data[i + 2] = base[2] * shade;
+      img.data[i + 3] = 255;
+    }
+  }
+  albedo.ctx.putImageData(img, 0, 0);
+
+  const rough = makeCanvas(size);
+  const rImg = rough.ctx.createImageData(size, size);
+  for (let i = 0; i < size * size; i++) {
+    const v = 200 + (1 - height[i]) * 55;
+    rImg.data[i * 4] = rImg.data[i * 4 + 1] = rImg.data[i * 4 + 2] = v;
+    rImg.data[i * 4 + 3] = 255;
+  }
+  rough.ctx.putImageData(rImg, 0, 0);
+
+  const maps = {
+    map: toTexture(albedo.canvas, THREE.SRGBColorSpace, repeat),
+    roughnessMap: toTexture(rough.canvas, THREE.NoColorSpace, repeat),
+    normalMap: toTexture(heightToNormal(height, size, 2.2), THREE.NoColorSpace, repeat),
+  };
+  cache.set(key, maps);
+  return maps;
+}

@@ -1,35 +1,134 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Line } from '@react-three/drei';
+import { Line, RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
 import { TABLE_TOP_Y } from '../SceneViewport';
 import { LabLabel } from '../LabLabel';
-import { getBrushedMetalMaps } from '../pbr/textures';
+import { SteelMaterial, useWood } from '../labParts';
 import { useVibra } from '../../../store/VibraContext';
 import { computePendulum, computeRuler, computeSpring } from '../../../physics/waveEngine';
 
+const T = TABLE_TOP_Y;
 const PIVOT_Y = 2.65;
 const STAND_X = -1.6;
+const ARM_Y = PIVOT_Y + 0.12;
 
-/**
- * Generates a helical spring geometry stretched between y=0 and y=-length.
- */
-function buildSpringCurvePoints(length: number, coils = 12, radius = 0.24, segments = 140): THREE.Vector3[] {
-  const pts: THREE.Vector3[] = [];
-  const lead = 0.22;
-  const bodyLen = Math.max(0.4, length - lead * 2);
-  pts.push(new THREE.Vector3(0, 0, 0));
-  pts.push(new THREE.Vector3(0, -lead, 0));
-  for (let i = 0; i <= segments; i++) {
-    const t = i / segments;
-    const angle = t * coils * Math.PI * 2;
-    const y = -lead - t * bodyLen;
-    pts.push(new THREE.Vector3(Math.cos(angle) * radius, y, Math.sin(angle) * radius));
-  }
-  pts.push(new THREE.Vector3(0, -lead - bodyLen, 0));
-  pts.push(new THREE.Vector3(0, -length, 0));
-  return pts;
+function useCanvasTex(w: number, h: number, draw: (ctx: CanvasRenderingContext2D) => void, deps: unknown[]) {
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const tex = useMemo(() => {
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext('2d');
+    if (ctx) draw(ctx);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
+    return t;
+  }, deps);
+  useEffect(() => () => tex.dispose(), [tex]);
+  return tex;
 }
+
+// ---------------------------------------------------------------------------
+// Helical spring whose length can be rewritten every frame without stretching the wire
+// ---------------------------------------------------------------------------
+const SPRING_COILS = 12;
+const SPRING_R = 0.2;
+const WIRE_R = 0.024;
+const SPRING_LEAD = 0.12;
+const SPRING_SAMPLES = 12 * 28 + 1;
+const SPRING_RADIAL = 8;
+
+function createSpring() {
+  const ring = SPRING_RADIAL + 1;
+  const total = SPRING_SAMPLES + 4; // + straight leads at both ends
+  const positions = new Float32Array(total * ring * 3);
+  const normals = new Float32Array(total * ring * 3);
+  const index: number[] = [];
+  for (let i = 0; i < total - 1; i++) {
+    for (let j = 0; j < SPRING_RADIAL; j++) {
+      const a = i * ring + j;
+      const b = (i + 1) * ring + j;
+      index.push(a, b, a + 1, b, b + 1, a + 1);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3).setUsage(THREE.DynamicDrawUsage));
+  geometry.setAttribute('normal', new THREE.BufferAttribute(normals, 3).setUsage(THREE.DynamicDrawUsage));
+  geometry.setIndex(index);
+  geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, -2, 0), 6);
+
+  const centre = new THREE.Vector3();
+  const tan = new THREE.Vector3();
+  const nrm = new THREE.Vector3();
+  const bin = new THREE.Vector3();
+  const put = (i: number) => {
+    for (let j = 0; j < ring; j++) {
+      const a = (j / SPRING_RADIAL) * Math.PI * 2;
+      const c = Math.cos(a);
+      const s = Math.sin(a);
+      const nx = nrm.x * c + bin.x * s;
+      const ny = nrm.y * c + bin.y * s;
+      const nz = nrm.z * c + bin.z * s;
+      const k = (i * ring + j) * 3;
+      positions[k] = centre.x + nx * WIRE_R;
+      positions[k + 1] = centre.y + ny * WIRE_R;
+      positions[k + 2] = centre.z + nz * WIRE_R;
+      normals[k] = nx;
+      normals[k + 1] = ny;
+      normals[k + 2] = nz;
+    }
+  };
+
+  /** Spring from y = 0 (top hook) down to y = -length (bottom hook). */
+  const update = (length: number) => {
+    const body = Math.max(0.3, length - SPRING_LEAD * 2);
+    const turns = SPRING_COILS * Math.PI * 2;
+    const dy = body / turns; // dy/dθ
+    let i = 0;
+    // Top lead: straight down the axis, then out to the coil radius
+    const lead = (y: number, x: number) => {
+      centre.set(x, y, 0);
+      tan.set(0, -1, 0);
+      nrm.set(1, 0, 0);
+      bin.set(0, 0, 1);
+      put(i++);
+    };
+    lead(0, 0);
+    lead(-SPRING_LEAD * 0.6, 0);
+    for (let s = 0; s < SPRING_SAMPLES; s++) {
+      const th = (s / (SPRING_SAMPLES - 1)) * turns;
+      centre.set(SPRING_R * Math.cos(th), -SPRING_LEAD - dy * th, SPRING_R * Math.sin(th));
+      tan.set(-SPRING_R * Math.sin(th), -dy, SPRING_R * Math.cos(th)).normalize();
+      nrm.set(Math.cos(th), 0, Math.sin(th));
+      bin.crossVectors(tan, nrm).normalize();
+      nrm.crossVectors(bin, tan).normalize();
+      put(i++);
+    }
+    lead(-length + SPRING_LEAD * 0.6, 0);
+    lead(-length, 0);
+    geometry.attributes.position.needsUpdate = true;
+    geometry.attributes.normal.needsUpdate = true;
+  };
+  return { geometry, update };
+}
+
+// ---------------------------------------------------------------------------
+// Cantilever ruler: a thin plank whose vertices follow the first bending mode
+// ---------------------------------------------------------------------------
+const RULER_CM = 50;
+const UNIT_PER_CM = 0.13;
+const RULER_LEN = RULER_CM * UNIT_PER_CM;
+const RULER_W = 0.42;
+const RULER_T = 0.025;
+const BLOCK_H = 1.8;
+const EDGE_X = -0.3;
+const RULER_Y = T + BLOCK_H + RULER_T / 2;
+
+/** Static cantilever deflection shape, 0 at the clamp and 1 at the tip. */
+const modeShape = (u: number) => (u * u * (3 - u)) / 2;
+const modeSlope = (u: number) => (3 * u * (2 - u)) / 2; // d(shape)/du
 
 export const VibrationScene: React.FC = () => {
   const {
@@ -47,25 +146,18 @@ export const VibrationScene: React.FC = () => {
     setStopwatchSec,
     setCycleCount,
   } = useVibra();
+  const wood = useWood();
 
-  const metalMaps = useMemo(() => getBrushedMetalMaps([2, 2]), []);
-
-  // Analytical parameters
   const phys = useMemo(() => {
     if (vibrationObject === 'bandul') return computePendulum(pendulumLength);
     if (vibrationObject === 'pegas') return computeSpring(pendulumMass, springK);
     return computeRuler(rulerLengthCm);
   }, [vibrationObject, pendulumLength, pendulumMass, springK, rulerLengthCm]);
 
-  // Refs for animated 3D meshes
   const pendulumPivotRef = useRef<THREE.Group>(null);
-  const springGroupRef = useRef<THREE.Group>(null);
   const springWeightRef = useRef<THREE.Group>(null);
-  const springMeshRef = useRef<THREE.Mesh>(null);
-  const rulerSegmentsRef = useRef<THREE.Group[]>([]);
   const trailDotRef = useRef<THREE.Mesh>(null);
 
-  // Stopwatch & oscillation cycle tracking refs
   const lastPhaseRef = useRef<number>(0);
   const accumTimeRef = useRef<number>(0);
   const lastUiSyncRef = useRef<number>(0);
@@ -75,32 +167,36 @@ export const VibrationScene: React.FC = () => {
     lastPhaseRef.current = simTimeRef.current * phys.angularFreq;
   }, [vibrationObject, phys.angularFreq, simTimeRef]);
 
-  // Visual mapping for Pendulum string length in scene units
+  // Pendulum
   const visualStringLen = 1.15 + ((pendulumLength - 0.4) / 1.6) * 2.25;
   const maxSwingRad = 0.12 + vibAmplitude * 0.42;
+  const bobRadius = 0.2 + Math.cbrt(pendulumMass) * 0.07;
 
-  // Visual mapping for Spring rest length & oscillation amplitude
+  // Spring
   const springRestLen = 1.65 + (pendulumMass / 2.0) * 0.45 - ((springK - 10) / 70) * 0.35;
   const springAmpUnits = 0.25 + vibAmplitude * 0.55;
+  const spring = useMemo(() => createSpring(), []);
+  useEffect(() => () => spring.geometry.dispose(), [spring]);
+  useEffect(() => spring.update(springRestLen), [spring, springRestLen]);
+  const discCount = Math.max(1, Math.min(20, Math.round(pendulumMass / 0.1)));
+  const DISC_H = 0.035;
 
-  // Visual mapping for Ruler overhang length
-  const rulerOverhang = 1.6 + ((rulerLengthCm - 10) / 20) * 2.1;
-  const rulerSegments = 20;
-
-  // Reset spring geometry cleanly when resting
-  const initialSpringGeom = useMemo(() => {
-    const curve = new THREE.CatmullRomCurve3(buildSpringCurvePoints(springRestLen));
-    return new THREE.TubeGeometry(curve, 120, 0.036, 8, false);
-  }, [springRestLen]);
-
-  useEffect(() => () => initialSpringGeom.dispose(), [initialSpringGeom]);
+  // Ruler
+  const overhang = rulerLengthCm * UNIT_PER_CM;
+  const tipAmp = 0.18 + vibAmplitude * 0.52;
+  const rulerGeo = useMemo(() => {
+    const g = new THREE.BoxGeometry(RULER_LEN, RULER_T, RULER_W, 120, 1, 1);
+    g.translate(-RULER_LEN / 2, 0, 0); // x from -RULER_LEN (clamped end) to 0 (free tip)
+    (g.attributes.position as THREE.BufferAttribute).setUsage(THREE.DynamicDrawUsage);
+    return { g, base: Float32Array.from(g.attributes.position.array as Float32Array) };
+  }, []);
+  useEffect(() => () => rulerGeo.g.dispose(), [rulerGeo]);
 
   useFrame((_, delta) => {
     const t = simTimeRef.current;
     const phase = t * phys.angularFreq;
     const disp = Math.cos(phase); // starts at +1 (titik A)
 
-    // Cycle detection (completed full 2*pi rotation since last cycle)
     if (stopwatchRunning && isPlaying) {
       const dt = Math.min(0.05, delta) * slowMo;
       accumTimeRef.current += dt;
@@ -118,44 +214,42 @@ export const VibrationScene: React.FC = () => {
       lastPhaseRef.current = phase;
     }
 
-    // 1. Animate Bandul Sederhana
     if (vibrationObject === 'bandul' && pendulumPivotRef.current) {
-      const angle = -maxSwingRad * disp; // left (-X) = A when disp=+1, right (+X) = B when disp=-1
+      const angle = -maxSwingRad * disp;
       pendulumPivotRef.current.rotation.z = angle;
-
       if (trailDotRef.current) {
         trailDotRef.current.position.set(
           Math.sin(angle) * visualStringLen,
           PIVOT_Y - Math.cos(angle) * visualStringLen,
-          0.35,
+          bobRadius + 0.06,
         );
       }
     }
 
-    // 2. Animate Pegas Bermassa
-    if (vibrationObject === 'pegas' && springWeightRef.current && springMeshRef.current) {
+    if (vibrationObject === 'pegas' && springWeightRef.current) {
       const currentLen = Math.max(0.75, springRestLen - springAmpUnits * disp);
-      const scaleY = currentLen / springRestLen;
-      springMeshRef.current.scale.set(1, scaleY, 1);
+      spring.update(currentLen);
       springWeightRef.current.position.y = PIVOT_Y - currentLen;
     }
 
-    // 3. Animate Penggaris Cantilever
     if (vibrationObject === 'penggaris') {
-      const tipDeflection = (0.18 + vibAmplitude * 0.52) * disp;
-      for (let i = 0; i < rulerSegments; i++) {
-        const seg = rulerSegmentsRef.current[i];
-        if (!seg) continue;
-        const u = (i + 0.5) / rulerSegments;
-        const yBend = tipDeflection * u * u;
-        const slope = (2 * tipDeflection * u) / rulerOverhang;
-        seg.position.set(-0.6 + u * rulerOverhang, -0.35 + yBend, 0);
-        seg.rotation.z = Math.atan(slope);
+      const tip = tipAmp * disp;
+      const p = rulerGeo.g.attributes.position as THREE.BufferAttribute;
+      const b = rulerGeo.base;
+      for (let i = 0; i < p.count; i++) {
+        const x = b[i * 3];
+        const yl = b[i * 3 + 1];
+        const z = b[i * 3 + 2];
+        // Distance from the clamp edge along the free part (x = 0 is the tip, the edge at -overhang).
+        const u = THREE.MathUtils.clamp((x + overhang) / overhang, 0, 1);
+        const slope = (tip / overhang) * modeSlope(u);
+        p.setXYZ(i, x - yl * Math.sin(Math.atan(slope)), tip * modeShape(u) + yl * Math.cos(Math.atan(slope)), z);
       }
+      p.needsUpdate = true;
+      rulerGeo.g.computeVertexNormals();
     }
   });
 
-  // Static arc points for Bandul O, A, B tools
   const pendulumArcPoints = useMemo(() => {
     const pts: [number, number, number][] = [];
     for (let i = -24; i <= 24; i++) {
@@ -165,244 +259,378 @@ export const VibrationScene: React.FC = () => {
     return pts;
   }, [maxSwingRad, visualStringLen]);
 
-  const standHeight = PIVOT_Y - TABLE_TOP_Y + 0.35;
-  const bobRadius = 0.24 + (pendulumMass - 0.2) * 0.08;
+  // Protractor face (0° straight down, 90° each side)
+  const protractor = useCanvasTex(
+    512,
+    256,
+    (ctx) => {
+      const cx = 256;
+      const cy = 0;
+      const R = 250;
+      ctx.clearRect(0, 0, 512, 256);
+      ctx.fillStyle = 'rgba(230,240,250,0.28)';
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(20,30,45,0.85)';
+      ctx.fillStyle = 'rgba(20,30,45,0.85)';
+      ctx.font = 'bold 20px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (let d = -90; d <= 90; d++) {
+        const a = Math.PI / 2 + (d * Math.PI) / 180;
+        const major = d % 10 === 0;
+        const mid = d % 5 === 0;
+        const len = major ? 26 : mid ? 18 : 10;
+        ctx.lineWidth = major ? 2.2 : 1.2;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+        ctx.lineTo(cx + Math.cos(a) * (R - len), cy + Math.sin(a) * (R - len));
+        ctx.stroke();
+        if (major && Math.abs(d) <= 80) ctx.fillText(`${Math.abs(d)}`, cx + Math.cos(a) * (R - 44), cy + Math.sin(a) * (R - 44));
+      }
+    },
+    [],
+  );
+
+  // Steel ruler print: 0 at the free tip so the reading at the block edge equals L
+  const rulerPrint = useCanvasTex(
+    4096,
+    128,
+    (ctx) => {
+      const W = 4096;
+      const H = 128;
+      ctx.fillStyle = '#c9ced4';
+      ctx.fillRect(0, 0, W, H);
+      for (let i = 0; i < 1200; i++) {
+        ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.12})`;
+        ctx.fillRect(Math.random() * W, Math.random() * H, 30 + Math.random() * 120, 1);
+      }
+      ctx.fillStyle = '#16181b';
+      ctx.font = 'bold 34px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (let mm = 0; mm <= RULER_CM * 10; mm++) {
+        const x = W - (mm / (RULER_CM * 10)) * W; // tip is at u = 1 (right)
+        const len = mm % 10 === 0 ? 46 : mm % 5 === 0 ? 32 : 18;
+        ctx.fillRect(Math.max(0, x - 1), 0, 2, len);
+        if (mm % 10 === 0 && mm > 0 && mm < RULER_CM * 10) ctx.fillText(`${mm / 10}`, x, 76);
+      }
+    },
+    [],
+  );
+
+  // Metre stick next to the spring
+  const stickPrint = useCanvasTex(
+    96,
+    2048,
+    (ctx) => {
+      ctx.fillStyle = '#efe6cf';
+      ctx.fillRect(0, 0, 96, 2048);
+      ctx.fillStyle = '#1b1b1b';
+      ctx.font = 'bold 30px system-ui, sans-serif';
+      ctx.textBaseline = 'middle';
+      for (let cm = 0; cm <= 100; cm++) {
+        const y = (cm / 100) * 2048;
+        const len = cm % 10 === 0 ? 40 : cm % 5 === 0 ? 28 : 16;
+        ctx.fillRect(0, Math.min(2046, y), len, 2);
+        if (cm % 10 === 0 && cm > 0 && cm < 100) ctx.fillText(`${cm}`, 46, y);
+      }
+    },
+    [],
+  );
+
+  const standHeight = ARM_Y + 0.4 - T;
+  const weightTopOffset = 0.1; // hanger hook length below the spring's end
+  const stackTop = -weightTopOffset - 0.2;
+  const springEqY = PIVOT_Y - springRestLen + stackTop - (discCount * DISC_H) / 2;
 
   return (
     <group>
-      {/* Retort Stand for Bandul & Pegas */}
+      {/* ================= Retort stand (pendulum & spring) ================= */}
       {vibrationObject !== 'penggaris' && (
         <group>
-          {/* Cast iron rectangular base */}
-          <mesh position={[STAND_X + 0.8, TABLE_TOP_Y + 0.1, 0]} castShadow receiveShadow>
-            <boxGeometry args={[2.7, 0.2, 1.8]} />
-            <meshStandardMaterial
-              color="#22272f"
-              roughness={0.7}
-              metalness={0.45}
-              normalMap={metalMaps.normalMap}
-              roughnessMap={metalMaps.roughnessMap}
-            />
+          <RoundedBox args={[2.6, 0.16, 1.6]} radius={0.05} smoothness={4} position={[STAND_X + 0.75, T + 0.09, 0]} castShadow receiveShadow>
+            <meshPhysicalMaterial color="#2f3b4a" roughness={0.55} metalness={0.3} clearcoat={0.35} clearcoatRoughness={0.4} />
+          </RoundedBox>
+          {[-1, 1].flatMap((sx) =>
+            [-1, 1].map((sz) => (
+              <mesh key={`${sx}${sz}`} position={[STAND_X + 0.75 + sx * 1.15, T + 0.006, sz * 0.68]}>
+                <cylinderGeometry args={[0.07, 0.07, 0.012, 16]} />
+                <meshStandardMaterial color="#111" roughness={0.9} />
+              </mesh>
+            )),
+          )}
+          <mesh position={[STAND_X, T + 0.2, 0]} castShadow>
+            <cylinderGeometry args={[0.12, 0.12, 0.08, 6]} />
+            <SteelMaterial roughness={0.3} />
           </mesh>
-          {/* Vertical brushed steel rod */}
-          <mesh position={[STAND_X, TABLE_TOP_Y + standHeight / 2 + 0.1, 0]} castShadow>
-            <cylinderGeometry args={[0.075, 0.075, standHeight, 24]} />
-            <meshStandardMaterial
-              color="#cfd6df"
-              metalness={0.88}
-              roughness={0.26}
-              normalMap={metalMaps.normalMap}
-              roughnessMap={metalMaps.roughnessMap}
-            />
+          <mesh position={[STAND_X, T + standHeight / 2 + 0.1, 0]} castShadow>
+            <cylinderGeometry args={[0.055, 0.055, standHeight, 24]} />
+            <SteelMaterial roughness={0.22} />
           </mesh>
-          {/* Top horizontal support arm */}
-          <mesh position={[STAND_X + 0.85, PIVOT_Y + 0.08, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
-            <cylinderGeometry args={[0.055, 0.055, 1.85, 20]} />
-            <meshStandardMaterial
-              color="#c5cdd8"
-              metalness={0.86}
-              roughness={0.28}
-              normalMap={metalMaps.normalMap}
-            />
+          {/* Boss head with thumbscrews */}
+          <RoundedBox args={[0.26, 0.3, 0.26]} radius={0.03} smoothness={3} position={[STAND_X, ARM_Y, 0]} castShadow>
+            <meshStandardMaterial color="#9aa3ad" metalness={0.85} roughness={0.4} />
+          </RoundedBox>
+          {[
+            { p: [STAND_X - 0.2, ARM_Y + 0.06, 0] as [number, number, number], r: [0, 0, Math.PI / 2] as [number, number, number] },
+            { p: [STAND_X, ARM_Y - 0.06, 0.2] as [number, number, number], r: [Math.PI / 2, 0, 0] as [number, number, number] },
+          ].map((s, i) => (
+            <group key={i} position={s.p} rotation={s.r}>
+              <mesh>
+                <cylinderGeometry args={[0.025, 0.025, 0.14, 10]} />
+                <SteelMaterial />
+              </mesh>
+              <mesh position={[0, 0.09, 0]} castShadow>
+                <cylinderGeometry args={[0.07, 0.07, 0.05, 12]} />
+                <meshStandardMaterial color="#17191c" roughness={0.6} />
+              </mesh>
+            </group>
+          ))}
+          {/* Arm */}
+          <mesh position={[(STAND_X + 0.25) / 2, ARM_Y, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
+            <cylinderGeometry args={[0.038, 0.038, 0.25 - STAND_X, 18]} />
+            <SteelMaterial roughness={0.22} />
           </mesh>
-          {/* Brass Bosshead Clamp */}
-          <mesh position={[STAND_X, PIVOT_Y + 0.08, 0]} castShadow>
-            <boxGeometry args={[0.3, 0.28, 0.3]} />
-            <meshStandardMaterial color="#b58934" metalness={0.85} roughness={0.28} />
-          </mesh>
-          {/* Pivot collar at x=0 */}
-          <mesh position={[0, PIVOT_Y + 0.06, 0]} castShadow>
-            <cylinderGeometry args={[0.1, 0.1, 0.22, 16]} />
-            <meshStandardMaterial color="#b58934" metalness={0.88} roughness={0.24} />
+          {/* Split clamp / hook block at the end of the arm */}
+          <RoundedBox args={[0.14, 0.18, 0.2]} radius={0.02} smoothness={3} position={[0, ARM_Y - 0.04, 0]} castShadow>
+            <meshStandardMaterial color="#1f2328" metalness={0.4} roughness={0.5} />
+          </RoundedBox>
+          <mesh position={[0, PIVOT_Y - 0.02, 0]}>
+            <torusGeometry args={[0.035, 0.01, 8, 20]} />
+            <SteelMaterial />
           </mesh>
         </group>
       )}
 
-      {/* === 1A. BANDUL SEDERHANA === */}
+      {/* ================= Simple pendulum ================= */}
       {vibrationObject === 'bandul' && (
         <group>
-          <group ref={pendulumPivotRef} position={[0, PIVOT_Y, 0]}>
-            {/* Taut steel wire */}
-            <mesh position={[0, -visualStringLen / 2, 0]} castShadow>
-              <cylinderGeometry args={[0.014, 0.014, visualStringLen, 10]} />
-              <meshStandardMaterial color="#e2e8f0" metalness={0.8} roughness={0.3} />
+          {showTools && (
+            <mesh position={[0, PIVOT_Y, -0.06]} renderOrder={1}>
+              <planeGeometry args={[1.9, 0.95]} />
+              <meshBasicMaterial map={protractor} transparent depthWrite={false} side={THREE.DoubleSide} />
             </mesh>
-            {/* Polished brass pendulum bob */}
+          )}
+          <group ref={pendulumPivotRef} position={[0, PIVOT_Y, 0]}>
+            <mesh position={[0, -(visualStringLen - bobRadius) / 2, 0]} castShadow>
+              <cylinderGeometry args={[0.007, 0.007, visualStringLen - bobRadius, 8]} />
+              <meshStandardMaterial color="#f1f0ea" roughness={0.6} />
+            </mesh>
+            <mesh position={[0, -visualStringLen + bobRadius + 0.02, 0]} rotation={[0, Math.PI / 2, 0]}>
+              <torusGeometry args={[0.035, 0.01, 8, 20]} />
+              <SteelMaterial />
+            </mesh>
             <mesh position={[0, -visualStringLen, 0]} castShadow>
-              <sphereGeometry args={[bobRadius, 36, 36]} />
-              <meshStandardMaterial
-                color="#e0a93b"
-                metalness={0.92}
-                roughness={0.18}
-                normalMap={metalMaps.normalMap}
-              />
+              <sphereGeometry args={[bobRadius, 48, 32]} />
+              <meshPhysicalMaterial color="#d6a44e" metalness={1} roughness={0.16} clearcoat={0.6} clearcoatRoughness={0.1} />
             </mesh>
           </group>
 
           {showTools && (
             <group>
-              {/* Equilibrium dashed line (O) */}
               <Line
                 points={[
                   [0, PIVOT_Y, 0],
                   [0, PIVOT_Y - visualStringLen - 0.45, 0],
                 ]}
                 color="#0284c7"
-                lineWidth={1.6}
+                lineWidth={1.4}
                 dashed
                 dashSize={0.12}
                 gapSize={0.08}
               />
-              {/* Swing arc A - O - B */}
-              <Line points={pendulumArcPoints} color="#0ea5e9" lineWidth={2} />
-
-              {/* Point A (Left extreme) */}
-              <mesh position={[-Math.sin(maxSwingRad) * visualStringLen, PIVOT_Y - Math.cos(maxSwingRad) * visualStringLen, 0]}>
-                <sphereGeometry args={[0.075, 16, 16]} />
-                <meshStandardMaterial color="#f97316" emissive="#f97316" emissiveIntensity={1.2} />
-              </mesh>
+              <Line points={pendulumArcPoints} color="#0ea5e9" lineWidth={1.8} />
+              {[
+                { s: -1, c: '#ea580c', t: 'A' },
+                { s: 1, c: '#059669', t: 'B' },
+              ].map((p) => {
+                const x = p.s * Math.sin(maxSwingRad) * visualStringLen;
+                const y = PIVOT_Y - Math.cos(maxSwingRad) * visualStringLen;
+                return (
+                  <group key={p.t}>
+                    <mesh position={[x, y, 0]}>
+                      <sphereGeometry args={[0.05, 16, 16]} />
+                      <meshBasicMaterial color={p.c} />
+                    </mesh>
+                    <LabLabel position={[x + p.s * (bobRadius + 0.3), y, 0]} text={p.t} color={p.c} fontSize={0.3} />
+                  </group>
+                );
+              })}
+              <LabLabel position={[0, PIVOT_Y - visualStringLen - bobRadius - 0.3, 0]} text="O (setimbang)" color="#0369a1" fontSize={0.24} />
               <LabLabel
-                position={[-Math.sin(maxSwingRad) * visualStringLen - 0.35, PIVOT_Y - Math.cos(maxSwingRad) * visualStringLen, 0]}
-                text="A"
-                color="#ea580c"
-                fontSize={0.32}
+                position={[0.95, PIVOT_Y - 0.2, 0]}
+                text={`θ maks = ${Math.round((maxSwingRad * 180) / Math.PI)}°`}
+                color="#334155"
+                fontSize={0.2}
               />
-
-              {/* Point O (Equilibrium) */}
-              <mesh position={[0, PIVOT_Y - visualStringLen, 0.32]}>
-                <sphereGeometry args={[0.065, 16, 16]} />
-                <meshStandardMaterial color="#0284c7" emissive="#0284c7" emissiveIntensity={1.1} />
-              </mesh>
-              <LabLabel position={[0, PIVOT_Y - visualStringLen - 0.55, 0]} text="O (Setimbang)" color="#0369a1" fontSize={0.26} />
-
-              {/* Point B (Right extreme) */}
-              <mesh position={[Math.sin(maxSwingRad) * visualStringLen, PIVOT_Y - Math.cos(maxSwingRad) * visualStringLen, 0]}>
-                <sphereGeometry args={[0.075, 16, 16]} />
-                <meshStandardMaterial color="#10b981" emissive="#10b981" emissiveIntensity={1.2} />
-              </mesh>
-              <LabLabel
-                position={[Math.sin(maxSwingRad) * visualStringLen + 0.35, PIVOT_Y - Math.cos(maxSwingRad) * visualStringLen, 0]}
-                text="B"
-                color="#059669"
-                fontSize={0.32}
-              />
-
-              {/* Live phase tracer dot */}
-              <mesh ref={trailDotRef} position={[0, PIVOT_Y - visualStringLen, 0.35]}>
-                <sphereGeometry args={[0.06, 12, 12]} />
-                <meshStandardMaterial color="#ef4444" emissive="#ef4444" emissiveIntensity={1.5} />
+              <mesh ref={trailDotRef}>
+                <sphereGeometry args={[0.045, 12, 12]} />
+                <meshBasicMaterial color="#ef4444" />
               </mesh>
             </group>
           )}
         </group>
       )}
 
-      {/* === 1B. PEGAS BERMASSA === */}
+      {/* ================= Spring with slotted masses ================= */}
       {vibrationObject === 'pegas' && (
         <group>
-          <group ref={springGroupRef} position={[0, PIVOT_Y, 0]}>
-            <mesh ref={springMeshRef} geometry={initialSpringGeom} castShadow>
-              <meshStandardMaterial
-                color="#94a3b8"
-                metalness={0.88}
-                roughness={0.22}
-                normalMap={metalMaps.normalMap}
-              />
+          <group position={[0, PIVOT_Y, 0]}>
+            <mesh geometry={spring.geometry} castShadow>
+              <meshPhysicalMaterial color="#c9ced4" metalness={1} roughness={0.25} clearcoat={0.3} />
             </mesh>
           </group>
 
-          {/* Hanging Cylindrical Weight */}
           <group ref={springWeightRef} position={[0, PIVOT_Y - springRestLen, 0]}>
-            <mesh position={[0, -0.32, 0]} castShadow>
-              <cylinderGeometry args={[0.26 + pendulumMass * 0.08, 0.26 + pendulumMass * 0.08, 0.58, 28]} />
-              <meshStandardMaterial
-                color="#d49b38"
-                metalness={0.9}
-                roughness={0.2}
-                normalMap={metalMaps.normalMap}
-              />
+            {/* Hanger hook, rod and base */}
+            <mesh position={[0, -0.03, 0]} rotation={[0, Math.PI / 2, 0]}>
+              <torusGeometry args={[0.045, 0.012, 8, 20]} />
+              <SteelMaterial />
             </mesh>
-            <mesh position={[0, -0.02, 0]}>
-              <torusGeometry args={[0.08, 0.022, 12, 24]} />
-              <meshStandardMaterial color="#64748b" metalness={0.85} roughness={0.25} />
+            <mesh position={[0, -(weightTopOffset + discCount * DISC_H + 0.25) / 2 - 0.05, 0]} castShadow>
+              <cylinderGeometry args={[0.018, 0.018, weightTopOffset + discCount * DISC_H + 0.25, 10]} />
+              <SteelMaterial />
+            </mesh>
+            {Array.from({ length: discCount }).map((_, i) => (
+              <group key={i} position={[0, stackTop - i * DISC_H, 0]}>
+                <mesh castShadow receiveShadow>
+                  <cylinderGeometry args={[0.24, 0.24, DISC_H * 0.94, 40]} />
+                  <meshPhysicalMaterial color="#c99a46" metalness={1} roughness={0.28} clearcoat={0.4} />
+                </mesh>
+                {/* Slot */}
+                <mesh position={[0, 0, 0.14]} rotation={[0, (i % 2) * 0.25, 0]}>
+                  <boxGeometry args={[0.05, DISC_H * 0.96, 0.22]} />
+                  <meshStandardMaterial color="#2a2118" roughness={0.9} />
+                </mesh>
+              </group>
+            ))}
+            <mesh position={[0, stackTop - discCount * DISC_H - 0.02, 0]} castShadow>
+              <cylinderGeometry args={[0.27, 0.27, 0.04, 40]} />
+              <SteelMaterial roughness={0.3} />
             </mesh>
           </group>
 
           {showTools && (
-            <group position={[1.15, 0, 0]}>
-              <Line
-                points={[
-                  [0, PIVOT_Y - springRestLen + springAmpUnits - 0.32, 0],
-                  [0, PIVOT_Y - springRestLen - springAmpUnits - 0.32, 0],
-                ]}
-                color="#0284c7"
-                lineWidth={2}
-              />
-              <LabLabel position={[0.45, PIVOT_Y - springRestLen + springAmpUnits - 0.32, 0]} text="A (Atas)" color="#ea580c" fontSize={0.24} />
-              <LabLabel position={[0.52, PIVOT_Y - springRestLen - 0.32, 0]} text="O (Setimbang)" color="#0369a1" fontSize={0.24} />
-              <LabLabel position={[0.45, PIVOT_Y - springRestLen - springAmpUnits - 0.32, 0]} text="B (Bawah)" color="#059669" fontSize={0.24} />
+            <group>
+              {/* Metre stick on its own foot */}
+              <mesh position={[0.95, (T + ARM_Y) / 2, 0]} castShadow receiveShadow>
+                <boxGeometry args={[0.16, ARM_Y - T, 0.03]} />
+                <meshStandardMaterial attach="material-0" color="#d8ccad" />
+                <meshStandardMaterial attach="material-1" color="#d8ccad" />
+                <meshStandardMaterial attach="material-2" color="#d8ccad" />
+                <meshStandardMaterial attach="material-3" color="#d8ccad" />
+                <meshStandardMaterial attach="material-4" map={stickPrint} roughness={0.7} />
+                <meshStandardMaterial attach="material-5" color="#d8ccad" />
+              </mesh>
+              <mesh position={[0.95, T + 0.04, 0]} castShadow>
+                <boxGeometry args={[0.5, 0.08, 0.4]} />
+                <meshStandardMaterial color="#1f2328" roughness={0.6} />
+              </mesh>
+              {[
+                { y: springEqY + springAmpUnits, c: '#ea580c', t: 'A (atas)' },
+                { y: springEqY, c: '#0369a1', t: 'O (setimbang)' },
+                { y: springEqY - springAmpUnits, c: '#059669', t: 'B (bawah)' },
+              ].map((m) => (
+                <group key={m.t}>
+                  <Line
+                    points={[
+                      [0.3, m.y, 0],
+                      [0.87, m.y, 0.02],
+                    ]}
+                    color={m.c}
+                    lineWidth={1.6}
+                    dashed
+                    dashSize={0.06}
+                    gapSize={0.04}
+                  />
+                  <LabLabel position={[2.05, m.y, 0]} text={m.t} color={m.c} fontSize={0.22} />
+                </group>
+              ))}
             </group>
           )}
         </group>
       )}
 
-      {/* === 1C. PENGGARIS DI TEPI MEJA === */}
+      {/* ================= Steel ruler clamped on a block ================= */}
       {vibrationObject === 'penggaris' && (
         <group>
-          {/* Heavy wooden/steel lab bench block */}
-          <mesh position={[-2.2, TABLE_TOP_Y + 0.9, 0]} castShadow receiveShadow>
-            <boxGeometry args={[3.2, 1.8, 2.2]} />
-            <meshStandardMaterial color="#7c5b3e" roughness={0.82} metalness={0.05} />
-          </mesh>
-          {/* Cast iron C-Clamp holding the ruler */}
-          <mesh position={[-0.9, TABLE_TOP_Y + 1.92, 0]} castShadow>
-            <boxGeometry args={[0.8, 0.28, 1.3]} />
-            <meshStandardMaterial color="#272c35" metalness={0.6} roughness={0.45} normalMap={metalMaps.normalMap} />
-          </mesh>
-          <mesh position={[-0.9, TABLE_TOP_Y + 2.2, 0]} castShadow>
-            <cylinderGeometry args={[0.1, 0.1, 0.4, 16]} />
-            <meshStandardMaterial color="#d49b38" metalness={0.88} roughness={0.22} />
-          </mesh>
+          <RoundedBox
+            args={[5.6, BLOCK_H, 1.8]}
+            radius={0.04}
+            smoothness={3}
+            position={[EDGE_X - 2.8, T + BLOCK_H / 2, 0]}
+            castShadow
+            receiveShadow
+          >
+            <meshPhysicalMaterial map={wood} color="#b9865a" roughness={0.55} clearcoat={0.3} clearcoatRoughness={0.4} />
+          </RoundedBox>
 
-          {/* Clamped base section of steel ruler */}
-          <mesh position={[-1.4, -0.35, 0]} castShadow>
-            <boxGeometry args={[1.6, 0.045, 0.65]} />
-            <meshStandardMaterial color="#94a3b8" metalness={0.88} roughness={0.22} normalMap={metalMaps.normalMap} />
-          </mesh>
+          {/* Ruler: slides so that L hangs over the edge */}
+          <group position={[EDGE_X + overhang, RULER_Y, 0]}>
+            <mesh geometry={rulerGeo.g} castShadow receiveShadow>
+              <meshStandardMaterial attach="material-0" color="#aeb4bb" metalness={0.9} roughness={0.3} />
+              <meshStandardMaterial attach="material-1" color="#aeb4bb" metalness={0.9} roughness={0.3} />
+              <meshPhysicalMaterial attach="material-2" map={rulerPrint} metalness={0.75} roughness={0.32} clearcoat={0.3} />
+              <meshStandardMaterial attach="material-3" color="#aeb4bb" metalness={0.9} roughness={0.35} />
+              <meshStandardMaterial attach="material-4" color="#aeb4bb" metalness={0.9} roughness={0.3} />
+              <meshStandardMaterial attach="material-5" color="#aeb4bb" metalness={0.9} roughness={0.3} />
+            </mesh>
+          </group>
 
-          {/* Segmented flexible spring-steel ruler cantilever */}
-          {Array.from({ length: rulerSegments }).map((_, idx) => (
-            <group
-              key={idx}
-              ref={(el) => {
-                if (el) rulerSegmentsRef.current[idx] = el;
-              }}
-              position={[-0.6 + ((idx + 0.5) / rulerSegments) * rulerOverhang, -0.35, 0]}
-            >
-              <mesh castShadow>
-                <boxGeometry args={[(rulerOverhang / rulerSegments) * 1.04, 0.04, 0.62]} />
-                <meshStandardMaterial
-                  color={idx % 2 === 0 ? '#cbd5e1' : '#94a3b8'}
-                  metalness={0.9}
-                  roughness={0.2}
-                />
-              </mesh>
-            </group>
-          ))}
+          {/* Hold-down bar screwed into the block, pressing the ruler just behind the edge */}
+          <group position={[EDGE_X - 0.4, RULER_Y + RULER_T / 2, 0]}>
+            <RoundedBox args={[0.32, 0.09, 1.4]} radius={0.02} smoothness={3} position={[0, 0.045, 0]} castShadow>
+              <meshStandardMaterial color="#2a2e34" metalness={0.7} roughness={0.38} />
+            </RoundedBox>
+            {[-0.55, 0.55].map((z) => (
+              <group key={z} position={[0, 0, z]}>
+                <mesh position={[0, 0.16, 0]} castShadow>
+                  <cylinderGeometry args={[0.03, 0.03, 0.18, 12]} />
+                  <SteelMaterial roughness={0.3} />
+                </mesh>
+                <mesh position={[0, 0.25, 0]} castShadow>
+                  <cylinderGeometry args={[0.1, 0.1, 0.07, 10]} />
+                  <meshStandardMaterial color="#17191c" roughness={0.55} />
+                </mesh>
+              </group>
+            ))}
+          </group>
 
           {showTools && (
-            <group position={[-0.6 + rulerOverhang + 0.35, -0.35, 0]}>
+            <group position={[EDGE_X + overhang + 0.35, RULER_Y, 0]}>
               <Line
                 points={[
-                  [0, 0.18 + vibAmplitude * 0.52, 0],
-                  [0, -(0.18 + vibAmplitude * 0.52), 0],
+                  [0, tipAmp, 0],
+                  [0, -tipAmp, 0],
                 ]}
                 color="#0284c7"
-                lineWidth={2}
+                lineWidth={1.8}
               />
-              <LabLabel position={[0.4, 0.18 + vibAmplitude * 0.52, 0]} text="A" color="#ea580c" fontSize={0.28} />
-              <LabLabel position={[0.55, 0, 0]} text="O (Setimbang)" color="#0369a1" fontSize={0.22} />
-              <LabLabel position={[0.4, -(0.18 + vibAmplitude * 0.52), 0]} text="B" color="#059669" fontSize={0.28} />
+              {[
+                { y: tipAmp, c: '#ea580c', t: 'A' },
+                { y: 0, c: '#0369a1', t: 'O (setimbang)' },
+                { y: -tipAmp, c: '#059669', t: 'B' },
+              ].map((m) => (
+                <group key={m.t}>
+                  <Line
+                    points={[
+                      [-0.1, m.y, 0],
+                      [0.1, m.y, 0],
+                    ]}
+                    color={m.c}
+                    lineWidth={1.8}
+                  />
+                  <LabLabel position={[m.t.length > 2 ? 0.95 : 0.3, m.y, 0]} text={m.t} color={m.c} fontSize={m.t.length > 2 ? 0.22 : 0.28} />
+                </group>
+              ))}
+              <LabLabel
+                position={[-overhang / 2 - 0.35, -0.45, 0.4]}
+                text={`L = ${rulerLengthCm} cm`}
+                color="#92400e"
+                fontSize={0.22}
+              />
             </group>
           )}
         </group>
