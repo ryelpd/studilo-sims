@@ -1,22 +1,34 @@
-import React from 'react';
-import { Download, Printer, Trash2, Table2, X } from 'lucide-react';
+import React, { useState } from 'react';
+import { Download, LineChart, Printer, Trash2, Table2, X } from 'lucide-react';
 import { useOptics } from '../../store/OpticsContext';
+import { FocalGraph } from './FocalGraph';
 
 export const DataLogModal: React.FC = () => {
   const { dataTableOpen, setDataTableOpen, logs, clearLogs } = useOptics();
+  const [view, setView] = useState<'table' | 'graph'>('table');
 
   if (!dataTableOpen) return null;
 
   const handleExportCsv = () => {
-    const header = 'Waktu,Modul,Percobaan,Hasil Pengukuran\n';
+    const header = "Waktu,Modul,Percobaan,Hasil Pengukuran,s (cm),s' (cm),1/s (1/cm),1/s' (1/cm)\n";
+    const num = (v: number) => v.toFixed(5);
     const rows = logs
       .map((l) =>
-        [l.timestamp, l.module, l.summary, l.metrics]
+        [
+          l.timestamp,
+          l.module,
+          l.summary,
+          l.metrics,
+          l.data ? String(l.data.sCm) : '',
+          l.data ? (l.data.sPrimeCm === null ? '∞' : String(l.data.sPrimeCm)) : '',
+          l.data ? num(1 / l.data.sCm) : '',
+          l.data ? num(l.data.sPrimeCm === null ? 0 : 1 / l.data.sPrimeCm) : '',
+        ]
           .map((v) => `"${v.replace(/"/g, '""')}"`)
           .join(',')
       )
       .join('\n');
-    const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+    const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -48,6 +60,26 @@ export const DataLogModal: React.FC = () => {
               </p>
             </div>
           </div>
+          <div className="no-print ml-auto mr-2 rounded-full bg-slate-100 p-1 flex items-center gap-0.5">
+            {(
+              [
+                ['table', 'Tabel', <Table2 key="t" className="w-3.5 h-3.5" />],
+                ['graph', "Grafik 1/s – 1/s'", <LineChart key="g" className="w-3.5 h-3.5" />],
+              ] as const
+            ).map(([id, label, icon]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setView(id)}
+                className={`px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 cursor-pointer ${
+                  view === id ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+                }`}
+              >
+                {icon}
+                {label}
+              </button>
+            ))}
+          </div>
           <button
             type="button"
             onClick={() => setDataTableOpen(false)}
@@ -58,7 +90,9 @@ export const DataLogModal: React.FC = () => {
         </div>
 
         <div className="flex-1 overflow-y-auto lab-scroll p-5">
-          {logs.length === 0 ? (
+          {view === 'graph' ? (
+            <FocalGraph logs={logs} />
+          ) : logs.length === 0 ? (
             <div className="text-center py-12 text-xs text-slate-500">
               Belum ada data tercatat. Atur percobaan di kanvas 3D lalu klik{' '}
               <strong>Catat ke Tabel</strong> di bagian bawah!

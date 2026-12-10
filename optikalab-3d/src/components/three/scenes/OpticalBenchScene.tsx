@@ -8,9 +8,41 @@ import {
   DashedRay3D,
   LaserEmitter3D,
   OpticalRail3D,
+  PostMount3D,
   Protractor3D,
   RayBeam3D,
 } from '../OpticalPrimitives';
+
+/** Matte projection screen (white card on an anodised frame) standing on the rail. */
+const ProjectionScreen: React.FC<{
+  position: [number, number, number];
+  size: [number, number, number];
+  dark?: boolean;
+  mounted?: boolean;
+}> = ({ position, size, dark = false, mounted = true }) => (
+  <group position={position}>
+    <mesh castShadow receiveShadow>
+      <boxGeometry args={size} />
+      <meshStandardMaterial color={dark ? '#16181c' : '#f3f4f2'} roughness={dark ? 0.7 : 0.92} metalness={0} />
+    </mesh>
+    {mounted && <PostMount3D topY={-size[1] / 2} />}
+  </group>
+);
+
+/** Laser spot on a screen: emitted light, HDR so it blooms. */
+const LaserSpot: React.FC<{ position: [number, number, number]; color: string; radius?: number }> = ({
+  position,
+  color,
+  radius = 0.16,
+}) => {
+  const hdr = useMemo(() => new THREE.Color(color).multiplyScalar(4), [color]);
+  return (
+    <mesh position={position} rotation={[0, -Math.PI / 2, 0]}>
+      <circleGeometry args={[radius, 32]} />
+      <meshBasicMaterial color={hdr} />
+    </mesh>
+  );
+};
 
 const RAINBOW = [
   '#ef4444',
@@ -44,12 +76,9 @@ const PerforatedCardboard: React.FC<{ position: [number, number, number]; label:
     <group position={position}>
       <mesh position={[0, 0, -0.04]} castShadow receiveShadow>
         <extrudeGeometry args={[shape, { depth: 0.08, bevelEnabled: false }]} />
-        <meshStandardMaterial color="#d97706" roughness={0.8} />
+        <meshStandardMaterial color="#b08457" roughness={0.95} metalness={0} />
       </mesh>
-      <mesh position={[0, -1.6, 0]}>
-        <boxGeometry args={[0.45, 0.5, 0.5]} />
-        <meshStandardMaterial color="#475569" metalness={0.3} roughness={0.6} />
-      </mesh>
+      <PostMount3D topY={-1.35} />
       <Text position={[0, 1.65, 0]} fontSize={0.26} color="#0f172a" anchorX="center">
         {label}
       </Text>
@@ -91,22 +120,16 @@ export const OpticalBenchScene: React.FC = () => {
 
     return (
       <group>
-        <OpticalRail3D length={16} y={-1.9} showRuler={showTools} />
+        <OpticalRail3D length={16} y={-1.95} showRuler={showTools} />
 
         {/* Laser emitter stand on left */}
-        <group position={[-6.5, 0, 0]}>
-          <mesh rotation={[0, 0, Math.PI / 2]} castShadow>
-            <cylinderGeometry args={[0.24, 0.28, 1.1, 20]} />
-            <meshStandardMaterial color="#1e293b" metalness={0.6} roughness={0.35} />
-          </mesh>
-          <mesh position={[0.56, 0, 0]}>
-            <sphereGeometry args={[0.14, 14, 14]} />
-            <meshBasicMaterial color={propertyStation === 'dispersi' ? '#ffffff' : '#ef4444'} />
-          </mesh>
-          <mesh position={[0, -0.95, 0]}>
-            <cylinderGeometry args={[0.09, 0.14, 1.8, 12]} />
-            <meshStandardMaterial color="#475569" metalness={0.5} />
-          </mesh>
+        <group position={[-6.45, 0, 0]}>
+          <LaserEmitter3D
+            position={[0, 0, 0]}
+            rotationZ={-Math.PI / 2}
+            beamColor={propertyStation === 'dispersi' ? '#ffffff' : '#ef4444'}
+          />
+          <PostMount3D topY={-0.2} />
         </group>
 
         {propertyStation === 'lurus' && (
@@ -118,18 +141,12 @@ export const OpticalBenchScene: React.FC = () => {
             <PerforatedCardboard position={[3.2, 0, 0]} label="Karton 3" />
 
             {/* Back projection screen */}
-            <mesh position={[6.2, 0, 0]} receiveShadow>
-              <boxGeometry args={[0.16, 3.2, 3.2]} />
-              <meshStandardMaterial color="#f8fafc" roughness={0.7} />
-            </mesh>
+            <ProjectionScreen position={[6.2, 0, 0]} size={[0.16, 3.2, 3.2]} />
 
             {aligned ? (
               <>
                 <RayBeam3D start={[-5.95, 0, 0]} end={[6.1, 0, 0]} color="#ef4444" />
-                <mesh position={[6.1, 0, 0]} rotation={[0, -Math.PI / 2, 0]}>
-                  <circleGeometry args={[0.22, 24]} />
-                  <meshBasicMaterial color="#ef4444" />
-                </mesh>
+                <LaserSpot position={[6.11, 0, 0]} color="#ef4444" />
               </>
             ) : (
               <RayBeam3D start={[-5.95, 0, 0]} end={[0, 0, 0]} color="#ef4444" />
@@ -144,16 +161,25 @@ export const OpticalBenchScene: React.FC = () => {
               <boxGeometry args={[0.35, 3.0, 2.8]} />
               {barrierType === 'kaca_bening' ? (
                 <meshPhysicalMaterial
-                  color="#bae6fd"
-                  transparent
-                  opacity={0.35}
-                  roughness={0.05}
-                  transmission={0.75}
+                  color="#ffffff"
+                  transmission={1}
+                  thickness={0.35}
+                  roughness={0.02}
+                  ior={1.52}
+                  attenuationColor="#cdeef0"
+                  attenuationDistance={1.2}
+                  specularIntensity={1}
                 />
               ) : barrierType === 'kertas_buram' ? (
-                <meshStandardMaterial color="#f1f5f9" transparent opacity={0.78} roughness={0.9} />
+                <meshPhysicalMaterial
+                  color="#f5f2ea"
+                  transmission={0.65}
+                  thickness={0.35}
+                  roughness={0.95}
+                  ior={1.45}
+                />
               ) : (
-                <meshStandardMaterial map={woodTex} roughness={0.88} />
+                <meshStandardMaterial map={woodTex} roughness={0.85} metalness={0} />
               )}
             </mesh>
             <Text position={[0, 1.85, 0]} fontSize={0.28} color="#0f172a" anchorX="center">
@@ -165,10 +191,11 @@ export const OpticalBenchScene: React.FC = () => {
             </Text>
 
             {/* Back screen */}
-            <mesh position={[5.6, 0, 0]} receiveShadow>
-              <boxGeometry args={[0.16, 3.2, 3.2]} />
-              <meshStandardMaterial color="#f8fafc" roughness={0.7} />
-            </mesh>
+            <ProjectionScreen position={[5.6, 0, 0]} size={[0.16, 3.2, 3.2]} />
+            {barrierType === 'kaca_bening' && <LaserSpot position={[5.51, 0, 0]} color="#ef4444" />}
+            {barrierType === 'kertas_buram' && (
+              <LaserSpot position={[5.51, 0, 0]} color="#fca5a5" radius={0.75} />
+            )}
 
             <RayBeam3D start={[-5.95, 0, 0]} end={[-0.18, 0, 0]} color="#ef4444" />
             {barrierType === 'kaca_bening' && (
@@ -187,21 +214,32 @@ export const OpticalBenchScene: React.FC = () => {
         {propertyStation === 'pantul' && (
           <group>
             {/* Angled mirror at center */}
-            <group position={[1.5, 0, 0]} rotation={[0, 0, Math.PI / 4]}>
+            {/* "/" orientation: a ray travelling +x reflects to +y (towards the screen above) */}
+            <group position={[1.5, 0, 0]} rotation={[0, 0, -Math.PI / 4]}>
               <mesh castShadow>
-                <boxGeometry args={[0.12, 3.2, 2.4]} />
-                <meshStandardMaterial color="#e2e8f0" metalness={0.92} roughness={0.08} />
+                <boxGeometry args={[0.06, 3.2, 2.4]} />
+                <meshPhysicalMaterial
+                  color="#f4f6f8"
+                  metalness={1}
+                  roughness={0.02}
+                  envMapIntensity={1.5}
+                  clearcoat={0.4}
+                  clearcoatRoughness={0.05}
+                />
               </mesh>
-              <mesh position={[0.09, 0, 0]}>
+              <mesh position={[0.07, 0, 0]} castShadow>
                 <boxGeometry args={[0.08, 3.28, 2.48]} />
-                <meshStandardMaterial color="#334155" />
+                <meshStandardMaterial color="#1d2025" metalness={0.72} roughness={0.42} />
               </mesh>
             </group>
 
             {/* Target screen on top-back */}
-            <mesh position={[1.5, 3.2, 0]} rotation={[0, 0, Math.PI / 2]}>
-              <boxGeometry args={[0.14, 2.6, 2.6]} />
-              <meshStandardMaterial color="#f8fafc" />
+            <group rotation={[0, 0, Math.PI / 2]} position={[1.5, 3.2, 0]}>
+              <ProjectionScreen position={[0, 0, 0]} size={[0.14, 2.6, 2.6]} mounted={false} />
+            </group>
+            <mesh position={[1.5, 3.12, 0]} rotation={[Math.PI / 2, 0, 0]}>
+              <circleGeometry args={[0.16, 32]} />
+              <meshBasicMaterial color={new THREE.Color('#ef4444').multiplyScalar(4)} />
             </mesh>
 
             <RayBeam3D start={[-5.95, 0, 0]} end={[1.45, 0, 0]} color="#ef4444" />
@@ -221,24 +259,31 @@ export const OpticalBenchScene: React.FC = () => {
             {/* Triangular 3D Glass Prism */}
             <mesh geometry={prismGeo} position={[0, 0.1, 0]} castShadow>
               <meshPhysicalMaterial
-                color="#e0f2fe"
-                transparent
-                opacity={0.48}
-                roughness={0.04}
-                transmission={0.72}
+                color="#ffffff"
+                transmission={1}
+                thickness={1.6}
+                roughness={0.02}
                 ior={1.54}
-                clearcoat={1}
+                dispersion={2}
+                attenuationColor="#cfeaf7"
+                attenuationDistance={3}
+                specularIntensity={1}
+                envMapIntensity={1.4}
+                side={THREE.FrontSide}
               />
             </mesh>
+            {/* Prism table on a post */}
+            <mesh position={[0, -1.0, 0]} castShadow receiveShadow>
+              <cylinderGeometry args={[1.15, 1.15, 0.08, 48]} />
+              <meshStandardMaterial color="#1d2025" metalness={0.72} roughness={0.42} />
+            </mesh>
+            <PostMount3D topY={-1.04} />
             <Text position={[0, 1.85, 0]} fontSize={0.28} color="#0f172a" anchorX="center">
               Prisma Kaca (Dispersi Spektrum)
             </Text>
 
             {/* Screen on right */}
-            <mesh position={[6.0, -0.35, 0]} receiveShadow>
-              <boxGeometry args={[0.16, 3.8, 3.2]} />
-              <meshStandardMaterial color="#0f172a" roughness={0.85} />
-            </mesh>
+            <ProjectionScreen position={[6.0, -0.35, 0]} size={[0.16, 3.8, 3.2]} dark />
 
             {/* Incoming white light */}
             <RayBeam3D start={[-5.95, 0, 0]} end={[-0.72, 0, 0]} color="#ffffff" radius={0.045} />
@@ -295,20 +340,30 @@ export const OpticalBenchScene: React.FC = () => {
             {/* Anodized aluminum base frame */}
             <mesh receiveShadow castShadow>
               <boxGeometry args={[12.2, 0.26, 4.7]} />
-              <meshStandardMaterial color="#475569" metalness={0.65} roughness={0.35} />
+              <meshStandardMaterial color="#1d2025" metalness={0.72} roughness={0.42} />
             </mesh>
             {/* Polished silver mirror top plate */}
             <mesh position={[0, 0.11, 0]} receiveShadow>
               <boxGeometry args={[11.7, 0.06, 4.2]} />
-              <meshStandardMaterial
-                color="#f8fafc"
-                metalness={0.96}
-                roughness={0.04}
-                envMapIntensity={1.6}
+              <meshPhysicalMaterial
+                color="#f4f6f8"
+                metalness={1}
+                roughness={0.02}
+                envMapIntensity={1.5}
+                clearcoat={0.4}
+                clearcoatRoughness={0.05}
               />
             </mesh>
           </group>
         )}
+
+        {/* Support feet down to the table */}
+        {[-4.8, 4.8].map((fx) => (
+          <mesh key={fx} position={[fx, (hitY - 0.27 + -2.06) / 2, 0]} castShadow receiveShadow>
+            <boxGeometry args={[0.6, hitY - 0.27 + 2.06, 3.6]} />
+            <meshStandardMaterial color="#1d2025" metalness={0.72} roughness={0.42} />
+          </mesh>
+        ))}
 
         {/* Dashed Normal Line */}
         <DashedRay3D
@@ -370,8 +425,11 @@ export const OpticalBenchScene: React.FC = () => {
   const srcY = Math.cos(radI) * len;
 
   const radR = refRes.thetaRDeg !== null ? (refRes.thetaRDeg * Math.PI) / 180 : 0;
-  const endRX = Math.sin(radR) * len;
-  const endRY = -Math.cos(radR) * len;
+  // The lower medium is a tank standing on the table (floor at y = -TANK_DEPTH).
+  const TANK_DEPTH = 1.98;
+  const lenR = Math.min(len, (TANK_DEPTH - 0.04) / Math.max(1e-6, Math.cos(radR)));
+  const endRX = Math.sin(radR) * lenR;
+  const endRY = -Math.cos(radR) * lenR;
 
   const tirX = Math.sin(radI) * len;
   const tirY = Math.cos(radI) * len;
@@ -384,20 +442,26 @@ export const OpticalBenchScene: React.FC = () => {
         <meshPhysicalMaterial
           color={medTop.color}
           transparent
-          opacity={medTop.opacity}
-          roughness={0.1}
+          opacity={medTop.opacity * 0.8}
+          roughness={0.04}
+          clearcoat={1}
+          clearcoatRoughness={0.03}
+          envMapIntensity={1.2}
           depthWrite={false}
         />
       </mesh>
 
-      {/* Bottom Medium Slab */}
-      <mesh position={[0, -1.75, 0]}>
-        <boxGeometry args={[12, 3.5, 4.2]} />
+      {/* Bottom Medium Slab (tank standing on the table) */}
+      <mesh position={[0, -TANK_DEPTH / 2, 0]}>
+        <boxGeometry args={[12, TANK_DEPTH, 4.2]} />
         <meshPhysicalMaterial
           color={medBot.color}
           transparent
-          opacity={medBot.opacity}
-          roughness={0.1}
+          opacity={medBot.opacity * 0.8}
+          roughness={0.04}
+          clearcoat={1}
+          clearcoatRoughness={0.03}
+          envMapIntensity={1.2}
           depthWrite={false}
         />
       </mesh>
@@ -413,7 +477,7 @@ export const OpticalBenchScene: React.FC = () => {
           {`${medTop.name} (n₁ = ${medTop.n.toFixed(2)})`}
         </Text>
       </Billboard>
-      <Billboard position={[-4.5, -2.8, 1.2]}>
+      <Billboard position={[-4.5, -1.4, 2.4]}>
         <Text fontSize={0.28} color="#0f172a" anchorX="center">
           {`${medBot.name} (n₂ = ${medBot.n.toFixed(2)})`}
         </Text>
@@ -423,7 +487,7 @@ export const OpticalBenchScene: React.FC = () => {
       <DashedRay3D
         points={[
           [0, 3.8, 0],
-          [0, -3.8, 0],
+          [0, -TANK_DEPTH, 0],
         ]}
         color="#475569"
       />

@@ -9,6 +9,8 @@ import type {
   OpticsComponentType,
   PropertyStationId,
 } from '../physics/opticsEngine';
+import { defaultEyePatient, magnifierMaxAccommodationObjectCm, type EyePatient } from '../physics/opticsEngine';
+import type { BenchLens } from '../physics/lensSystem';
 
 export type CameraPreset = 'iso' | 'front' | 'top';
 
@@ -18,7 +20,26 @@ export interface ObservationLogEntry {
   module: string;
   summary: string;
   metrics: string;
+  /** Numeric measurement for graphs (Cermin & Lensa). Older entries have none. */
+  data?: LensMeasurement;
 }
+
+export interface LensMeasurement {
+  /** Optic type label used to group points, e.g. "Lensa Cembung". */
+  optic: string;
+  focalCm: number;
+  sCm: number;
+  /** Signed image distance; null when the image is at infinity (JSON has no Infinity). */
+  sPrimeCm: number | null;
+  /** True when s' was read from a sharp image on the screen. */
+  fromScreen: boolean;
+}
+
+export type RayLabMode = 'single' | 'bench';
+
+/** The free bench reads positions off the rail scale, 0 cm at the left end to 90 cm at the right. */
+export const BENCH_RAIL_LENGTH_CM = 90;
+export const DEFAULT_BENCH_LENSES: BenchLens[] = [{ id: 'L1', kind: 'convex', focalCm: 10, xCm: 35 }];
 
 const LOGS_STORAGE_KEY = 'optikalab_logs_v1';
 
@@ -81,6 +102,20 @@ interface OpticsContextValue {
   setShowPrincipalRays: (v: boolean) => void;
   showVirtualExtensions: boolean;
   setShowVirtualExtensions: (v: boolean) => void;
+  rayLabMode: RayLabMode;
+  setRayLabMode: (m: RayLabMode) => void;
+  screenEnabled: boolean;
+  setScreenEnabled: (v: boolean) => void;
+  /** Single-optic mode: distance from the mirror/lens to the screen, cm. */
+  screenDistanceCm: number;
+  setScreenDistanceCm: (v: number) => void;
+  // Free bench (positions are rail readings in cm, 0..BENCH_RAIL_LENGTH_CM)
+  benchObjectXCm: number;
+  setBenchObjectXCm: (v: number) => void;
+  benchLenses: BenchLens[];
+  setBenchLenses: React.Dispatch<React.SetStateAction<BenchLens[]>>;
+  benchScreenXCm: number;
+  setBenchScreenXCm: (v: number) => void;
 
   // Module 3: Eye Lab
   eyeCondition: EyeCondition;
@@ -93,6 +128,8 @@ interface OpticsContextValue {
   setEyeCorrectionType: (t: CorrectionLensType) => void;
   eyeCorrectionDiopter: number;
   setEyeCorrectionDiopter: (v: number) => void;
+  eyePatient: EyePatient;
+  setEyePatient: (p: EyePatient) => void;
 
   // Module 4: Optical Instruments
   instrumentId: InstrumentId;
@@ -101,8 +138,6 @@ interface OpticsContextValue {
   setCameraFocusPos: (v: number) => void;
   cameraAperture: number; // 0.2..1
   setCameraAperture: (v: number) => void;
-  lupAccommodated: boolean;
-  setLupAccommodated: (v: boolean) => void;
   lupObjectCm: number;
   setLupObjectCm: (v: number) => void;
   microscopeShift: number; // -0.5..0.5
@@ -116,7 +151,7 @@ interface OpticsContextValue {
 
   // Data Logs
   logs: ObservationLogEntry[];
-  addLog: (module: string, summary: string, metrics: string) => void;
+  addLog: (module: string, summary: string, metrics: string, data?: LensMeasurement) => void;
   clearLogs: () => void;
 }
 
@@ -150,6 +185,12 @@ export const OpticsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [objectHeightCm, setObjectHeightCm] = useState(6);
   const [showPrincipalRays, setShowPrincipalRays] = useState(true);
   const [showVirtualExtensions, setShowVirtualExtensions] = useState(true);
+  const [rayLabMode, setRayLabMode] = useState<RayLabMode>('single');
+  const [screenEnabled, setScreenEnabled] = useState(false);
+  const [screenDistanceCm, setScreenDistanceCm] = useState(30);
+  const [benchObjectXCm, setBenchObjectXCm] = useState(5);
+  const [benchLenses, setBenchLenses] = useState<BenchLens[]>(DEFAULT_BENCH_LENSES);
+  const [benchScreenXCm, setBenchScreenXCm] = useState(65);
 
   // Module 3
   const [eyeCondition, setEyeConditionState] = useState<EyeCondition>('miopi');
@@ -157,9 +198,11 @@ export const OpticsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [eyeLightIntensity, setEyeLightIntensity] = useState(60);
   const [eyeCorrectionType, setEyeCorrectionType] = useState<CorrectionLensType>('none');
   const [eyeCorrectionDiopter, setEyeCorrectionDiopter] = useState(0);
+  const [eyePatient, setEyePatient] = useState<EyePatient>(() => defaultEyePatient('miopi'));
 
   const setEyeCondition = useCallback((cond: EyeCondition) => {
     setEyeConditionState(cond);
+    setEyePatient(defaultEyePatient(cond));
     setEyeCorrectionType('none');
     setEyeCorrectionDiopter(0);
     if (cond === 'miopi') setEyeObjectMode('jauh');
@@ -170,8 +213,7 @@ export const OpticsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [instrumentId, setInstrumentId] = useState<InstrumentId>('kamera');
   const [cameraFocusPos, setCameraFocusPos] = useState(0.25);
   const [cameraAperture, setCameraAperture] = useState(0.65);
-  const [lupAccommodated, setLupAccommodated] = useState(true);
-  const [lupObjectCm, setLupObjectCm] = useState(8);
+  const [lupObjectCm, setLupObjectCm] = useState(() => magnifierMaxAccommodationObjectCm());
   const [microscopeShift, setMicroscopeShift] = useState(0);
   const [telescopeTubeDelta, setTelescopeTubeDelta] = useState(0);
   const [periscopeAngle1, setPeriscopeAngle1] = useState(45);
@@ -197,7 +239,7 @@ export const OpticsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     setCameraTriggerId((n) => n + 1);
   }, []);
 
-  const addLog = useCallback((module: string, summary: string, metrics: string) => {
+  const addLog = useCallback((module: string, summary: string, metrics: string, data?: LensMeasurement) => {
     const entry: ObservationLogEntry = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       timestamp: new Date().toLocaleTimeString('id-ID', {
@@ -208,6 +250,7 @@ export const OpticsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       module,
       summary,
       metrics,
+      ...(data ? { data } : {}),
     };
     setLogs((prev) => [entry, ...prev]);
   }, []);
@@ -264,6 +307,18 @@ export const OpticsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         setShowPrincipalRays,
         showVirtualExtensions,
         setShowVirtualExtensions,
+        rayLabMode,
+        setRayLabMode,
+        screenEnabled,
+        setScreenEnabled,
+        screenDistanceCm,
+        setScreenDistanceCm,
+        benchObjectXCm,
+        setBenchObjectXCm,
+        benchLenses,
+        setBenchLenses,
+        benchScreenXCm,
+        setBenchScreenXCm,
         eyeCondition,
         setEyeCondition,
         eyeObjectMode,
@@ -274,14 +329,14 @@ export const OpticsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         setEyeCorrectionType,
         eyeCorrectionDiopter,
         setEyeCorrectionDiopter,
+        eyePatient,
+        setEyePatient,
         instrumentId,
         setInstrumentId,
         cameraFocusPos,
         setCameraFocusPos,
         cameraAperture,
         setCameraAperture,
-        lupAccommodated,
-        setLupAccommodated,
         lupObjectCm,
         setLupObjectCm,
         microscopeShift,

@@ -1,8 +1,16 @@
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
-import { Text } from '@react-three/drei';
-import { computePeriscopeStatus } from '../../../physics/opticsEngine';
+import { Billboard, Edges, Text } from '@react-three/drei';
+import {
+  CM_PER_UNIT,
+  computeMagnifier,
+  computePeriscopeStatus,
+  PERISCOPE_LAYOUT,
+  LUP_FOCAL_CM,
+} from '../../../physics/opticsEngine';
 import { useOptics } from '../../../store/OpticsContext';
+import { TABLE_TOP_BY_MODULE } from '../tableLayout';
+import { ObserverEye3D } from '../ObserverEye3D';
 import {
   CandleOrArrow3D,
   CurvedMirror3D,
@@ -17,7 +25,6 @@ export const InstrumentsScene: React.FC = () => {
     instrumentId,
     cameraFocusPos,
     cameraAperture,
-    lupAccommodated,
     lupObjectCm,
     microscopeShift,
     telescopeTubeDelta,
@@ -25,6 +32,12 @@ export const InstrumentsScene: React.FC = () => {
     periscopeAngle2,
     showTools,
   } = useOptics();
+
+  // Hooks must run on every render, before any instrument-specific early return.
+  const status = useMemo(
+    () => computePeriscopeStatus(periscopeAngle1, periscopeAngle2),
+    [periscopeAngle1, periscopeAngle2]
+  );
 
   // 1. KAMERA
   if (instrumentId === 'kamera') {
@@ -41,11 +54,22 @@ export const InstrumentsScene: React.FC = () => {
         {/* Translucent Camera Cutaway Box */}
         <mesh position={[0.45, 0, 0]}>
           <boxGeometry args={[3.4, 3.0, 2.8]} />
-          <meshPhysicalMaterial color="#1e293b" transparent opacity={0.16} roughness={0.3} />
+          <meshPhysicalMaterial
+            color="#dbe4ee"
+            transparent
+            opacity={0.14}
+            roughness={0.04}
+            clearcoat={1}
+            clearcoatRoughness={0.03}
+            envMapIntensity={1.4}
+            depthWrite={false}
+            side={THREE.DoubleSide}
+          />
+          <Edges threshold={20} color="#334155" />
         </mesh>
 
         {/* Movable Convex Lens */}
-        <GlassLens3D variant="convex" height={2.4} thickness={0.36} position={[lensX, 0, 0]} />
+        <GlassLens3D variant="convex" height={2.4} thickness={0.36} position={[lensX, 0, 0]} mounted />
         <Text position={[lensX, 1.75, 0]} fontSize={0.24} color="#0284c7" anchorX="center">
           Lensa Cembung
         </Text>
@@ -83,13 +107,31 @@ export const InstrumentsScene: React.FC = () => {
 
   // 2. LUP (KACA PEMBESAR)
   if (instrumentId === 'lup') {
-    const fCm = 12;
-    const sU = lupObjectCm / 5;
-    const fU = fCm / 5;
-    const m = lupAccommodated ? fCm / lupObjectCm + 1 : fCm / lupObjectCm;
-    const virtX = -sU * m * 0.75;
+    const fCm = LUP_FOCAL_CM;
+    const lup = computeMagnifier(lupObjectCm, fCm);
+    const sU = lupObjectCm / CM_PER_UNIT;
+    const fU = fCm / CM_PER_UNIT;
     const objH = 0.7;
-    const virtH = Math.min(3.3, objH * m * 0.7);
+    const viewLeftX = -6.8;
+    const eyeRayX = 4.1;
+
+    // Ray 1: parallel to axis, refracted through F2 -> line y = objH * (1 - x/fU)
+    // Ray 2: through optical centre (undeviated)   -> line y = -objH * x / sU
+    const ray1Y = (x: number) => objH * (1 - x / fU);
+    const ray2Y = (x: number) => (-objH * x) / sU;
+
+    const imgXU = Number.isFinite(lup.imageDistanceCm) ? lup.imageDistanceCm / CM_PER_UNIT : -Infinity;
+    const imageInView = imgXU >= viewLeftX;
+    const imgH = imageInView ? objH * lup.lateralMagnification : 0;
+    // Dashed back-extensions end at the virtual image if visible, otherwise at the view edge.
+    const extX = imageInView ? imgXU : viewLeftX;
+
+    const modeLabel: Record<typeof lup.mode, string> = {
+      'akomodasi-maks': 'Akomodasi Maksimum',
+      'tak-berakomodasi': 'Tidak Berakomodasi (bayangan di tak hingga)',
+      berakomodasi: 'Berakomodasi',
+      'terlalu-dekat': 'Bayangan terlalu dekat',
+    };
 
     return (
       <group>
@@ -101,14 +143,16 @@ export const InstrumentsScene: React.FC = () => {
           <meshStandardMaterial color="#334155" metalness={0.4} />
         </mesh>
 
-        {/* Tiny object inside focal length */}
-        <CandleOrArrow3D x={-sU} heightU={objH} isObject label={`Benda (s=${lupObjectCm}cm)`} />
-        <CandleOrArrow3D
-          x={Math.max(-6.8, virtX)}
-          heightU={virtH}
-          isVirtual
-          label={`Bayangan Maya (${m.toFixed(1)}×)`}
-        />
+        {/* Object inside (or at) the focal length */}
+        <CandleOrArrow3D x={-sU} heightU={objH} isObject label={`Benda (s=${lupObjectCm.toFixed(1)}cm)`} />
+        {imageInView && (
+          <CandleOrArrow3D
+            x={imgXU}
+            heightU={imgH}
+            isVirtual
+            label={`Bayangan Maya (${lup.angularMagnification.toFixed(2)}×)`}
+          />
+        )}
 
         {/* Observer eye symbol on right */}
         <mesh position={[4.5, 0, 0]}>
@@ -121,25 +165,25 @@ export const InstrumentsScene: React.FC = () => {
 
         {/* Principal rays emerging toward eye + virtual back extensions */}
         <RayBeam3D start={[-sU, objH, 0]} end={[0, objH, 0]} color="#ef4444" />
-        <RayBeam3D start={[0, objH, 0]} end={[4.1, -objH * 0.4, 0]} color="#ef4444" />
+        <RayBeam3D start={[0, objH, 0]} end={[eyeRayX, ray1Y(eyeRayX), 0]} color="#ef4444" />
         <DashedRay3D
           points={[
             [0, objH, 0],
-            [Math.max(-6.8, virtX), virtH, 0],
+            [extX, ray1Y(extX), 0],
           ]}
           color="#ef4444"
         />
         <RayBeam3D start={[-sU, objH, 0]} end={[0, 0, 0]} color="#2563eb" />
-        <RayBeam3D start={[0, 0, 0]} end={[4.1, -(objH / sU) * 4.1, 0]} color="#2563eb" />
+        <RayBeam3D start={[0, 0, 0]} end={[eyeRayX, ray2Y(eyeRayX), 0]} color="#2563eb" />
         <DashedRay3D
           points={[
             [0, 0, 0],
-            [Math.max(-6.8, virtX), virtH, 0],
+            [extX, ray2Y(extX), 0],
           ]}
           color="#2563eb"
         />
         <Text position={[-fU, -0.7, 0]} fontSize={0.2} color="#64748b" anchorX="center">
-          {lupAccommodated ? 'Akomodasi Maksimum' : 'Tidak Berakomodasi'}
+          {modeLabel[lup.mode]}
         </Text>
       </group>
     );
@@ -158,15 +202,26 @@ export const InstrumentsScene: React.FC = () => {
         {/* Cutaway microscope barrel */}
         <mesh position={[0.2, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
           <cylinderGeometry args={[1.65, 1.65, 5.8, 28, 1, true]} />
-          <meshStandardMaterial color="#334155" transparent opacity={0.14} side={THREE.DoubleSide} />
+          <meshPhysicalMaterial
+            color="#dbe4ee"
+            transparent
+            opacity={0.14}
+            roughness={0.04}
+            clearcoat={1}
+            clearcoatRoughness={0.03}
+            envMapIntensity={1.4}
+            depthWrite={false}
+            side={THREE.DoubleSide}
+          />
+          <Edges threshold={20} color="#334155" />
         </mesh>
 
-        <GlassLens3D variant="convex" height={2.2} thickness={0.38} position={[obLensX, 0, 0]} />
+        <GlassLens3D variant="convex" height={2.2} thickness={0.38} position={[obLensX, 0, 0]} mounted />
         <Text position={[obLensX, 1.55, 0]} fontSize={0.23} color="#0284c7" anchorX="center">
           Lensa Objektif
         </Text>
 
-        <GlassLens3D variant="convex" height={2.8} thickness={0.34} position={[okLensX, 0, 0]} />
+        <GlassLens3D variant="convex" height={2.8} thickness={0.34} position={[okLensX, 0, 0]} mounted />
         <Text position={[okLensX, 1.8, 0]} fontSize={0.23} color="#0284c7" anchorX="center">
           Lensa Okuler
         </Text>
@@ -202,15 +257,26 @@ export const InstrumentsScene: React.FC = () => {
         <OpticalRail3D length={16} y={-1.95} showRuler={showTools} />
         <mesh position={[(obX + okX) / 2, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
           <cylinderGeometry args={[1.85, 1.4, okX - obX + 0.8, 28, 1, true]} />
-          <meshStandardMaterial color="#1e293b" transparent opacity={0.14} side={THREE.DoubleSide} />
+          <meshPhysicalMaterial
+            color="#dbe4ee"
+            transparent
+            opacity={0.14}
+            roughness={0.04}
+            clearcoat={1}
+            clearcoatRoughness={0.03}
+            envMapIntensity={1.4}
+            depthWrite={false}
+            side={THREE.DoubleSide}
+          />
+          <Edges threshold={20} color="#334155" />
         </mesh>
 
-        <GlassLens3D variant="convex" height={3.5} thickness={0.36} position={[obX, 0, 0]} />
+        <GlassLens3D variant="convex" height={3.5} thickness={0.36} position={[obX, 0, 0]} mounted />
         <Text position={[obX, 2.1, 0]} fontSize={0.24} color="#0284c7" anchorX="center">
           Objektif (f_ob besar)
         </Text>
 
-        <GlassLens3D variant="convex" height={2.1} thickness={0.34} position={[okX, 0, 0]} />
+        <GlassLens3D variant="convex" height={2.1} thickness={0.34} position={[okX, 0, 0]} mounted />
         <Text position={[okX, 1.55, 0]} fontSize={0.24} color="#0284c7" anchorX="center">
           Okuler (f_ok kecil)
         </Text>
@@ -242,75 +308,106 @@ export const InstrumentsScene: React.FC = () => {
     );
   }
 
-  // 5. PERISKOP (2 CERMIN DATAR 45 DERAJAT)
-  const status = useMemo(
-    () => computePeriscopeStatus(periscopeAngle1, periscopeAngle2),
-    [periscopeAngle1, periscopeAngle2]
-  );
-
-  // Mirror 1 at top-left (-2.2, 2.0), Mirror 2 at bottom-left (-2.2, -1.1)
-  // Incoming horizontal ray from target object (+4.2, 2.0) -> Mirror 1 (-2.2, 2.0) -> Mirror 2 (-2.2, -1.1) -> Observer (+2.8, -1.1)
-  const dev1Rad = ((periscopeAngle1 - 45) * 2 * Math.PI) / 180;
-  const dev2Rad = ((periscopeAngle2 - 45) * 2 * Math.PI) / 180;
-
-  const hit2X = -2.2 + Math.sin(dev1Rad) * 3.1;
-  const hit2Y = -1.1;
-  const exitEndX = 2.8;
-  const exitEndY = -1.1 + Math.tan(dev1Rad + dev2Rad) * 5.0;
+  // 5. PERISKOP (2 CERMIN DATAR): traced with the law of reflection in computePeriscopeStatus.
+  const P = PERISCOPE_LAYOUT;
+  const tableTop = TABLE_TOP_BY_MODULE.instruments;
+  const tubeH = P.tubeTop - P.tubeBottom;
+  // A vertical plane mirror has its silver face towards −x; rotating it by (α − 90°) gives a
+  // "/" mirror at α from the horizontal facing up-left (Cermin 2, towards the observer).
+  // Cermin 1 is turned half a turn more so its silver faces down-right, towards the object.
+  const rot2 = ((periscopeAngle2 - 90) * Math.PI) / 180;
+  const rot1 = rot2 + ((periscopeAngle1 - periscopeAngle2) * Math.PI) / 180 + Math.PI;
+  const path = status.points.map(([x, y]) => [x, y, 0] as [number, number, number]);
+  const candleLift = P.yTop - 1.2; // flame of a 1.4-unit candle sits ~1.2 above its base
 
   return (
     <group>
-      {/* Brick obstacle wall separating target object from observer */}
-      <mesh position={[1.2, 0.2, -0.5]} castShadow receiveShadow>
-        <boxGeometry args={[0.9, 3.6, 3.4]} />
-        <meshStandardMaterial color="#b45309" roughness={0.85} />
+      {/* Wall between the object and the observer */}
+      <mesh position={[P.wallX, (tableTop + P.wallTop) / 2, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.7, P.wallTop - tableTop, 3.2]} />
+        <meshStandardMaterial color="#a8552a" roughness={0.88} />
       </mesh>
-      <Text position={[1.2, 2.35, -0.5]} fontSize={0.24} color="#78350f" anchorX="center">
-        Penghalang
-      </Text>
-
-      {/* Cutaway Z-shaped Periscope Housing */}
-      <mesh position={[-2.2, 0.45, 0]}>
-        <boxGeometry args={[1.35, 4.4, 1.35]} />
-        <meshPhysicalMaterial color="#334155" transparent opacity={0.14} />
-      </mesh>
-
-      {/* Top Mirror 1 */}
-      <group position={[-2.2, 2.0, 0]} rotation={[0, 0, -(periscopeAngle1 * Math.PI) / 180]}>
-        <CurvedMirror3D variant="plane" height={1.45} />
-      </group>
-      <Text position={[-3.45, 2.0, 0]} fontSize={0.22} color="#0f172a" anchorX="right">
-        {`Cermin 1 (${periscopeAngle1}°)`}
-      </Text>
-
-      {/* Bottom Mirror 2 */}
-      <group position={[-2.2, -1.1, 0]} rotation={[0, 0, -(periscopeAngle2 * Math.PI) / 180]}>
-        <CurvedMirror3D variant="plane" height={1.45} />
-      </group>
-      <Text position={[-3.45, -1.1, 0]} fontSize={0.22} color="#0f172a" anchorX="right">
-        {`Cermin 2 (${periscopeAngle2}°)`}
-      </Text>
-
-      {/* Target Object on top right & Observer Eye on bottom right */}
-      <CandleOrArrow3D x={4.6} heightU={1.4} isObject label="Objek Atas" />
-      <group position={[3.0, -1.1, 0]}>
-        <mesh>
-          <sphereGeometry args={[0.38, 20, 20]} />
-          <meshStandardMaterial color={status.hitsEye ? '#16a34a' : '#94a3b8'} />
-        </mesh>
-        <Text position={[0, -0.65, 0]} fontSize={0.24} color="#0f172a" anchorX="center">
-          Mata Pengamat
+      <Billboard position={[P.wallX, P.wallTop - 0.4, 1.95]}>
+        <Text fontSize={0.24} color="#78350f" anchorX="center" outlineWidth={0.012} outlineColor="#ffffff">
+          Penghalang
         </Text>
+      </Billboard>
+
+      {/* Periscope tube: clear acrylic so the mirrors are visible, on a base plate */}
+      <mesh position={[P.tubeX, (P.tubeTop + P.tubeBottom) / 2, 0]}>
+        <boxGeometry args={[P.tubeHalfW * 2, tubeH, P.tubeHalfW * 2]} />
+        <meshPhysicalMaterial
+          color="#dbe4ee"
+          transparent
+          opacity={0.14}
+          roughness={0.04}
+          clearcoat={1}
+          clearcoatRoughness={0.03}
+          envMapIntensity={1.4}
+          depthWrite={false}
+          side={THREE.DoubleSide}
+        />
+        <Edges threshold={20} color="#334155" />
+      </mesh>
+      <mesh position={[P.tubeX, (P.tubeBottom + tableTop) / 2, 0]} castShadow receiveShadow>
+        <boxGeometry args={[P.tubeHalfW * 2 + 0.3, P.tubeBottom - tableTop, P.tubeHalfW * 2 + 0.3]} />
+        <meshStandardMaterial color="#1d2025" metalness={0.6} roughness={0.45} />
+      </mesh>
+      {/* Openings: upper one faces the object, lower one faces the observer */}
+      {[
+        { x: P.tubeX + P.tubeHalfW + 0.005, y: P.yTop },
+        { x: P.tubeX - P.tubeHalfW - 0.005, y: P.yBot },
+      ].map((o) => (
+        <mesh key={o.x} position={[o.x, o.y, 0]} rotation={[0, Math.PI / 2, 0]}>
+          <ringGeometry args={[0.36, 0.42, 40]} />
+          <meshStandardMaterial color="#1d2025" metalness={0.6} roughness={0.4} side={THREE.DoubleSide} />
+        </mesh>
+      ))}
+
+      {/* Mirrors */}
+      <group position={[P.tubeX, P.yTop, 0]} rotation={[0, 0, rot1]}>
+        <CurvedMirror3D variant="plane" height={P.mirrorLen} />
+      </group>
+      <group position={[P.tubeX, P.yBot, 0]} rotation={[0, 0, rot2]}>
+        <CurvedMirror3D variant="plane" height={P.mirrorLen} />
+      </group>
+      <Billboard position={[P.tubeX - P.tubeHalfW - 0.15, P.yTop + 0.55, P.tubeHalfW + 0.3]}>
+        <Text fontSize={0.22} color="#0f172a" anchorX="right" outlineWidth={0.012} outlineColor="#ffffff">
+          {`Cermin 1 (${periscopeAngle1}°)`}
+        </Text>
+      </Billboard>
+      <Billboard position={[P.tubeX - P.tubeHalfW - 0.15, P.yBot - 0.6, P.tubeHalfW + 0.3]}>
+        <Text fontSize={0.22} color="#0f172a" anchorX="right" outlineWidth={0.012} outlineColor="#ffffff">
+          {`Cermin 2 (${periscopeAngle2}°)`}
+        </Text>
+      </Billboard>
+
+      {/* Object behind the wall (raised so its flame is level with the upper opening) */}
+      <group position={[0, candleLift, 0]}>
+        <CandleOrArrow3D x={P.objectX} heightU={1.4} isObject label="Objek" standBaseY={tableTop - candleLift} />
       </group>
 
-      {/* Reflected Ray Path */}
-      <RayBeam3D start={[4.6, 2.0, 0]} end={[-2.2, 2.0, 0]} color="#ef4444" />
-      <RayBeam3D start={[-2.2, 2.0, 0]} end={[hit2X, hit2Y, 0]} color="#ef4444" />
-      <RayBeam3D
-        start={[hit2X, hit2Y, 0]}
-        end={[exitEndX, exitEndY, 0]}
-        color={status.hitsEye ? '#16a34a' : '#f97316'}
+      {/* Observer on the far side of the periscope, level with the lower opening */}
+      <ObserverEye3D
+        position={[P.eyeX, P.eyeY, 0]}
+        radius={P.eyeR}
+        standBaseY={tableTop}
+        label={status.hitsEye ? 'Mata Pengamat — melihat objek' : 'Mata Pengamat'}
+        seesLight={status.hitsEye}
       />
+
+      {/* Light path: object → Cermin 1 → Cermin 2 → out of the lower opening */}
+      {path.slice(0, -1).map((pt, i) => {
+        const last = i === path.length - 2;
+        return (
+          <RayBeam3D
+            key={i}
+            start={pt}
+            end={path[i + 1]}
+            color={last ? (status.hitsEye ? '#16a34a' : '#f97316') : '#ef4444'}
+          />
+        );
+      })}
     </group>
   );
 };
