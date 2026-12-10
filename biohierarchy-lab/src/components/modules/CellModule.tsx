@@ -523,7 +523,7 @@ export const CellModule: React.FC = () => {
                       fill="#ffffff"
                       fontSize="18"
                       fontWeight="700"
-                      fontFamily="Plus Jakarta Sans, sans-serif"
+                      fontFamily="Google Sans, sans-serif"
                     >
                       {org.name}
                     </text>
