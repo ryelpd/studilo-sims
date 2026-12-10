@@ -497,10 +497,10 @@ export const OpticalRail3D: React.FC<OpticalRail3DProps> = ({
       {showFocalMarkers && (
         <group>
           {[
-            { x: -fU, label: 'F₁' },
-            { x: -2 * fU, label: '2F₁' },
-            { x: fU, label: 'F₂' },
-            { x: 2 * fU, label: '2F₂' },
+            { x: -fU, label: 'F1' },
+            { x: -2 * fU, label: '2F1' },
+            { x: fU, label: 'F2' },
+            { x: 2 * fU, label: '2F2' },
           ]
             .filter((m) => Math.abs(m.x) <= length / 2)
             .map((m) => (

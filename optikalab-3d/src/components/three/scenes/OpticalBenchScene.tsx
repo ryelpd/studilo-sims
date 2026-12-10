@@ -474,12 +474,12 @@ export const OpticalBenchScene: React.FC = () => {
 
       <Billboard position={[-4.5, 2.8, 1.2]}>
         <Text fontSize={0.28} color="#0f172a" anchorX="center">
-          {`${medTop.name} (n₁ = ${medTop.n.toFixed(2)})`}
+          {`${medTop.name} (n1 = ${medTop.n.toFixed(2)})`}
         </Text>
       </Billboard>
       <Billboard position={[-4.5, -1.4, 2.4]}>
         <Text fontSize={0.28} color="#0f172a" anchorX="center">
-          {`${medBot.name} (n₂ = ${medBot.n.toFixed(2)})`}
+          {`${medBot.name} (n2 = ${medBot.n.toFixed(2)})`}
         </Text>
       </Billboard>
 
