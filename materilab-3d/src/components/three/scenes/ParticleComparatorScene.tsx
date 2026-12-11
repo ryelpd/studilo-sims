@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { TABLE_TOP_Y } from '../SceneViewport';
@@ -14,8 +14,21 @@ import {
   MagnetPull,
   MicroLensBubble,
   Puffs,
+  Thermometer,
   TripodGauze,
 } from '../labGlassware';
+import {
+  BoilBubbles,
+  changeProgress,
+  GauzeGlow,
+  HEAT_CHANGE,
+  HEAT_END,
+  HEAT_IGNITE,
+  heatStepAt,
+  heatTemperature,
+  MoltenSulfur,
+  useHeatClock,
+} from './heatTest';
 import { useMateri } from '../../../store/MateriContext';
 import { COMPOUNDS_M1, ELEMENTS_M1, evaluateQuickTest, MIXTURES_M1 } from '../../../chemistry/chemistryEngine';
 
@@ -28,6 +41,8 @@ const PILE_R = 0.76;
 const HEAT_LIFT = 1.42;
 const LENS_Y = 3.75;
 const MAG_LEN = 1.0;
+/** Labels sit just above the table top, in front of each vessel (vessel groups are lifted while heating). */
+const LABEL_BASE = (heat: boolean) => (heat ? -HEAT_LIFT : 0);
 
 /** Glass cover plate on a gas jar. */
 const CoverPlate: React.FC = () => (
@@ -60,7 +75,7 @@ function magnetPose(t: number) {
 }
 
 export const ParticleComparatorScene: React.FC = () => {
-  const { selectedElement, selectedCompoundM1, selectedMixtureM1, mixtureRatio, quickTest, microView } = useMateri();
+  const { selectedElement, selectedCompoundM1, selectedMixtureM1, mixtureRatio, quickTest, microView, heatNonce, setHeatStep } = useMateri();
 
   const elem = ELEMENTS_M1[selectedElement];
   const comp = COMPOUNDS_M1[selectedCompoundM1];
@@ -73,6 +88,32 @@ export const ParticleComparatorScene: React.FC = () => {
   const heat = quickTest === 'heat';
   const magnet = quickTest === 'magnet';
   const baseY = heat ? T + HEAT_LIFT : T;
+
+  /* ---------- Heat-test timeline ---------- */
+  const ht = useHeatClock(heat, `${heatNonce}|${selectedElement}|${selectedCompoundM1}|${selectedMixtureM1}`);
+  const step = heat ? heatStepAt(ht) : 0;
+  useEffect(() => {
+    setHeatStep(step);
+  }, [step, setHeatStep]);
+  const u = heat ? changeProgress(ht) : 0; // 0..1 during "amati perubahan"
+  const lit = heat && ht >= 0.35;
+  const flameK = heat ? THREE.MathUtils.clamp((ht - 0.35) / (HEAT_IGNITE - 0.35), 0, 1) : 0;
+  const hot = heat ? THREE.MathUtils.clamp((ht - HEAT_IGNITE) / (HEAT_CHANGE - HEAT_IGNITE), 0, 1) : 0;
+  const showResult = heat && step === 3;
+  // Compound H2O boils but stays H2O; salt water loses all its water by ~85% of the phase
+  const compBoil = heat && comp.state === 'liquid' && ht >= HEAT_CHANGE - 0.4;
+  const compFill = comp.state === 'liquid' ? 0.55 - (heat ? 0.22 * u : 0) : 0;
+  const saltWater = selectedMixtureM1 === 'air_garam';
+  const evap = saltWater && heat ? THREE.MathUtils.clamp(u / 0.85, 0, 1) : 0;
+  const waterGoneAt = HEAT_CHANGE + 0.85 * (HEAT_END - HEAT_CHANGE);
+  const mixFill = mix.state === 'liquid' ? 0.55 * (1 - evap) : 0;
+  const mixBoil = heat && saltWater && ht >= HEAT_CHANGE - 0.4 && evap < 1;
+  const melt = heat && selectedMixtureM1 === 'besi_belerang' ? THREE.MathUtils.clamp((u - 0.1) / 0.6, 0, 1) : 0;
+  const tElem = Math.round(heatTemperature(ht, elem.state === 'gas' ? 'gas' : 'solid'));
+  const tComp = Math.round(heatTemperature(ht, comp.state === 'liquid' ? 'water' : comp.state === 'gas' ? 'gas' : 'solid'));
+  const tMix = Math.round(heatTemperature(ht, saltWater ? 'water' : mix.state === 'gas' ? 'gas' : 'solid', saltWater ? waterGoneAt : undefined));
+  const status = (temp: number, changing: string, steady: string) =>
+    step === 0 ? 'Menyalakan pembakar...' : step === 1 ? `Dipanaskan: ${temp} C` : step === 2 ? `${temp} C - ${changing}` : steady;
 
   const magnetRef = useRef<THREE.Group>(null);
   const pull0 = useRef<MagnetPull>({ on: false, x: 0, y: 0, z: 0, mode: 'tip' });
@@ -96,15 +137,17 @@ export const ParticleComparatorScene: React.FC = () => {
     } else {
       for (let i = 0; i < 3; i++) pullRefs[i].current.on = false;
     }
-    // Calm, physically accurate in-plane thermal bobbing (zero Y-axis spin so nothing clips the lens!)
+    // Calm in-plane thermal bobbing; hotter samples jiggle faster and wider (kinetic particle theory)
+    const k = 1 + hot * 2.5;
+    const f = 1 + hot * 3;
     if (microElemRef.current) {
-      microElemRef.current.position.set(Math.sin(t * 1.4) * 0.016, Math.cos(t * 1.8) * 0.016, 0);
+      microElemRef.current.position.set(Math.sin(t * 1.4 * f) * 0.016 * k, Math.cos(t * 1.8 * f) * 0.016 * k, 0);
     }
     if (microCompRef.current) {
-      microCompRef.current.position.set(Math.cos(t * 1.3) * 0.014, Math.sin(t * 1.7) * 0.014, 0);
+      microCompRef.current.position.set(Math.cos(t * 1.3 * f) * 0.014 * k, Math.sin(t * 1.7 * f) * 0.014 * k, 0);
     }
     if (microMixRef.current) {
-      microMixRef.current.position.set(Math.sin(t * 1.5) * 0.018, Math.cos(t * 1.2) * 0.018, 0);
+      microMixRef.current.position.set(Math.sin(t * 1.5 * f) * 0.018 * k, Math.cos(t * 1.2 * f) * 0.018 * k, 0);
     }
   });
 
@@ -161,7 +204,15 @@ export const ParticleComparatorScene: React.FC = () => {
   })();
 
   const vesselLabel = (text: string, color: string) => (
-    <LabLabel position={[0, -0.35 + (heat ? -HEAT_LIFT + 0.05 : 0), 1.25]} text={text} color={color} fontSize={0.24} />
+    <LabLabel position={[0, LABEL_BASE(heat) + 0.66, 1.3]} text={text} color={color} fontSize={0.22} />
+  );
+
+  /** Heat-test status under each vessel: live temperature, then the conclusion in two lines. */
+  const heatTag = (line1: string, line2: string | null, color: string) => (
+    <>
+      <LabLabel position={[0, LABEL_BASE(true) + 0.38, 1.3]} text={line1} color={color} fontSize={0.18} />
+      {line2 && <LabLabel position={[0, LABEL_BASE(true) + 0.15, 1.3]} text={line2} color={color} fontSize={0.14} />}
+    </>
   );
 
   return (
@@ -169,8 +220,9 @@ export const ParticleComparatorScene: React.FC = () => {
       {heat &&
         VESSEL_X.map((x) => (
           <group key={x}>
-            <BunsenBurner position={[x, T, 0]} lit scale={0.92} hoseTo={[-0.5, 0.06, -1.7]} />
+            <BunsenBurner position={[x, T, 0]} lit={lit} scale={0.92 * (0.75 + 0.25 * flameK)} hoseTo={[-0.5, 0.06, -1.7]} />
             <TripodGauze position={[x, T, 0]} height={HEAT_LIFT} />
+            <GauzeGlow position={[x, T + HEAT_LIFT + 0.012, 0]} strength={hot * 0.8} />
           </group>
         ))}
 
@@ -188,9 +240,14 @@ export const ParticleComparatorScene: React.FC = () => {
         {elem.state === 'gas' && <CoverPlate />}
         {elem.state === 'gas' && <LabLabel position={[0, 0.9, 0.95]} text="gas tak berwarna" color="#64748b" fontSize={0.16} />}
         {vesselLabel(`UNSUR: ${elem.formula}`, '#0369a1')}
-        {quickTest !== 'none' && (
+        {heat && elem.state !== 'gas' && <Thermometer position={[0.42, 0.06, 0.25]} rotation={[0, 0, -0.2]} length={2.1} reading={(tElem - 15) / 300} />}
+        {heat &&
+          (showResult
+            ? heatTag(`${elem.formula} tetap ${elem.formula}`, 'Unsur tidak bisa diuraikan lagi', '#0369a1')
+            : heatTag(status(tElem, 'tidak ada perubahan zat', ''), null, '#475569'))}
+        {magnet && (
           <LabLabel
-            position={[0, -0.7 + (heat ? -HEAT_LIFT + 0.05 : 0), 1.25]}
+            position={[0, LABEL_BASE(heat) + 0.36, 1.3]}
             text={elemEval.magneticPull ? 'Tertarik Magnet' : heat ? 'Tidak Terurai' : 'Tidak Tertarik'}
             color={elemEval.magneticPull ? '#059669' : '#475569'}
             fontSize={0.19}
@@ -238,7 +295,7 @@ export const ParticleComparatorScene: React.FC = () => {
           radius={BEAKER_R}
           height={BEAKER_H}
           maxMl={250}
-          fillFraction={comp.state === 'liquid' ? (heat ? 0.45 : 0.55) : 0}
+          fillFraction={compFill}
           liquidColor="#dff3fd"
           liquidOpacity={0.4}
         >
@@ -259,15 +316,23 @@ export const ParticleComparatorScene: React.FC = () => {
         </BorosilicateBeaker>
         {comp.state === 'gas' && <CoverPlate />}
         {comp.state === 'gas' && <LabLabel position={[0, 0.9, 0.95]} text="gas tak berwarna" color="#64748b" fontSize={0.16} />}
-        {heat && comp.state === 'liquid' && (
+        {compBoil && <BoilBubbles floor={FLOOR} level={FLOOR + compFill * BEAKER_H} radius={BEAKER_R * 0.75} intensity={0.4 + u * 0.6} />}
+        {compBoil && (
           <group position={[0, BEAKER_H, 0]}>
-            <Puffs active count={10} height={1.3} spread={0.35} opacity={0.3} />
+            <Puffs active count={12} height={1.5} spread={0.4} opacity={0.35} />
           </group>
         )}
         {vesselLabel(`SENYAWA: ${comp.formula}`, '#7c3aed')}
-        {quickTest !== 'none' && (
+        {heat && comp.state !== 'gas' && <Thermometer position={[0.42, 0.06, 0.25]} rotation={[0, 0, -0.2]} length={2.1} reading={(tComp - 15) / 300} />}
+        {heat &&
+          (showResult
+            ? comp.state === 'liquid'
+              ? heatTag('Mendidih: uap air tetap H2O', 'Tidak terurai menjadi H2 + O2', '#6d28d9')
+              : heatTag(`${comp.formula} tetap ${comp.formula}`, 'Ikatan kimia tidak putus', '#6d28d9')
+            : heatTag(status(tComp, comp.state === 'liquid' ? 'mendidih, suhu tetap 100 C' : 'tidak terurai', ''), null, '#475569'))}
+        {magnet && (
           <LabLabel
-            position={[0, -0.7 + (heat ? -HEAT_LIFT + 0.05 : 0), 1.25]}
+            position={[0, LABEL_BASE(heat) + 0.36, 1.3]}
             text={compEval.separated ? 'Terpisah' : 'Ikatan Tetap'}
             color="#6d28d9"
             fontSize={0.19}
@@ -339,14 +404,29 @@ export const ParticleComparatorScene: React.FC = () => {
           radius={BEAKER_R}
           height={BEAKER_H}
           maxMl={250}
-          fillFraction={mix.state === 'liquid' ? (mixEval.evaporatesSolvent ? 0.1 : 0.55) : 0}
+          fillFraction={mixFill}
           liquidColor="#e3f3fb"
           liquidOpacity={0.4}
-          sedimentLevel={mixEval.evaporatesSolvent ? 0.35 : 0}
-          sedimentColor="#f4f6f8"
         >
+          {saltWater && evap > 0.25 && (
+            <group position={[0, FLOOR, 0]} scale={[1, THREE.MathUtils.clamp((evap - 0.25) / 0.75, 0.05, 1), 1]}>
+              <GranularPile
+                radius={PILE_R}
+                height={0.12}
+                colors={['#ffffff', '#f1f5f9', '#e2e8f0']}
+                baseColor="#f8fafc"
+                shape="cube"
+                size={0.05}
+                roughness={0.3}
+                count={360}
+                seed={44}
+              />
+            </group>
+          )}
           {mix.state === 'solid' && (
             <group position={[0, FLOOR, 0]}>
+              <MoltenSulfur floor={0} radius={PILE_R} melt={melt} />
+              <group scale={[1, 1 - melt * 0.7, 1]}>
               <GranularPile
                 radius={PILE_R}
                 height={0.3 - mixtureRatio * 0.1}
@@ -358,6 +438,7 @@ export const ParticleComparatorScene: React.FC = () => {
                 count={520}
                 seed={31}
               />
+              </group>
               <group position={[0, 0.02, 0]}>
                 <MagneticFilings key={filingCount} radius={PILE_R * 0.92} height={0.3 - mixtureRatio * 0.1} count={filingCount} pull={pullRefs[2]} />
               </group>
@@ -366,15 +447,33 @@ export const ParticleComparatorScene: React.FC = () => {
         </BorosilicateBeaker>
         {mix.state === 'gas' && <CoverPlate />}
         {mix.state === 'gas' && <LabLabel position={[0, 0.9, 0.95]} text="campuran gas tak berwarna" color="#64748b" fontSize={0.16} />}
-        {heat && mix.state === 'liquid' && (
+        {mixBoil && <BoilBubbles floor={FLOOR} level={FLOOR + mixFill * BEAKER_H} radius={BEAKER_R * 0.75} intensity={0.4 + u * 0.6} />}
+        {mixBoil && (
           <group position={[0, BEAKER_H, 0]}>
-            <Puffs active count={10} height={1.3} spread={0.35} opacity={0.3} />
+            <Puffs active count={12} height={1.5} spread={0.4} opacity={0.35} />
           </group>
         )}
         {vesselLabel(`CAMPURAN: ${mix.formula}`, '#059669')}
-        {quickTest !== 'none' && (
+        {heat && mix.state !== 'gas' && <Thermometer position={[0.42, 0.06, 0.25]} rotation={[0, 0, -0.2]} length={2.1} reading={(tMix - 15) / 300} />}
+        {heat &&
+          (showResult
+            ? saltWater
+              ? heatTag('TERPISAH: air menguap, garam tertinggal', 'Pemisahan fisika (penguapan)', '#059669')
+              : selectedMixtureM1 === 'besi_belerang'
+                ? heatTag('TIDAK terpisah: belerang meleleh', 'Besi tetap tercampur, pakai magnet', '#d97706')
+                : heatTag('TIDAK terpisah: gas tetap bercampur', 'Pakai metode lain', '#d97706')
+            : heatTag(
+                status(
+                  tMix,
+                  saltWater ? (evap < 1 ? 'air menguap...' : 'air habis, garam tersisa') : selectedMixtureM1 === 'besi_belerang' ? 'belerang meleleh...' : 'gas memuai',
+                  '',
+                ),
+                null,
+                '#475569',
+              ))}
+        {magnet && (
           <LabLabel
-            position={[0, -0.7 + (heat ? -HEAT_LIFT + 0.05 : 0), 1.25]}
+            position={[0, LABEL_BASE(heat) + 0.36, 1.3]}
             text={mixEval.separated ? 'TERPISAH SECARA FISIKA!' : 'Perlu Metode Lain'}
             color={mixEval.separated ? '#059669' : '#d97706'}
             fontSize={0.2}
@@ -401,6 +500,7 @@ export const ParticleComparatorScene: React.FC = () => {
                 ] as const
               ).map(([bx, by], idx) => {
                 const isCompA = idx < countA;
+                if (saltWater && !isCompA && evap >= 1) return null;
                 const colorA = selectedMixtureM1 === 'besi_belerang' ? '#7b838d' : selectedMixtureM1 === 'air_garam' ? '#10b981' : '#ef4444';
                 const colorB = selectedMixtureM1 === 'besi_belerang' ? '#eab308' : selectedMixtureM1 === 'air_garam' ? '#38bdf8' : '#94a3b8';
                 // When magnet pulls Fe in Fe+S, cleanly separate A upward and B downward without overlapping
@@ -408,7 +508,8 @@ export const ParticleComparatorScene: React.FC = () => {
                   ? isCompA
                     ? 0.24 + (idx % 3) * 0.14
                     : -0.18 - ((idx - countA) % 3) * 0.15
-                  : by;
+                  : by + (!isCompA && evap > 0 ? evap * 1.3 * (0.6 + (idx % 3) * 0.25) : 0);
+                if (!isCompA && saltWater && sepY > 0.62) return null;
                 const sepX = mixEval.magneticPull
                   ? isCompA
                     ? ((idx % 4) - 1.5) * 0.24

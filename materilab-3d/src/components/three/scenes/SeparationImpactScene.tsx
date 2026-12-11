@@ -34,6 +34,7 @@ import {
 import { getFilterPaperMaps, getGranularMaps } from '../pbr/textures';
 import { useMateri } from '../../../store/MateriContext';
 import { CityAirDiorama } from './cityDiorama';
+import { RiverEcosystemDiorama } from './riverDiorama';
 import { evaluateImpactMetrics, evaluateSeparation, IMPACT_CASES, SEPARATION_CASES } from '../../../chemistry/chemistryEngine';
 
 const T = TABLE_TOP_Y;
@@ -725,142 +726,6 @@ const OralitDiorama: React.FC<{ quality: number }> = ({ quality }) => {
   );
 };
 
-/** Sand bed with scattered pebbles filling a rectangle. */
-const PebbleBed: React.FC<{ w: number; d: number; y: number; count?: number }> = ({ w, d, y, count = 220 }) => {
-  const ref = useRef<THREE.InstancedMesh>(null);
-  const sand = useMemo(() => getGranularMaps('#9a8462', 0.35, [6, 3]), []);
-  useEffect(() => {
-    const m = ref.current;
-    if (!m) return;
-    const o = new THREE.Object3D();
-    const c = new THREE.Color();
-    let seed = 99;
-    const rnd = () => {
-      seed = (seed * 16807) % 2147483647;
-      return seed / 2147483647;
-    };
-    for (let i = 0; i < count; i++) {
-      o.position.set((rnd() - 0.5) * (w - 0.2), y + 0.02 + rnd() * 0.04, (rnd() - 0.5) * (d - 0.2));
-      o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
-      const s = 0.5 + rnd() * 0.9;
-      o.scale.set(s * (1 + rnd() * 0.5), s * 0.6, s);
-      o.updateMatrix();
-      m.setMatrixAt(i, o.matrix);
-      c.set(['#8a7353', '#6f6a62', '#a08a66', '#5e5a55'][i % 4]).offsetHSL(0, 0, (rnd() - 0.5) * 0.1);
-      m.setColorAt(i, c);
-    }
-    m.instanceMatrix.needsUpdate = true;
-    if (m.instanceColor) m.instanceColor.needsUpdate = true;
-  }, [w, d, y, count]);
-  return (
-    <group>
-      <mesh position={[0, y - 0.09, 0]} receiveShadow>
-        <boxGeometry args={[w, 0.18, d]} />
-        <meshStandardMaterial map={sand.map} normalMap={sand.normalMap} roughness={0.95} />
-      </mesh>
-      <instancedMesh ref={ref} args={[undefined, undefined, count]} castShadow receiveShadow>
-        <dodecahedronGeometry args={[0.07, 1]} />
-        <meshStandardMaterial roughness={0.75} />
-      </instancedMesh>
-    </group>
-  );
-};
-
-const RiverDiorama: React.FC<{ quality: number; title: string; statusColor: string; score: number }> = ({ quality, title, statusColor, score }) => {
-  const waterCol = new THREE.Color('#5b5a3c').lerp(new THREE.Color('#7cc4e4'), quality).getStyle();
-  const W = 5.6;
-  const D = 2.4;
-  const H = 2.0;
-  const fishRefs = useRef<THREE.Group[]>([]);
-  const fishCount = Math.round(quality * 5);
-  useFrame(({ clock }) => {
-    const t = clock.getElapsedTime();
-    fishRefs.current.forEach((f, i) => {
-      if (!f) return;
-      const a = t * (0.35 + i * 0.07) + i * 1.7;
-      f.position.set(Math.sin(a) * (1.8 - i * 0.2), T + 0.9 + (i % 3) * 0.28 + Math.sin(t * 2 + i) * 0.05, Math.cos(a * 0.7) * 0.6);
-      f.rotation.y = Math.atan2(Math.cos(a), 0) > 0 ? 0 : Math.PI;
-    });
-  });
-  return (
-    <group>
-      {/* Tank frame */}
-      <mesh position={[0, T + 0.04, 0]} receiveShadow castShadow>
-        <boxGeometry args={[W + 0.14, 0.08, D + 0.14]} />
-        <meshStandardMaterial color="#202429" roughness={0.5} metalness={0.4} />
-      </mesh>
-      <PebbleBed w={W - 0.06} d={D - 0.06} y={T + 0.26} />
-      {/* Plants */}
-      {[-2.2, -1.6, 1.8, 2.3].map((x, i) => (
-        <group key={x} position={[x, T + 0.25, (i % 2 ? -0.7 : 0.6)]}>
-          {[0, 1, 2].map((k) => (
-            <mesh key={k} position={[k * 0.08 - 0.08, 0.45, 0]} rotation={[0, k, (k - 1) * 0.15]}>
-              <boxGeometry args={[0.06, 0.9 + k * 0.15, 0.01]} />
-              <meshStandardMaterial color={new THREE.Color('#2f7d32').lerp(new THREE.Color('#6b6a3a'), 1 - quality)} roughness={0.7} side={THREE.DoubleSide} />
-            </mesh>
-          ))}
-        </group>
-      ))}
-      {Array.from({ length: fishCount }).map((_, i) => (
-        <group
-          key={i}
-          ref={(el) => {
-            if (el) fishRefs.current[i] = el;
-          }}
-        >
-          <mesh scale={[1, 0.45, 0.3]}>
-            <sphereGeometry args={[0.13, 16, 12]} />
-            <meshPhysicalMaterial color={i % 2 ? '#f59e0b' : '#e2e8f0'} roughness={0.3} clearcoat={0.8} />
-          </mesh>
-          <mesh position={[-0.15, 0, 0]} rotation={[0, 0, Math.PI / 2]} scale={[1, 1, 0.3]}>
-            <coneGeometry args={[0.07, 0.1, 8]} />
-            <meshStandardMaterial color={i % 2 ? '#ea580c' : '#cbd5e1'} />
-          </mesh>
-        </group>
-      ))}
-      {/* Water */}
-      <mesh position={[0, T + 0.08 + (H - 0.2) / 2, 0]} renderOrder={LIQUID_RENDER_ORDER}>
-        <boxGeometry args={[W - 0.04, H - 0.2, D - 0.04]} />
-        <LiquidMaterial color={waterCol} opacity={0.82 - quality * 0.35} roughness={0.1} />
-      </mesh>
-      {/* Oil / detergent slick with iridescent sheen */}
-      {quality < 0.85 && (
-        <mesh position={[-0.8, T + H - 0.11, 0]} rotation={[-Math.PI / 2, 0, 0.3]} scale={[1.4, 0.62, 1]} renderOrder={LIQUID_RENDER_ORDER + 1}>
-          <circleGeometry args={[1.4 * (1 - quality) + 0.3, 40]} />
-          <meshPhysicalMaterial
-            color="#5a4a22"
-            transparent
-            opacity={0.5}
-            roughness={0.08}
-            metalness={0.2}
-            iridescence={1}
-            iridescenceIOR={1.6}
-            iridescenceThicknessRange={[200, 800]}
-            depthWrite={false}
-          />
-        </mesh>
-      )}
-      {/* Glass walls */}
-      <mesh position={[0, T + 0.08 + H / 2, 0]} renderOrder={GLASS_RENDER_ORDER}>
-        <boxGeometry args={[W, H, D]} />
-        <Glass opacity={0.08} edge={0.35} />
-      </mesh>
-      {/* Effluent pipe pouring in */}
-      <mesh position={[-W / 2 - 0.15, T + H + 0.25, 0]} rotation={[0, 0, Math.PI / 2 - 0.2]} castShadow>
-        <cylinderGeometry args={[0.12, 0.12, 1.0, 20]} />
-        <meshStandardMaterial color="#6b7280" roughness={0.6} metalness={0.4} />
-      </mesh>
-      {quality < 0.9 && (
-        <mesh position={[-W / 2 + 0.38, T + H - 0.05, 0]} renderOrder={LIQUID_RENDER_ORDER + 1}>
-          <cylinderGeometry args={[0.05, 0.08, 0.55, 12]} />
-          <LiquidMaterial color="#4d4a2e" opacity={0.8} />
-        </mesh>
-      )}
-      <LabLabel position={[0, T + H + 0.75, 0]} text={`${title} — Kualitas Air & Oksigen: ${score}%`} color={statusColor} fontSize={0.23} />
-    </group>
-  );
-};
-
 const ImpactDiorama: React.FC = () => {
   const { impactCase, impactIntensity, mitigationLevel } = useMateri();
   const cSpec = IMPACT_CASES[impactCase];
@@ -882,7 +747,16 @@ const ImpactDiorama: React.FC = () => {
         score={metrics.qualityScorePct}
       />
     );
-  return <RiverDiorama quality={q} title={cSpec.title} statusColor={statusColor} score={metrics.qualityScorePct} />;
+  return (
+    <RiverEcosystemDiorama
+      quality={q}
+      intensity={impactIntensity}
+      mitigation={mitigationLevel}
+      title={cSpec.title}
+      statusColor={statusColor}
+      score={metrics.qualityScorePct}
+    />
+  );
 };
 
 /* ============================================================================

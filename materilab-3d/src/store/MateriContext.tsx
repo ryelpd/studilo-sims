@@ -50,6 +50,11 @@ interface MateriContextValue {
   setMixtureRatio: (r: number) => void;
   quickTest: QuickTestType;
   setQuickTest: (t: QuickTestType) => void;
+  /** Heat-test animation step (0 ignite … 3 conclusion), published by the scene. */
+  heatStep: number;
+  setHeatStep: (s: number) => void;
+  heatNonce: number;
+  restartHeat: () => void;
 
   // Modul 2: Bedah Senyawa
   selectedDailyCompound: DailyCompoundId;
@@ -117,6 +122,9 @@ export const MateriProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [selectedMixtureM1, setSelectedMixtureM1] = useState<MixtureM1Id>('besi_belerang');
   const [mixtureRatio, setMixtureRatio] = useState(0.5);
   const [quickTest, setQuickTest] = useState<QuickTestType>('none');
+  const [heatStep, setHeatStep] = useState(0);
+  const [heatNonce, setHeatNonce] = useState(0);
+  const restartHeat = useCallback(() => setHeatNonce((n) => n + 1), []);
 
   // Modul 2
   const [selectedDailyCompound, setSelectedDailyCompoundState] = useState<DailyCompoundId>('H2O');
@@ -259,6 +267,10 @@ export const MateriProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         setMixtureRatio,
         quickTest,
         setQuickTest,
+        heatStep,
+        setHeatStep,
+        heatNonce,
+        restartHeat,
         selectedDailyCompound,
         setSelectedDailyCompound,
         highlightedElement,

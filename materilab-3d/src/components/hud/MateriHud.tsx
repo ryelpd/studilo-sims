@@ -83,6 +83,60 @@ const SliderRow: React.FC<{
   </div>
 );
 
+/** Step-by-step guide + per-container conclusion for the heating test. */
+const HeatTestCard: React.FC = () => {
+  const ctx = useMateri();
+  const step = ctx.heatStep;
+  const rows: { label: string; kind: 'unsur' | 'senyawa' | 'campuran'; id: string; tone: string }[] = [
+    { label: `Wadah 1 · ${ELEMENTS_M1[ctx.selectedElement].formula}`, kind: 'unsur', id: ctx.selectedElement, tone: 'text-sky-800' },
+    { label: `Wadah 2 · ${COMPOUNDS_M1[ctx.selectedCompoundM1].formula}`, kind: 'senyawa', id: ctx.selectedCompoundM1, tone: 'text-violet-800' },
+    { label: `Wadah 3 · ${MIXTURES_M1[ctx.selectedMixtureM1].formula}`, kind: 'campuran', id: ctx.selectedMixtureM1, tone: 'text-emerald-800' },
+  ];
+  const hints = [
+    'Pembakar Bunsen dinyalakan di bawah ketiga wadah.',
+    'Wadah dipanaskan. Perhatikan termometer: partikel bergerak makin cepat (lihat lensa).',
+    'Amati: apakah zat terurai atau komponennya terpisah? Air mendidih tetap 100 °C.',
+    'Hanya campuran yang komponennya bisa dipisah secara fisika (di sini: air garam).',
+  ];
+  return (
+    <div className="space-y-2 rounded-xl bg-amber-50 p-2.5 text-[11px] leading-relaxed text-slate-700">
+      <div className="flex items-center justify-between">
+        <strong className="text-amber-900">Uji Pemanasan</strong>
+        <span className="font-bold text-amber-700">Langkah {Math.min(step + 1, 4)}/4</span>
+      </div>
+      <ol className="grid grid-cols-4 gap-1">
+        {['Nyalakan', 'Panaskan', 'Amati', 'Simpulkan'].map((s, i) => (
+          <li
+            key={s}
+            className={`rounded-md px-1 py-1 text-center text-[10px] font-bold ${
+              i < step ? 'bg-amber-200 text-amber-900' : i === step ? 'bg-amber-600 text-white' : 'bg-white text-slate-400'
+            }`}
+          >
+            {i + 1}. {s}
+          </li>
+        ))}
+      </ol>
+      <p className="text-amber-900">{hints[Math.min(step, 3)]}</p>
+      {step >= 3 && (
+        <ul className="space-y-1.5 border-t border-amber-200 pt-2">
+          {rows.map((r) => {
+            const ev = evaluateQuickTest(r.kind, r.id as never, 'heat');
+            return (
+              <li key={r.label}>
+                <span className={`font-bold ${r.tone}`}>{r.label}:</span>{' '}
+                <span className={ev.separated ? 'font-bold text-emerald-700' : 'font-bold text-slate-500'}>
+                  {ev.separated ? 'TERPISAH' : 'TIDAK terpisah/terurai'}
+                </span>
+                <span className="block text-slate-600">{ev.summary}</span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+};
+
 export const MateriHud: React.FC = () => {
   const ctx = useMateri();
   const [inspectorOpen, setInspectorOpen] = useState(true);
@@ -432,10 +486,13 @@ export const MateriHud: React.FC = () => {
                     />
                   </div>
 
-                  <div className="rounded-xl bg-slate-100 p-2.5 text-[11px] leading-relaxed text-slate-700">
-                    <strong>Hasil Uji ({ctx.quickTest === 'none' ? 'Siap' : ctx.quickTest}):</strong>{' '}
-                    {quickMixEval.summary}
-                  </div>
+                  {ctx.quickTest === 'heat' ? (
+                    <HeatTestCard />
+                  ) : (
+                    <div className="rounded-xl bg-slate-100 p-2.5 text-[11px] leading-relaxed text-slate-700">
+                      <strong>Hasil Uji ({ctx.quickTest === 'none' ? 'Siap' : 'magnet'}):</strong> {quickMixEval.summary}
+                    </div>
+                  )}
                 </>
               )}
 
@@ -756,8 +813,18 @@ export const MateriHud: React.FC = () => {
                 }`}
               >
                 <Flame className="h-3.5 w-3.5" />
-                Uji Pemanasan
+                {ctx.quickTest === 'heat' ? 'Matikan Pembakar' : 'Uji Pemanasan'}
               </button>
+              {ctx.quickTest === 'heat' && (
+                <button
+                  type="button"
+                  onClick={ctx.restartHeat}
+                  className="flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200"
+                >
+                  <RotateCw className="h-3.5 w-3.5" />
+                  Ulangi Animasi
+                </button>
+              )}
             </>
           )}
 
