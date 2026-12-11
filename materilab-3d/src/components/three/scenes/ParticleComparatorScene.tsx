@@ -96,9 +96,16 @@ export const ParticleComparatorScene: React.FC = () => {
     } else {
       for (let i = 0; i < 3; i++) pullRefs[i].current.on = false;
     }
-    if (microElemRef.current) microElemRef.current.rotation.z = t * 0.2;
-    if (microCompRef.current) microCompRef.current.rotation.y = t * 0.45;
-    if (microMixRef.current) microMixRef.current.rotation.z = -t * 0.25;
+    // Calm, physically accurate in-plane thermal bobbing (zero Y-axis spin so nothing clips the lens!)
+    if (microElemRef.current) {
+      microElemRef.current.position.set(Math.sin(t * 1.4) * 0.016, Math.cos(t * 1.8) * 0.016, 0);
+    }
+    if (microCompRef.current) {
+      microCompRef.current.position.set(Math.cos(t * 1.3) * 0.014, Math.sin(t * 1.7) * 0.014, 0);
+    }
+    if (microMixRef.current) {
+      microMixRef.current.position.set(Math.sin(t * 1.5) * 0.018, Math.cos(t * 1.2) * 0.018, 0);
+    }
   });
 
   const latticeCoords = useMemo(() => {
@@ -377,15 +384,39 @@ export const ParticleComparatorScene: React.FC = () => {
         {microView && (
           <MicroLensBubble position={[0, LENS_Y, -0.5]} radius={0.82} title="Lensa Partikel (Campuran)">
             <group ref={microMixRef}>
-              {Array.from({ length: mixParticleCount }).map((_, idx) => {
-                const ang = (idx / mixParticleCount) * Math.PI * 2 + (idx % 2) * 0.3;
-                const rad = 0.2 + ((idx * 37) % 100) / 180;
+              {(
+                [
+                  [-0.38, 0.36],
+                  [0.0, 0.44],
+                  [0.38, 0.34],
+                  [-0.48, 0.04],
+                  [-0.14, 0.14],
+                  [0.2, 0.1],
+                  [0.48, -0.02],
+                  [-0.36, -0.28],
+                  [-0.04, -0.18],
+                  [0.28, -0.24],
+                  [-0.14, -0.48],
+                  [0.18, -0.48],
+                ] as const
+              ).map(([bx, by], idx) => {
                 const isCompA = idx < countA;
                 const colorA = selectedMixtureM1 === 'besi_belerang' ? '#7b838d' : selectedMixtureM1 === 'air_garam' ? '#10b981' : '#ef4444';
                 const colorB = selectedMixtureM1 === 'besi_belerang' ? '#eab308' : selectedMixtureM1 === 'air_garam' ? '#38bdf8' : '#94a3b8';
+                // When magnet pulls Fe in Fe+S, cleanly separate A upward and B downward without overlapping
+                const sepY = mixEval.magneticPull
+                  ? isCompA
+                    ? 0.24 + (idx % 3) * 0.14
+                    : -0.18 - ((idx - countA) % 3) * 0.15
+                  : by;
+                const sepX = mixEval.magneticPull
+                  ? isCompA
+                    ? ((idx % 4) - 1.5) * 0.24
+                    : (((idx - countA) % 4) - 1.5) * 0.24
+                  : bx;
                 return (
-                  <mesh key={idx} position={[Math.cos(ang) * rad, Math.sin(ang) * rad + (mixEval.magneticPull && isCompA ? 0.24 : 0), 0]}>
-                    <sphereGeometry args={[isCompA ? 0.115 : 0.095, 20, 16]} />
+                  <mesh key={idx} position={[sepX, sepY, 0]}>
+                    <sphereGeometry args={[isCompA ? 0.105 : 0.095, 20, 16]} />
                     <meshPhysicalMaterial
                       color={isCompA ? colorA : colorB}
                       metalness={selectedMixtureM1 === 'besi_belerang' && isCompA ? 0.8 : 0.1}

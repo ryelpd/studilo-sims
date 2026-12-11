@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { RoundedBox, Text } from '@react-three/drei';
+import { Billboard, RoundedBox, Text } from '@react-three/drei';
 import * as THREE from 'three';
 import { getBrushedMetalMaps, getGranularMaps } from './pbr/textures';
 import { TABLE_TOP_Y } from './SceneViewport';
@@ -1240,12 +1240,12 @@ export const MicroLensBubble: React.FC<{
 }> = ({ position, radius = 0.95, title, children }) => {
   const bg = useMemo(() => lensBackdrop(), []);
   return (
-    <group position={position}>
-      <mesh position={[0, 0, -0.13]}>
+    <Billboard position={position} follow lockX={false} lockY={false} lockZ={false}>
+      <mesh position={[0, 0, -0.1]}>
         <circleGeometry args={[radius * 0.97, 48]} />
         <meshBasicMaterial map={bg} toneMapped />
       </mesh>
-      <mesh position={[0, 0, -0.14]} rotation={[0, Math.PI, 0]}>
+      <mesh position={[0, 0, -0.11]} rotation={[0, Math.PI, 0]}>
         <circleGeometry args={[radius * 1.02, 48]} />
         <meshStandardMaterial color="#1f2328" roughness={0.6} />
       </mesh>
@@ -1268,14 +1268,17 @@ export const MicroLensBubble: React.FC<{
           <meshPhysicalMaterial color="#2a1d14" roughness={0.45} clearcoat={0.6} />
         </mesh>
       </group>
-      <group position={[0, 0, 0.0]} scale={[1, 1, 0.8]}>{children}</group>
+      {/* Particles seated cleanly inside lens cavity so nothing ever pokes through */}
+      <group position={[0, 0, 0.04]} scale={[1, 1, 0.42]}>
+        {children}
+      </group>
       {/* Front lens glass: a faint reflective dome */}
-      <mesh position={[0, 0, 0.04]} scale={[1, 1, 0.16]} renderOrder={GLASS_RENDER_ORDER + 2}>
+      <mesh position={[0, 0, 0.12]} scale={[1, 1, 0.14]} renderOrder={GLASS_RENDER_ORDER + 2}>
         <sphereGeometry args={[radius - 0.03, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
         <meshPhysicalMaterial color="#ffffff" transparent opacity={0.07} roughness={0.02} clearcoat={1} depthWrite={false} envMapIntensity={2} />
       </mesh>
       {title && <LabLabel position={[0, radius + 0.26, 0]} text={title} color="#0369a1" fontSize={0.2} />}
-    </group>
+    </Billboard>
   );
 };
 
