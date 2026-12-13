@@ -2122,6 +2122,9 @@ const PascalJack: React.FC = () => {
   const phi = useRef(PHI0);
   const phiTarget = useRef(PHI0);
   const dragging = useRef(false);
+  const pumpPhase = useRef(0);
+  const prevStrokes = useRef(getBaro().pascalStrokes);
+  const manualStrokeAnim = useRef(0);
   const pending = useRef(0); // cm of small-piston travel not yet committed to the store
   const grabDy = useRef(0);
   const liftVis = useRef(res.canLift ? lift : 0);
@@ -2161,12 +2164,40 @@ const PascalJack: React.FC = () => {
 
   useFrame((_, delta) => {
     const dt = Math.min(0.05, delta);
-    if (!dragging.current) phiTarget.current = PHI0;
+    const st = getBaro();
+    const committed = st.pascalLiftCm;
+    const autoPumping = st.pascalPumping && !dragging.current;
+    const minPhi = res.canLift ? PHI_MIN : PHI0 - 0.07;
+
+    // Trigger a single smooth lever stroke when "Tekan Piston" button increments pascalStrokes
+    if (st.pascalStrokes > prevStrokes.current && !autoPumping && !dragging.current) {
+      manualStrokeAnim.current = 1;
+    }
+    prevStrokes.current = st.pascalStrokes;
+
+    if (!dragging.current) {
+      if (autoPumping) {
+        // Synced smooth oscillating pump cycle (~2.5 strokes/sec)
+        pumpPhase.current += dt * Math.PI * 5;
+        const stroke01 = 0.5 - 0.5 * Math.cos(pumpPhase.current);
+        phiTarget.current = THREE.MathUtils.lerp(PHI0, minPhi, stroke01);
+      } else if (manualStrokeAnim.current > 0) {
+        manualStrokeAnim.current = Math.max(0, manualStrokeAnim.current - dt * 3.2);
+        const stroke01 = Math.sin(manualStrokeAnim.current * Math.PI);
+        phiTarget.current = THREE.MathUtils.lerp(PHI0, minPhi, stroke01);
+      } else {
+        pumpPhase.current = 0;
+        phiTarget.current = PHI0;
+      }
+    }
+
     const prev = phi.current;
-    phi.current += (phiTarget.current - phi.current) * Math.min(1, dt * (dragging.current ? 18 : 4));
+    const trackSpeed = dragging.current || autoPumping || manualStrokeAnim.current > 0 ? 22 : 5;
+    phi.current += (phiTarget.current - phi.current) * Math.min(1, dt * trackSpeed);
     const down = (LINK_A * (Math.sin(prev) - Math.sin(phi.current))) / CM; // cm pushed this frame
-    const committed = getBaro().pascalLiftCm;
-    if (down > 0 && res.canLift && committed + pending.current * res.liftPerCmPush < 25) pending.current += down;
+    if (dragging.current && down > 0 && res.canLift && committed + pending.current * res.liftPerCmPush < 25) {
+      pending.current += down;
+    }
 
     if (leverRef.current) leverRef.current.rotation.z = -phi.current;
     const yLink = PIV.y + LINK_A * Math.sin(phi.current);
@@ -2180,9 +2211,9 @@ const PascalJack: React.FC = () => {
     if (ramRef.current) ramRef.current.position.y = PJ.top + 0.02 + oilH;
     if (largeOilRef.current) largeOilRef.current.scale.y = oilH;
 
-    const pumping = dragging.current ? Math.sin(performance.now() * 0.03) * 0.004 : 0;
+    const pumpingJitter = dragging.current || autoPumping ? Math.sin(performance.now() * 0.03) * 0.006 : 0;
     needle.current += (Math.min(1.03, res.pressurePa / range.max) - needle.current) * Math.min(1, dt * 3);
-    if (needleRef.current) needleRef.current.rotation.z = THREE.MathUtils.degToRad(135 - 270 * (needle.current + pumping));
+    if (needleRef.current) needleRef.current.rotation.z = THREE.MathUtils.degToRad(135 - 270 * (needle.current + pumpingJitter));
   });
 
   const unitCyl = useMemo(() => {

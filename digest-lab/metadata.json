@@ -1,0 +1,6 @@
+{
+  "name": "DigestiLab: Laboratorium Nutrisi & Sistem Pencernaan",
+  "description": "Simulasi laboratorium interaktif 2D sistem pencernaan manusia untuk IPA SMP Kelas VIII, dilengkapi uji reagen nutrisi, anatomi berlapis Nano Banana 3, perbandingan pencernaan mekanis vs kimiawi, jurnal refleksi, dan klinik gangguan pencernaan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

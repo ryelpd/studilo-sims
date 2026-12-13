@@ -1,0 +1,10 @@
+{
+  "name": "RuangLab 3D — Laboratorium Bangun Ruang & Faktor Skala",
+  "short_name": "RuangLab 3D",
+  "description": "Simulasi laboratorium geometri bangun ruang 3D ringan dan faktor skala untuk Matematika SMP Kelas IX.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0284c7",
+  "icons": []
+}
