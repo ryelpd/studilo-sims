@@ -1,6 +1,7 @@
 import React from 'react';
 import { useExcreta } from '../../../store/ExcretaContext';
 import { NanoReliefPlane } from '../NanoReliefPlane';
+import { TorsoModel } from './torsoModel';
 
 const asset = (path: string) => `/assets/${path}.webp`;
 
@@ -12,81 +13,9 @@ export const AnatomyScene: React.FC = () => {
     wasteFilter === 'all' || wasteFilter === tag;
 
   if (activeOrgan === 'torso') {
-    const dimOpacity = 0.25;
-    return (
-      <group position={[0, 0.05, 0]}>
-        {/* Render solid internal organ layers back-to-front with baseline Z separation,
-            and render the translucent body shell LAST with depthWrite={false} so Layer 0 never Z-fights */}
-        <NanoReliefPlane
-          albedoUrl={asset('torso/layer_urinary')}
-          normalUrl={asset('torso/normal')}
-          depthUrl={asset('torso/depth')}
-          width={3.9}
-          height={5.2}
-          position={[0, 0, -0.18 - peelZ * 0.45]}
-          reliefDepth={0.32}
-          renderOrder={1}
-          opacity={matchTag('urine') ? 1 : dimOpacity}
-          xrayMode={xrayMode}
-          onClick={(e) => {
-            e.stopPropagation();
-            const localY = e.point.y;
-            if (localY > -0.2) setSelectedStructureId('ginjal');
-            else if (localY > -1.0) setSelectedStructureId('ureter');
-            else if (localY > -1.65) setSelectedStructureId('kandung_kemih');
-            else setSelectedStructureId('uretra');
-          }}
-        />
-
-        <NanoReliefPlane
-          albedoUrl={asset('torso/layer_liver')}
-          normalUrl={asset('torso/normal')}
-          depthUrl={asset('torso/depth')}
-          width={3.9}
-          height={5.2}
-          position={[0, 0, -0.02]}
-          reliefDepth={0.28}
-          renderOrder={2}
-          opacity={matchTag('empedu') ? 1 : dimOpacity}
-          xrayMode={xrayMode}
-          onClick={(e) => {
-            e.stopPropagation();
-            setSelectedStructureId('hati');
-          }}
-        />
-
-        <NanoReliefPlane
-          albedoUrl={asset('torso/layer_lungs')}
-          normalUrl={asset('torso/normal')}
-          depthUrl={asset('torso/depth')}
-          width={3.9}
-          height={5.2}
-          position={[0, 0, 0.14 + peelZ * 0.35]}
-          reliefDepth={0.3}
-          renderOrder={3}
-          opacity={matchTag('gas') ? 1 : dimOpacity}
-          xrayMode={xrayMode}
-          onClick={(e) => {
-            e.stopPropagation();
-            setSelectedStructureId('paru_paru');
-          }}
-        />
-
-        <NanoReliefPlane
-          albedoUrl={asset('torso/layer_shell')}
-          normalUrl={asset('torso/normal')}
-          depthUrl={asset('torso/depth')}
-          width={3.9}
-          height={5.2}
-          position={[0, 0, 0.32 + peelZ * 0.85]}
-          reliefDepth={0.34}
-          renderOrder={4}
-          depthWrite={false}
-          opacity={xrayMode ? 0.26 : Math.max(0.14, 0.42 - layerPeel * 0.25)}
-          xrayMode={xrayMode}
-        />
-      </group>
-    );
+    // Genuine sculpted 3D anatomy: lobed lungs, liver & gallbladder, kidneys, ureters, bladder,
+    // urethra and great vessels inside a translucent fresnel skin shell (see torsoModel.tsx).
+    return <TorsoModel />;
   }
 
   if (activeOrgan === 'ginjal') {

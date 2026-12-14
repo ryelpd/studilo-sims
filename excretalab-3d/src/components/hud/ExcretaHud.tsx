@@ -257,6 +257,17 @@ export const ExcretaHud: React.FC = () => {
             </div>
           )}
 
+          {ctx.activeModule === 'anatomi' && ctx.activeOrgan === 'torso' && (
+            <a
+              href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html"
+              target="_blank"
+              rel="noreferrer"
+              className="pointer-events-auto w-fit rounded-md bg-white/60 px-2 py-0.5 text-[10px] text-slate-500 hover:text-slate-700"
+            >
+              Model organ: BodyParts3D, © The Database Center for Life Science, CC BY 4.0
+            </a>
+          )}
+
           {ctx.activeModule === 'jalur' && (
             <div className="frosted-hud flex w-fit items-center gap-1 rounded-xl p-1">
               {(

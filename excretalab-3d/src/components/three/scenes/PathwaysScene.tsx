@@ -4,6 +4,7 @@ import { useExcreta } from '../../../store/ExcretaContext';
 import { NanoReliefPlane } from '../NanoReliefPlane';
 import { ParticleStream } from '../ParticleStream';
 import { LabLabel } from '../LabLabel';
+import { UrinePathway3D } from './urinePathway';
 import { computeAlveolarGasExchange, computeSweatThermoregulation } from '../../../biology/excretionEngine';
 
 const asset = (p: string) => `/assets/${p}.webp`;
@@ -16,7 +17,6 @@ export const PathwaysScene: React.FC = () => {
     simSpeed,
     ambientTempC,
     activityLevel,
-    sphincterOpen,
     breathAnalogy,
   } = useExcreta();
 
@@ -27,141 +27,7 @@ export const PathwaysScene: React.FC = () => {
   const alveolar = useMemo(() => computeAlveolarGasExchange(activityLevel), [activityLevel]);
 
   if (pathwaySub === 'urine') {
-    return (
-      <group position={[0, 2.42, 0]} scale={1.65}>
-        <NanoReliefPlane
-          albedoUrl={asset('torso/layer_urinary')}
-          normalUrl={asset('torso/normal')}
-          depthUrl={asset('torso/depth')}
-          width={4.1}
-          height={5.4}
-          reliefDepth={0.34}
-          xrayMode={xrayMode}
-        />
-
-        {/* Dirty blood entering left & right kidneys strictly along renal artery hilum stubs */}
-        <ParticleStream
-          points={[
-            [-0.17, -0.4, 0.22],
-            [-0.25, -0.41, 0.22],
-            [-0.33, -0.39, 0.22],
-            [-0.41, -0.39, 0.22],
-          ]}
-          color="#ef4444"
-          count={4}
-          radius={0.026}
-          speed={0.48}
-          isPlaying={isPlaying}
-          simSpeed={simSpeed}
-          jitter={0.003}
-          fadeEnds
-          showPathGuide
-        />
-        <ParticleStream
-          points={[
-            [0.16, -0.34, 0.22],
-            [0.24, -0.36, 0.22],
-            [0.33, -0.38, 0.22],
-            [0.41, -0.39, 0.22],
-          ]}
-          color="#ef4444"
-          count={4}
-          radius={0.026}
-          speed={0.48}
-          isPlaying={isPlaying}
-          simSpeed={simSpeed}
-          phaseOffset={0.5}
-          jitter={0.003}
-          fadeEnds
-          showPathGuide
-        />
-
-        {/* Peristaltic urine droplets descending down both ureters to bladder */}
-        <ParticleStream
-          points={[
-            [-0.32, -0.58, 0.21],
-            [-0.27, -0.76, 0.2],
-            [-0.28, -1.02, 0.2],
-            [-0.28, -1.28, 0.21],
-            [-0.31, -1.52, 0.2],
-            [-0.25, -1.69, 0.24],
-            [-0.08, -1.84, 0.29],
-          ]}
-          color="#eab308"
-          count={7}
-          radius={0.032}
-          speed={0.34}
-          isPlaying={isPlaying}
-          simSpeed={simSpeed}
-          jitter={0.005}
-          fadeEnds
-          showPathGuide
-        />
-        <ParticleStream
-          points={[
-            [0.33, -0.56, 0.21],
-            [0.27, -0.76, 0.2],
-            [0.28, -1.02, 0.2],
-            [0.28, -1.28, 0.21],
-            [0.31, -1.52, 0.2],
-            [0.25, -1.69, 0.24],
-            [0.08, -1.84, 0.29],
-          ]}
-          color="#eab308"
-          count={7}
-          radius={0.032}
-          speed={0.34}
-          isPlaying={isPlaying}
-          simSpeed={simSpeed}
-          phaseOffset={0.5}
-          jitter={0.005}
-          fadeEnds
-          showPathGuide
-        />
-
-        {/* Urethra discharge stream when sphincter valve is open */}
-        <ParticleStream
-          points={[
-            [0.0, -2.02, 0.29],
-            [0.0, -2.22, 0.24],
-            [0.0, -2.4, 0.2],
-            [0.0, -2.68, 0.2],
-          ]}
-          color="#facc15"
-          count={7}
-          radius={0.034}
-          speed={0.65}
-          isPlaying={isPlaying}
-          simSpeed={simSpeed}
-          jitter={0.005}
-          fadeEnds
-          showPathGuide
-          visible={sphincterOpen}
-        />
-
-        {/* Sphincter valve indicator ring at bladder neck */}
-        <mesh position={[0, -2.14, 0.26]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[0.075, 0.018, 12, 24]} />
-          <meshStandardMaterial
-            color={sphincterOpen ? '#10b981' : '#ef4444'}
-            emissive={sphincterOpen ? '#059669' : '#dc2626'}
-            emissiveIntensity={0.65}
-            roughness={0.25}
-          />
-        </mesh>
-
-        {/* Anatomical Callout Labels */}
-        <LabLabel position={[0.88, -0.38, 0.24]} text="Ginjal" color="#dc2626" fontSize={0.12} />
-        <LabLabel position={[0.66, -1.16, 0.24]} text="Ureter" color="#b45309" fontSize={0.12} />
-        <LabLabel position={[0.74, -1.86, 0.28]} text="Kandung Kemih" color="#0369a1" fontSize={0.12} />
-        <LabLabel
-          position={[0.58, -2.32, 0.24]}
-          text={sphincterOpen ? 'Uretra (Terbuka)' : 'Sfingter (Tertutup)'}
-          color={sphincterOpen ? '#059669' : '#64748b'}
-          fontSize={0.12}
-        />
-      </group>
-    );
+    return <UrinePathway3D />;
   }
 
   if (pathwaySub === 'keringat') {
