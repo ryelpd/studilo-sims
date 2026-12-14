@@ -1,0 +1,15 @@
+{
+ "aspect": "21:9",
+ "size": "2K",
+ "outWidth": 1800,
+ "base": "Educational flat-vector illustration for a middle-school chemistry app: a neat single horizontal ROW of seven separate small material SAMPLES lying on a plain pure white background, evenly spaced with generous white space between them, none touching, all similar size, each a small low heap or object seen from the front as if resting on a table: (1) a heap of dark grey IRON FILINGS powder with two small iron nails, (2) a coil of shiny orange COPPER wire, (3) a few black lumps of CHARCOAL (carbon), (4) a heap of white cubic SALT crystals, (5) a heap of bright yellow SULFUR powder, (6) a heap of MIXED grey iron filings and yellow sulfur powder with both colours clearly visible as separate grains, (7) a small chunk of soft silvery-grey SODIUM metal with a freshly cut shiny face. Bold clean dark outlines, soft flat colors with gentle shading, friendly textbook style. NO containers, NO text, NO numbers, NO labels.",
+ "layers": [
+  { "id": "besi", "prompt": "Keep ONLY the heap of dark grey iron filings with the two iron nails, exactly where it is.", "register": "color" },
+  { "id": "tembaga", "prompt": "Keep ONLY the coil of orange copper wire, exactly where it is.", "register": "color" },
+  { "id": "karbon", "prompt": "Keep ONLY the black charcoal lumps, exactly where they are.", "register": "color" },
+  { "id": "garam", "prompt": "Keep ONLY the heap of white salt crystals, exactly where it is.", "register": "color" },
+  { "id": "belerang", "prompt": "Keep ONLY the heap of yellow sulfur powder, exactly where it is.", "register": "color" },
+  { "id": "besi_belerang", "prompt": "Keep ONLY the heap of mixed grey iron filings and yellow sulfur powder, exactly where it is.", "register": "color" },
+  { "id": "natrium", "prompt": "Keep ONLY the chunk of silvery sodium metal, exactly where it is.", "register": "color" }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "aspect": "21:9",
+ "size": "2K",
+ "outWidth": 1800,
+ "base": "Educational flat-vector illustration for a middle-school chemistry app: a neat single horizontal ROW of five separate SAMPLES standing on a plain pure white background, evenly spaced with generous white space between them, none touching or overlapping, all similar height, front view: (1) a clear drinking glass of murky BROWN muddy water with a layer of sand settled at the bottom, (2) a clear glass jar of slightly blue-green SEA WATER with a small seashell inside at the bottom, (3) a clear glass laboratory reagent bottle with a glass stopper containing a colourless clear liquid (water and alcohol), (4) three felt-tip MARKER PENS standing upright side by side, black, purple and green, with caps, (5) a small white saucer holding a heap of MIXED light tan sand and dark grey iron filings. Bold clean dark-slate outlines, soft flat colors with gentle shading, friendly textbook style. Plain pure white background. NO text, NO numbers, NO letters, NO labels, NO logos.",
+ "layers": [
+  {
+   "id": "air_keruh",
+   "prompt": "Keep ONLY the glass of brown muddy water, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "air_laut",
+   "prompt": "Keep ONLY the jar of sea water with the shell, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "air_alkohol",
+   "prompt": "Keep ONLY the reagent bottle of colourless liquid, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "tinta",
+   "prompt": "Keep ONLY the three marker pens, exactly where they are.",
+   "register": "color"
+  },
+  {
+   "id": "besi_pasir",
+   "prompt": "Keep ONLY the saucer with the heap of sand and iron filings, exactly where it is.",
+   "register": "color"
+  }
+ ]
+}

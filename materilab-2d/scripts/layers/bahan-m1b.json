@@ -1,0 +1,28 @@
+{
+ "aspect": "21:9",
+ "size": "2K",
+ "outWidth": 1600,
+ "base": "Educational flat-vector illustration for a middle-school chemistry app: a neat single horizontal ROW of four separate small material samples lying on a plain pure white background, evenly spaced with generous white space between them, none touching, similar size, seen from the front as if resting on a table: (1) a solid dark brownish-black chunky LUMP of iron sulfide with a dull grey metallic sheen and a rough cracked surface, (2) a low heap of powder that is GLOWING RED-HOT, bright orange-red and yellow glowing grains with a soft warm glow halo, (3) a thin flat wide crust of small white sparkling SALT CRYSTALS (cubic grains) as left at the bottom of a dish after water evaporates, (4) a small low puddle-shaped clump of wet dark sand. Bold clean dark outlines, soft flat colors with gentle shading, friendly textbook style. NO containers, NO text, NO numbers, NO labels.",
+ "layers": [
+  {
+   "id": "fes",
+   "prompt": "Keep ONLY the dark brownish-black iron sulfide lump, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "membara",
+   "prompt": "Keep ONLY the glowing red-hot heap of powder itself with crisp clean edges, exactly where it is; REMOVE the soft glow halo around it completely (the halo area becomes magenta too).",
+   "register": "color"
+  },
+  {
+   "id": "kristal",
+   "prompt": "Keep ONLY the thin crust of white salt crystals, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "pasir",
+   "prompt": "Keep ONLY the clump of wet dark sand with crisp clean edges, exactly where it is; remove any shadow under it.",
+   "register": "color"
+  }
+ ]
+}

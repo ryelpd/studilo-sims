@@ -1,0 +1,10 @@
+{
+ "aspect": "3:4",
+ "size": "2K",
+ "outWidth": 900,
+ "base": "Educational flat-vector illustration for a middle-school chemistry app: ONE empty clear glass laboratory BEAKER (250 mL), straight front view, centered, filling about 70 percent of the picture height. Transparent glass drawn with a bold dark-slate outline, a pouring spout on the upper LEFT rim, a thick rounded rim, a slightly thicker flat glass bottom, a few short white vertical glare highlights on the glass, and neat thin dark graduation tick marks on the right side of the wall (no numbers). The inside of the beaker is completely EMPTY and shows the plain white background through the glass. Soft gentle shading, friendly textbook style. Plain pure white background. NO liquid, NO text, NO numbers, NO labels.",
+ "layers": [
+  { "id": "rongga", "prompt": "Keep ONLY the empty INSIDE volume of the beaker (the hollow space bounded by the inner walls, the inner bottom and the rim line), filled flat solid medium grey, exactly where it is. Remove the glass walls, outline, rim, highlights and tick marks.", "register": "none" },
+  { "id": "kaca", "prompt": "Keep ONLY the glass itself: the dark outline, the rim, the spout, the thick bottom, the white glare highlights and the graduation tick marks, exactly where they are; the hollow inside becomes magenta too.", "register": "color" }
+ ]
+}

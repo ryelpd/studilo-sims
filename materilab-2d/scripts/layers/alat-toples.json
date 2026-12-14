@@ -1,0 +1,11 @@
+{
+ "aspect": "3:4",
+ "size": "2K",
+ "outWidth": 900,
+ "base": "Educational flat-vector illustration for a middle-school chemistry app: ONE empty clear glass SAMPLE JAR with a screw-on light-grey metal LID, straight front view, centered, filling about 75 percent of the picture height; a wide cylindrical glass body with rounded bottom corners and a short neck under the lid. Transparent glass drawn with a bold dark-slate outline, thick rounded glass bottom, a few white vertical glare highlights. The inside is completely EMPTY and shows the plain white background. Soft gentle shading, friendly textbook style. Plain pure white background. NO contents, NO label sticker, NO text, NO numbers.",
+ "layers": [
+  { "id": "rongga", "prompt": "Keep ONLY the empty INSIDE volume of the jar body (the hollow space bounded by the inner glass walls and inner bottom, up to the neck), filled flat solid medium grey, exactly where it is. Remove the glass, outline, lid and highlights.", "register": "none" },
+  { "id": "kaca", "prompt": "Keep ONLY the glass jar body and neck: the dark outline, thick bottom and the white glare highlights, exactly where they are; the hollow inside becomes magenta too. Remove the lid.", "register": "color" },
+  { "id": "tutup", "prompt": "Keep ONLY the light-grey metal screw lid, exactly where it is.", "register": "color" }
+ ]
+}

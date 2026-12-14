@@ -1,0 +1,11 @@
+{
+ "aspect": "3:4",
+ "size": "2K",
+ "outWidth": 900,
+ "base": "Educational flat-vector illustration for a middle-school science app: ONE healthy leafy green vegetable plant (pak choy / mustard greens) growing in a simple terracotta clay pot full of dark soil, straight front view, centered, filling about 80 percent of the picture height, lush bright green leaves. Bold clean dark-slate outlines, soft flat colors with gentle shading, friendly textbook style. Plain pure white background. NO text, NO numbers, NO labels.",
+ "layers": [
+  { "id": "pucat", "plate": true, "prompt": "Change ONLY this: the plant is now small, weak and nutrient-deficient: fewer, smaller PALE YELLOW-green leaves, thin stems. Same pot, same soil, same position." },
+  { "id": "terbakar", "plate": true, "prompt": "Change ONLY this: the plant is damaged by too much fertiliser: the leaves are wilted and drooping with BROWN BURNT dry edges and brown spots, and a white crust of fertiliser salt covers the soil surface. Same pot, same position." },
+  { "id": "pot", "prompt": "Keep ONLY the terracotta pot and its soil (not the plant), exactly where it is.", "register": "color" }
+ ]
+}

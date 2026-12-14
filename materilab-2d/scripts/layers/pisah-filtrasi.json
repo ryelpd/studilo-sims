@@ -1,0 +1,39 @@
+{
+ "aspect": "3:4",
+ "size": "2K",
+ "outWidth": 900,
+ "base": "Educational flat-vector illustration for a middle-school chemistry app: a FILTRATION setup, straight front view, centered, filling about 85 percent of the picture height: a grey metal retort stand on the left with a ring clamp holding a clear glass FUNNEL lined with a folded white FILTER PAPER cone; the funnel's long narrow stem points straight down into the neck of a clear glass ERLENMEYER conical FLASK standing on the stand's base below it. The filter paper cone is clean, white and EMPTY. The flask is completely EMPTY and shows the white background through the glass. Transparent glass drawn with a bold dark-slate outline and a few short white glare highlights. Bold clean dark-slate outlines, soft flat colors with gentle shading, friendly textbook style. Plain pure white background. NO text, NO numbers, NO letters, NO labels, NO logos.",
+ "layers": [
+  {
+   "id": "residu",
+   "plate": true,
+   "prompt": "Change ONLY this: inside the white filter paper cone there is now a wet heap of brown-tan SAND and mud residue filling the bottom third of the paper cone. Everything else (the empty flask, funnel, stem, stand) stays exactly the same."
+  },
+  {
+   "id": "kertas_rongga",
+   "prompt": "Keep ONLY the open inside of the white filter paper cone (the cone-shaped hollow where liquid would sit, bounded by the paper edges at the top and the cone tip at the bottom), filled flat solid medium grey, exactly where it is. Remove everything else.",
+   "register": "none"
+  },
+  {
+   "id": "batang",
+   "prompt": "Keep ONLY the long narrow glass stem tube of the funnel below the cone, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "labu_rongga",
+   "prompt": "Keep ONLY the empty INSIDE volume of the conical Erlenmeyer flask at the bottom, including its neck (the hollow space bounded by its inner walls and inner bottom), filled flat solid medium grey, exactly where it is. Remove the glass walls, outlines, highlights and everything else.",
+   "register": "none"
+  },
+  {
+   "id": "labu_kaca",
+   "prompt": "Keep ONLY the glass of the conical Erlenmeyer flask at the bottom itself: its dark outline, rim, walls, bottom and white glare highlights, exactly where they are; its hollow inside becomes magenta too.",
+   "register": "color"
+  }
+ ],
+ "anchors": {
+  "tip": {
+   "layer": "batang",
+   "at": "bottom"
+  }
+ }
+}

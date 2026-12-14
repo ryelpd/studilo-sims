@@ -1,0 +1,16 @@
+{
+ "aspect": "21:9",
+ "size": "2K",
+ "outWidth": 2000,
+ "base": "Educational flat-vector illustration for a middle-school chemistry app: a neat single horizontal ROW of EIGHT separate everyday kitchen materials standing on a plain pure white background, evenly spaced with generous white space between them, none touching or overlapping, all similar height, straight front view as if standing on a table: (1) a small shallow white ceramic dish holding a heap of white cubic SALT crystals, (2) a small shallow white ceramic dish holding a heap of sparkling white granulated SUGAR with two white sugar cubes, (3) a tall clear glass BOTTLE of bright red fruit SYRUP with a plain red screw cap, (4) a small open brown kraft-paper pouch of dark brown ground COFFEE powder with a small heap of coffee powder spilling in front, (5) a heap of tan beige SAND with a few tiny grey pebbles, (6) a clear plastic BOTTLE of golden-yellow COOKING OIL with a plain yellow cap, (7) a plain white and light-blue MILK carton box with a gable top, (8) an open plain white paper sack of white wheat FLOUR with a small heap of flour in front. Bold clean dark outlines, soft flat colors with gentle shading, friendly textbook style. NO text, NO letters, NO numbers, NO labels, NO logos, NO brand names.",
+ "layers": [
+  { "id": "garam", "prompt": "Keep ONLY the white dish with the heap of salt crystals, exactly where it is.", "register": "color" },
+  { "id": "gula", "prompt": "Keep ONLY the white dish with the granulated sugar heap and the sugar cubes, exactly where it is.", "register": "color" },
+  { "id": "sirup", "prompt": "Keep ONLY the glass bottle of red syrup with its cap, exactly where it is.", "register": "color" },
+  { "id": "kopi", "prompt": "Keep ONLY the brown paper pouch of ground coffee and the small coffee heap in front of it, exactly where they are.", "register": "color" },
+  { "id": "pasir", "prompt": "Keep ONLY the heap of beige sand with its pebbles, exactly where it is.", "register": "color" },
+  { "id": "minyak", "prompt": "Keep ONLY the plastic bottle of golden cooking oil with its cap, exactly where it is.", "register": "color" },
+  { "id": "susu", "prompt": "Keep ONLY the white and light-blue milk carton, exactly where it is.", "register": "color" },
+  { "id": "tepung", "prompt": "Keep ONLY the white paper flour sack and the small flour heap in front of it, exactly where they are.", "register": "color" }
+ ]
+}

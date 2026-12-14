@@ -1,0 +1,14 @@
+{
+ "aspect": "21:9",
+ "size": "2K",
+ "outWidth": 1800,
+ "base": "Educational flat-vector illustration for a middle-school chemistry app: a neat single horizontal ROW of six separate everyday household items standing on a plain pure white background, evenly spaced with generous white space between them, none touching or overlapping, all standing on the same invisible floor line, similar height, straight front view: (1) a clear drinking GLASS filled with clean water, light blue tint, (2) a glass SALT SHAKER with a shiny silver metal cap, filled with white salt, (3) a short clear green-tinted glass SODA BOTTLE without cap, filled with sparkling soda water full of tiny rising bubbles and a few bubbles popping out of its mouth, (4) a small pyramid stack of six white SUGAR CUBES, (5) a plain orange cardboard BOX of baking soda with its top flap open and a small heap of fine white powder in front of it, (6) a clear glass VINEGAR bottle with a red screw cap, filled with pale clear-yellowish liquid. Bold clean dark outlines, soft flat colors with gentle shading, friendly textbook style. NO text, NO letters, NO numbers, NO labels, NO logos, NO brand marks, no stickers.",
+ "layers": [
+  { "id": "air", "prompt": "Keep ONLY the drinking glass of water, exactly where it is.", "register": "color" },
+  { "id": "garam", "prompt": "Keep ONLY the glass salt shaker with its silver cap and the salt inside, exactly where it is.", "register": "color" },
+  { "id": "co2", "prompt": "Keep ONLY the green-tinted soda bottle with the sparkling soda water and its bubbles, exactly where it is.", "register": "color" },
+  { "id": "gula", "prompt": "Keep ONLY the stack of white sugar cubes, exactly where it is.", "register": "color" },
+  { "id": "sodakue", "prompt": "Keep ONLY the orange baking soda box together with the small heap of white powder in front of it, exactly where they are.", "register": "color" },
+  { "id": "cuka", "prompt": "Keep ONLY the glass vinegar bottle with its red cap and the liquid inside, exactly where it is.", "register": "color" }
+ ]
+}

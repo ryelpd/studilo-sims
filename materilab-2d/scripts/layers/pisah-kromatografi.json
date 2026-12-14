@@ -1,0 +1,29 @@
+{
+ "aspect": "3:4",
+ "size": "2K",
+ "outWidth": 900,
+ "base": "Educational flat-vector illustration for a middle-school chemistry app: a PAPER CHROMATOGRAPHY setup, straight front view, centered, filling about 85 percent of the picture height: a tall clear glass BEAKER containing a shallow layer of clear colourless water at the bottom (about one sixth of its height); a long narrow white rectangular strip of FILTER PAPER hangs vertically in the middle of the beaker from a yellow wooden pencil laid horizontally across the beaker rim (the paper top is held by a small black binder clip on the pencil); the bottom end of the paper dips just into the water. The paper is clean plain white with a faint thin grey pencil line near its bottom just above the water. Transparent glass drawn with a bold dark-slate outline and a few short white glare highlights. Bold clean dark-slate outlines, soft flat colors with gentle shading, friendly textbook style. Plain pure white background. NO text, NO numbers, NO letters, NO labels, NO logos.",
+ "layers": [
+  {
+   "id": "rongga",
+   "prompt": "Keep ONLY the empty INSIDE volume of the tall beaker (the hollow space bounded by its inner walls and inner bottom), filled flat solid medium grey, exactly where it is. Remove the glass walls, outlines, highlights and everything else.",
+   "register": "none"
+  },
+  {
+   "id": "kertas",
+   "prompt": "Keep ONLY the white filter paper strip (not the pencil, not the clip), exactly where it is.",
+   "register": "color",
+   "centerline": "vertical"
+  },
+  {
+   "id": "pensil",
+   "prompt": "Keep ONLY the yellow pencil and the black binder clip, exactly where they are.",
+   "register": "color"
+  },
+  {
+   "id": "kaca",
+   "prompt": "Keep ONLY the glass of the tall beaker itself: its dark outline, rim, walls, bottom and white glare highlights, exactly where they are; its hollow inside becomes magenta too.",
+   "register": "color"
+  }
+ ]
+}

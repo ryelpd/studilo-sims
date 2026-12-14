@@ -1,0 +1,11 @@
+{
+ "aspect": "16:9",
+ "size": "2K",
+ "outWidth": 1600,
+ "base": "Educational flat-vector illustration for a middle-school chemistry app: a neat single horizontal ROW of three separate objects on a plain pure white background, evenly spaced with generous white space between them, none touching, front view as if standing on a table: (1) a clear glass laboratory MEASURING JUG with a handle on the right and a spout on the left, filled two-thirds with clear very light blue WATER, (2) an identical clear glass MEASURING JUG with a handle on the right and a spout on the left, filled two-thirds with transparent golden-yellow COOKING OIL, (3) a single stainless steel MEASURING SPOON (round bowl with a long flat handle) lying diagonally, bowl at the lower left. Bold clean dark outlines, soft flat colors with gentle shading, friendly textbook style. NO text, NO numbers, NO tick labels, NO logos.",
+ "layers": [
+  { "id": "air", "prompt": "Keep ONLY the measuring jug filled with water (glass, handle and the water inside), exactly where it is.", "register": "color" },
+  { "id": "minyak", "prompt": "Keep ONLY the measuring jug filled with golden cooking oil (glass, handle and the oil inside), exactly where it is.", "register": "color" },
+  { "id": "sendok", "prompt": "Keep ONLY the stainless steel measuring spoon, exactly where it is.", "register": "color" }
+ ]
+}

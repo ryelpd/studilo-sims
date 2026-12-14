@@ -1,0 +1,29 @@
+{
+ "aspect": "16:9",
+ "size": "2K",
+ "outWidth": 1600,
+ "base": "Educational flat-vector illustration for a middle-school science app: a CITY scene under a clear bright blue sky: on the LEFT an industrial FACTORY with three tall chimneys (no smoke), in the middle and right modern tall buildings, a busy road along the foreground with a few cars, a bus and a motorbike, some green trees along the road. Bold clean dark-slate outlines, soft flat colors with gentle shading, friendly textbook style. Plain pure white background. NO text, NO numbers, NO letters, NO labels, NO logos.",
+ "layers": [
+  {
+   "id": "kabut",
+   "plate": true,
+   "prompt": "Change ONLY this: a thick grey-brown SMOG haze now fills the sky and veils the buildings, the factory chimneys emit thick dark grey smoke plumes, the vehicles emit grey exhaust, and the sun is a dim orange disk behind the haze."
+  },
+  {
+   "id": "langit",
+   "prompt": "Keep ONLY the sky region (everything above the buildings and factory), filled flat solid medium grey, exactly where it is. Remove everything else.",
+   "register": "none"
+  },
+  {
+   "id": "cerobong",
+   "prompt": "Keep ONLY the three factory chimneys, exactly where they are.",
+   "register": "color"
+  }
+ ],
+ "anchors": {
+  "cerobong": {
+   "layer": "cerobong",
+   "at": "top"
+  }
+ }
+}

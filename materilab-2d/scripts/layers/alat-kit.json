@@ -1,0 +1,15 @@
+{
+ "aspect": "21:9",
+ "size": "2K",
+ "outWidth": 1600,
+ "base": "Educational flat-vector illustration for a middle-school chemistry app: a neat single horizontal ROW of separate laboratory tools on a plain pure white background, evenly spaced with generous white space between them, none touching or overlapping, all the same scale, front view: (1) a red and blue BAR MAGNET lying horizontally (red half on the left, blue half on the right, no letters), (2) a small silver pocket LASER POINTER pen lying horizontally pointing to the RIGHT, its tip with a tiny red lens, (3) a long thin clear glass STIRRING ROD standing vertically, (4) a stainless steel lab SPATULA spoon standing vertically, (5) a small glass SPIRIT BURNER (alcohol lamp) with a white wick and a bright orange-yellow FLAME on top, (6) a round white plastic kitchen TIMER/stopwatch. Bold clean dark outlines, soft flat colors with gentle shading, friendly textbook style. NO text, NO numbers, NO labels, NO logos.",
+ "layers": [
+  { "id": "magnet", "prompt": "Keep ONLY the red and blue bar magnet, exactly where it is.", "register": "color" },
+  { "id": "laser", "prompt": "Keep ONLY the silver laser pointer pen, exactly where it is.", "register": "color" },
+  { "id": "pengaduk", "prompt": "Keep ONLY the glass stirring rod, exactly where it is.", "register": "color" },
+  { "id": "spatula", "prompt": "Keep ONLY the steel spatula spoon, exactly where it is.", "register": "color" },
+  { "id": "pembakar", "prompt": "Keep ONLY the glass spirit burner body and its wick, WITHOUT the flame, exactly where it is.", "register": "color" },
+  { "id": "api", "prompt": "Keep ONLY the orange-yellow flame above the spirit burner wick, exactly where it is.", "register": "color" },
+  { "id": "timer", "prompt": "Keep ONLY the round white kitchen timer, exactly where it is.", "register": "color" }
+ ]
+}

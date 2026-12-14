@@ -1,0 +1,23 @@
+{
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 1200,
+ "base": "Educational flat-vector illustration for a middle-school chemistry app: a wide shallow clear glass PETRI DISH seen slightly from above, centered in the LOWER half of the picture and filling about 70 percent of the picture width, containing a low wide heap of MIXED light tan SAND grains and dark grey IRON FILINGS, both clearly visible as separate grains. The whole upper half of the picture is empty white space. Transparent glass drawn with a bold dark-slate outline and a few short white glare highlights. Bold clean dark-slate outlines, soft flat colors with gentle shading, friendly textbook style. Plain pure white background. NO text, NO numbers, NO letters, NO labels, NO logos.",
+ "layers": [
+  {
+   "id": "kosong",
+   "plate": true,
+   "prompt": "Change ONLY this: the petri dish is now completely EMPTY and clean (no sand, no iron)."
+  },
+  {
+   "id": "pasir",
+   "plate": true,
+   "prompt": "Change ONLY this: the heap in the dish now contains ONLY light tan sand grains; ALL the dark grey iron filings are gone. Same heap position."
+  },
+  {
+   "id": "rongga",
+   "prompt": "Keep ONLY the flat INSIDE floor area of the petri dish (bounded by its inner wall), filled flat solid medium grey, exactly where it is. Remove everything else.",
+   "register": "none"
+  }
+ ]
+}

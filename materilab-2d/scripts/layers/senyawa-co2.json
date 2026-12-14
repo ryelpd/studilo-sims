@@ -1,0 +1,10 @@
+{
+ "aspect": "16:9",
+ "size": "2K",
+ "outWidth": 1200,
+ "base": "Educational flat-vector illustration for a middle-school science app about carbon dioxide and the environment: a calm BALANCED nature landscape, side view: a bright friendly sun in the upper left, a clear light-blue sky with two small white clouds, healthy green rolling hills, a few lush leafy green trees and a green rice field in the middle, a small clear blue river in the foreground, a small snowy white mountain peak in the far background on the right, a tiny simple village house with no smoke. Everything looks healthy and comfortable. Bold clean dark outlines, soft flat colors with gentle shading, friendly textbook style. NO text, NO letters, NO numbers, NO labels, NO arrows.",
+ "layers": [
+  { "id": "berlebih", "plate": true, "prompt": "Show the SAME landscape suffering from too much carbon dioxide and global warming: the sky turns hazy orange-grey with a brownish smog layer, the sun looks big and harsh red-orange with heat shimmer, two tall factory chimneys and a few cars on the right release thick grey smoke, the snowy mountain peak has almost no snow left, the trees and rice field look dry, yellow-brown and wilted, the river is low with cracked dry earth along its banks." },
+  { "id": "rendah", "plate": true, "prompt": "Show the SAME landscape when there is too LITTLE carbon dioxide and the Earth is too cold: a pale washed-out cold grey-blue sky, a weak pale sun, frost and thin snow covering the hills, the trees are bare and thin with only a few pale small leaves, the rice field is sparse and pale yellow-green, the river is partly frozen with pale blue ice, the mountain is fully covered in snow." }
+ ]
+}

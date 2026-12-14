@@ -1,0 +1,55 @@
+{
+ "aspect": "16:9",
+ "size": "2K",
+ "outWidth": 1600,
+ "base": "Educational flat-vector illustration for a middle-school chemistry app: a SIMPLE DISTILLATION apparatus, straight front view, spread horizontally across the whole picture: on the LEFT a round-bottom glass BOILING FLASK held by a clamp on a grey metal retort stand, the flask sits on a wire gauze on a black tripod with a glass SPIRIT BURNER and a bright orange FLAME below it; a glass THERMOMETER stands vertically in a rubber stopper at the top of the flask neck; from the flask neck a side-arm glass tube leads to a long straight LIEBIG CONDENSER sloping DOWN to the right; the condenser has a wider outer glass water jacket filled with light blue cooling water, two small rubber hoses (water in at the lower end, out at the upper end) and a thin inner glass tube; at the lower RIGHT end the condenser outlet points down into the neck of a clear glass ERLENMEYER receiving flask standing on the table. Both flasks are completely EMPTY and clean, showing the white background through the glass. Transparent glass drawn with a bold dark-slate outline and a few short white glare highlights. Bold clean dark-slate outlines, soft flat colors with gentle shading, friendly textbook style. Plain pure white background. NO text, NO numbers, NO letters, NO labels, NO logos.",
+ "layers": [
+  {
+   "id": "padam",
+   "plate": true,
+   "prompt": "Change ONLY this: the burner flame is OUT (no flame, only the white wick)."
+  },
+  {
+   "id": "api",
+   "prompt": "Keep ONLY the orange flame above the burner wick, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "labu_rongga",
+   "prompt": "Keep ONLY the empty INSIDE volume of the round-bottom boiling flask on the left (its round bulb and its neck) (the hollow space bounded by its inner walls and inner bottom), filled flat solid medium grey, exactly where it is. Remove the glass walls, outlines, highlights and everything else.",
+   "register": "none"
+  },
+  {
+   "id": "labu_kaca",
+   "prompt": "Keep ONLY the glass of the round-bottom boiling flask on the left (bulb and neck) itself: its dark outline, rim, walls, bottom and white glare highlights, exactly where they are; its hollow inside becomes magenta too.",
+   "register": "color"
+  },
+  {
+   "id": "kondensor",
+   "prompt": "Keep ONLY the sloping Liebig condenser (outer water jacket with blue water, inner tube and the two hoses), exactly where it is.",
+   "register": "color",
+   "centerline": "horizontal"
+  },
+  {
+   "id": "termometer",
+   "prompt": "Keep ONLY the glass thermometer, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "penampung_rongga",
+   "prompt": "Keep ONLY the empty INSIDE volume of the Erlenmeyer receiving flask on the right, including its neck (the hollow space bounded by its inner walls and inner bottom), filled flat solid medium grey, exactly where it is. Remove the glass walls, outlines, highlights and everything else.",
+   "register": "none"
+  },
+  {
+   "id": "penampung_kaca",
+   "prompt": "Keep ONLY the glass of the Erlenmeyer receiving flask on the right itself: its dark outline, rim, walls, bottom and white glare highlights, exactly where they are; its hollow inside becomes magenta too.",
+   "register": "color"
+  }
+ ],
+ "anchors": {
+  "bulb": {
+   "layer": "termometer",
+   "at": "bottom"
+  }
+ }
+}

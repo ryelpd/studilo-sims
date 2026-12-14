@@ -1,0 +1,44 @@
+{
+ "aspect": "16:9",
+ "size": "2K",
+ "outWidth": 1600,
+ "base": "Educational flat-vector illustration for a middle-school science app: a side-view CROSS-SECTION cutaway of a healthy clean RIVER: light blue sky with a bright yellow SUN at the top-left, green grassy riverbanks on both the left and right edges with a small tree on the right bank, clear light-blue water filling the middle and lower part of the picture with a flat horizontal water surface, a sandy brown riverbed along the bottom, tall green aquatic water plants growing up from the riverbed, and a group of four healthy orange and silver FISH swimming in the middle of the water. Bold clean dark-slate outlines, soft flat colors with gentle shading, friendly textbook style. Plain pure white background. NO text, NO numbers, NO letters, NO labels, NO logos.",
+ "layers": [
+  {
+   "id": "tanpa_ikan",
+   "plate": true,
+   "prompt": "Change ONLY this: remove the four fish completely; the clean clear water is empty there. Everything else stays exactly the same."
+  },
+  {
+   "id": "tercemar",
+   "plate": true,
+   "prompt": "Change ONLY this: the river is now heavily POLLUTED: the water is murky grey-brown, a dark shiny black OIL film floats on the water surface, piles of white DETERGENT FOAM float at the surface, the water plants are brown, wilted and drooping, there are NO fish, and a grey drainage PIPE sticks out of the left bank pouring dirty grey wastewater into the river."
+  },
+  {
+   "id": "air",
+   "prompt": "Keep ONLY the river water body (the whole region filled with water, from the water surface down to the riverbed), filled flat solid medium grey, exactly where it is. Remove everything else including fish and plants.",
+   "register": "none"
+  },
+  {
+   "id": "tanaman",
+   "prompt": "Keep ONLY the green aquatic water plants, exactly where they are.",
+   "register": "color"
+  },
+  {
+   "id": "ikan",
+   "prompt": "Keep ONLY the four fish, exactly where they are.",
+   "register": "color"
+  },
+  {
+   "id": "matahari",
+   "prompt": "Keep ONLY the yellow sun, exactly where it is.",
+   "register": "color"
+  }
+ ],
+ "anchors": {
+  "sun": {
+   "layer": "matahari",
+   "at": "center"
+  }
+ }
+}

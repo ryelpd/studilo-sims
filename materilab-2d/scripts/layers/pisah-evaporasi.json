@@ -1,0 +1,34 @@
+{
+ "aspect": "3:4",
+ "size": "2K",
+ "outWidth": 900,
+ "base": "Educational flat-vector illustration for a middle-school chemistry app: an EVAPORATION setup, front view seen slightly from above, centered, filling about 80 percent of the picture height: a white porcelain EVAPORATING DISH (a shallow wide round bowl with a small pouring lip) resting on a square metal wire gauze on top of a black metal TRIPOD stand; under the tripod a glass SPIRIT BURNER (alcohol lamp) with a white wick and a bright orange-yellow FLAME reaching up to the gauze. A layer of sparkling white cubic SALT CRYSTALS covers the bottom inside of the dish. Bold clean dark-slate outlines, soft flat colors with gentle shading, friendly textbook style. Plain pure white background. NO text, NO numbers, NO letters, NO labels, NO logos.",
+ "layers": [
+  {
+   "id": "kosong",
+   "plate": true,
+   "prompt": "Change ONLY this: the evaporating dish is now completely EMPTY and clean inside (no crystals at all), and the burner flame is OUT (no flame, only the white wick)."
+  },
+  {
+   "id": "rongga",
+   "prompt": "Keep ONLY the visible concave INSIDE surface of the evaporating dish bowl (the interior seen from above, bounded by the inner rim), filled flat solid medium grey, exactly where it is. Remove everything else.",
+   "register": "none"
+  },
+  {
+   "id": "kristal",
+   "prompt": "Keep ONLY the white salt crystals inside the dish, exactly where they are.",
+   "register": "color"
+  },
+  {
+   "id": "api",
+   "prompt": "Keep ONLY the orange-yellow flame above the burner wick, exactly where it is.",
+   "register": "color"
+  }
+ ],
+ "anchors": {
+  "flame": {
+   "layer": "api",
+   "at": "top"
+  }
+ }
+}

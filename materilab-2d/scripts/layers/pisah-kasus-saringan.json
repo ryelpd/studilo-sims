@@ -1,0 +1,43 @@
+{
+ "aspect": "3:4",
+ "size": "2K",
+ "outWidth": 900,
+ "base": "Educational flat-vector illustration for a middle-school science app: a homemade layered WATER FILTER, straight front view, centered: a tall clear plastic bottle cut and turned upside down (cap end at the bottom with a small hole) held upright in a simple wooden stand, filled from the middle downwards with distinct straight horizontal layers: grey GRAVEL pebbles on top, then a thick layer of fine tan SAND, then a layer of black ACTIVATED CHARCOAL lumps, then at the bottom a layer of brown palm fibre mixed with white cotton; the top quarter of the bottle is empty; under the bottle cap a clear drinking glass waits to catch the water. The glass is empty. Bold clean dark-slate outlines, soft flat colors with gentle shading, friendly textbook style. Plain pure white background. NO text, NO numbers, NO letters, NO labels, NO logos.",
+ "layers": [
+  {
+   "id": "kosong",
+   "plate": true,
+   "prompt": "Change ONLY this: the bottle is now completely EMPTY (no gravel, no sand, no charcoal, no fibre, no cotton)."
+  },
+  {
+   "id": "botol_rongga",
+   "prompt": "Keep ONLY the whole INSIDE volume of the upside-down plastic bottle (from its open top down to the cap), filled flat solid medium grey, exactly where it is. Remove everything else.",
+   "register": "none"
+  },
+  {
+   "id": "kerikil",
+   "prompt": "Keep ONLY the grey gravel layer, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "pasir",
+   "prompt": "Keep ONLY the tan sand layer, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "arang",
+   "prompt": "Keep ONLY the black charcoal layer, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "ijuk",
+   "prompt": "Keep ONLY the bottom layer of brown palm fibre and white cotton, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "gelas_rongga",
+   "prompt": "Keep ONLY the empty INSIDE volume of the drinking glass at the bottom (the hollow space bounded by its inner walls and inner bottom), filled flat solid medium grey, exactly where it is. Remove the glass walls, outlines, highlights and everything else.",
+   "register": "none"
+  }
+ ]
+}
