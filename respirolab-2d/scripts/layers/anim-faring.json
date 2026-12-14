@@ -1,0 +1,11 @@
+{
+ "aspect": "3:4",
+ "size": "2K",
+ "outWidth": 900,
+ "base": "Educational flat-vector diagram for a middle-school science app: a clean SIDE (sagittal) cross-section of the LOWER FACE AND NECK only, face looking to the LEFT. Crop: from just above the nasal cavity at the top (NO brain, NO skull top, NO eyes) down to the base of the neck at the bottom. Show: the nasal cavity (empty light sky-blue air space) opening at the nostril, the mouth with lips, teeth and a large pink tongue, the soft palate, and behind them the PHARYNX, a wide vertical empty light sky-blue channel. Lower down the channel splits into TWO separate vertical tubes: in FRONT (left) the LARYNX and TRACHEA, an empty light sky-blue airway with clearly visible white C-shaped cartilage rings; BEHIND it (right) the OESOPHAGUS, a collapsed soft rose-pink muscular tube running down in front of the cream neck vertebrae. The EPIGLOTTIS is a single clearly separate small leaf-shaped flap drawn in BRIGHT MAGENTA-FREE CORAL PINK with a bold dark outline, attached at its lower end to the front wall just above the larynx entrance and standing UPRIGHT, leaning slightly backward, so the larynx entrance is OPEN (breathing position). A small round brown chewed FOOD BOLUS rests on the middle of the tongue inside the mouth. Bold clean outlines, soft flat colors with gentle shading, friendly textbook style. Plain white background. NO arrows, NO particles, NO text, NO labels, NO numbers.",
+ "layers": [
+  { "id": "epiglotis", "prompt": "Keep ONLY the small leaf-shaped coral-pink epiglottis flap above the larynx entrance, exactly where it is (nothing else, not the tongue, not the larynx, not any bone).", "register": "color" },
+  { "id": "bolus", "prompt": "Keep ONLY the small round brown chewed food bolus on the tongue, exactly where it is.", "register": "color" },
+  { "id": "polos", "plate": true, "prompt": "Edit the picture: REMOVE ONLY the small coral-pink epiglottis flap and the brown food bolus. Where the epiglottis was, show the empty light sky-blue airway and the plain front throat wall; where the bolus was, show the plain tongue surface." }
+ ]
+}

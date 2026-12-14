@@ -1,0 +1,21 @@
+{
+ "aspect": "16:9",
+ "size": "2K",
+ "outWidth": 1400,
+ "base": "Educational flat-vector illustration for a middle-school science app, three separate elements on a plain pure white background with white space between them: (1) across the upper half, a long straight HORIZONTAL small blood vessel cut open lengthwise like a tube cross-section, spanning almost the full image width, with thick red-pink muscular walls along its top and bottom edges and rounded open ends, and an EMPTY pale pink inner channel (lumen) in the middle with NO blood cells inside; (2) along the bottom, a straight horizontal row of 6 rounded pink body tissue cells with dark purple nuclei, spanning the same width; (3) in the empty white top-right corner, ONE single red blood cell drawn as a bright red biconcave disc seen at a slight angle, small. Bold clean outlines, soft flat colours with gentle shading. NO text, NO letters, NO labels, NO numbers.",
+ "layers": [
+  {
+   "id": "pembuluh",
+   "centerline": "horizontal",
+   "prompt": "Isolate ONLY the long horizontal cut-open blood vessel (its walls and its empty pale pink inner channel), drawn complete. Remove the tissue cells, the single red blood cell and everything else."
+  },
+  {
+   "id": "jaringan",
+   "prompt": "Isolate ONLY the bottom row of 6 rounded body tissue cells with their nuclei, drawn complete. Remove the blood vessel, the red blood cell and everything else."
+  },
+  {
+   "id": "eritrosit",
+   "prompt": "Isolate ONLY the single red blood cell (the bright red biconcave disc in the top-right area), drawn complete. Remove the blood vessel, the tissue cells and everything else."
+  }
+ ]
+}

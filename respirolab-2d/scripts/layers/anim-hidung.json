@@ -1,0 +1,13 @@
+{
+ "aspect": "21:9",
+ "size": "2K",
+ "outWidth": 1600,
+ "base": "Educational flat-vector diagram for a middle-school science app, very wide landscape composition: a long HORIZONTAL cut-away view of the human nasal passage drawn as a straight air channel running from the LEFT edge to the RIGHT edge of the picture. The channel's inside is an EMPTY flat very pale cream air space occupying the middle half of the picture height. The upper and lower walls are thick pink mucous-membrane tissue with a bold dark-pink outline. On the LEFT third, at the nostril entrance, many coarse dark-brown NOSE HAIRS grow from both the upper wall (pointing down) and the lower wall (pointing up), slanted toward the right, forming a loose comb across the channel. In the MIDDLE and RIGHT two thirds, three rounded scroll-shaped nasal conchae (turbinates) bulge into the channel from the upper and lower walls; all inner wall surfaces there are lined with a thin glossy pale-yellow mucus layer, and under the lining a visible network of bright red branching blood capillaries runs along the walls. Bold clean outlines, soft flat colors with gentle shading, friendly textbook infographic style. NO particles, NO dots, NO arrows, NO text, NO labels, NO numbers. Plain pure white margin around the tissue.",
+ "layers": [
+  { "id": "rambut_atas", "prompt": "Keep ONLY the dark-brown nose hairs that grow from the UPPER wall, exactly where they are.", "register": "color" },
+  { "id": "rambut_bawah", "prompt": "Keep ONLY the dark-brown nose hairs that grow from the LOWER wall, exactly where they are.", "register": "color" },
+  { "id": "kapiler", "prompt": "Keep ONLY the bright red branching blood capillaries in the walls, exactly where they are. Remove the tissue, mucus, hairs and air space.", "register": "color" },
+  { "id": "lendir", "prompt": "Keep ONLY the thin glossy pale-yellow mucus lining on the inner wall surfaces, exactly where it is.", "register": "color" },
+  { "id": "rongga", "prompt": "Keep ONLY the empty pale cream AIR SPACE inside the channel (the hollow between the walls, around the conchae and between the hairs), filled flat pale cream, exactly where it is. Remove the walls, conchae, hairs, mucus and capillaries.", "register": "none" }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "aspect": "21:9",
+ "size": "2K",
+ "outWidth": 1400,
+ "base": "Educational flat-vector microscope cross-section of the lining of the human trachea for a middle-school science app: ONE single horizontal row of about 11 tall columnar epithelial cells standing side by side, pink with dark purple oval nuclei near the bottom, with 2 goblet cells (cup-shaped cells filled with pale yellow mucus granules) among them, all sitting on a thin darker basement membrane line with a thin band of pale pink connective tissue below it. The TOP surface of the cell row is one perfectly straight horizontal line with absolutely NO cilia, NO hairs and NO mucus on top of it. The row spans the full width of the image edge to edge and sits in the vertical middle, about 35% of the image height. Bold clean outlines, soft flat colours with gentle shading. NO text, NO letters, NO labels. Plain pure white background above and below the row.",
+ "layers": [
+  {
+   "id": "epitel",
+   "register": "silhouette",
+   "prompt": "Isolate ONLY the row of epithelial cells together with the basement membrane and the thin connective-tissue band below it, drawn complete, with nothing above the flat top surface of the cells."
+  }
+ ]
+}

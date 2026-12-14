@@ -1,0 +1,32 @@
+{
+ "aspect": "9:16",
+ "size": "2K",
+ "outWidth": 900,
+ "baseRef": "student-berdiri",
+ "base": "Draw the SAME character as in the reference image (same face, hair, clothes, colors and drawing style). Upper-body bust (head to waist), side view profile facing RIGHT, of a friendly Indonesian junior-high student about 14 years old with short black hair, wearing a white short-sleeve school shirt, lips pursed as if blowing out hard into a tube (no tube drawn). The chest shows a clear cut-away window revealing the pink lung (side view) inside the rib area, with the trachea going down to it. Educational flat-vector illustration for a middle-school science app. Bold clean outlines, soft flat colors with gentle shading, friendly, NO text, NO letters, NO labels, NO numbers. Plain pure white background, generous margins, nothing else in the scene.",
+ "layers": [
+  {
+   "id": "tubuh",
+   "register": "silhouette",
+   "prompt": "Keep the whole bust exactly the same (head, shirt, body, the cut-away window and the trachea) but REMOVE the lung from inside the cut-away window, leaving the window's interior a pale empty cavity."
+  },
+  {
+   "id": "paru",
+   "prompt": "Isolate ONLY the pink lung visible inside the chest window, drawn complete."
+  },
+  {
+   "id": "mulut",
+   "prompt": "Isolate ONLY the pursed lips (mouth), drawn complete."
+  }
+ ],
+ "anchors": {
+  "mouth": {
+   "layer": "mulut",
+   "at": "right"
+  },
+  "chest": {
+   "layer": "paru",
+   "at": "centroid"
+  }
+ }
+}

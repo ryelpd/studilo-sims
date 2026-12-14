@@ -1,0 +1,28 @@
+{
+ "aspect": "21:9",
+ "size": "2K",
+ "outWidth": 1600,
+ "base": "Educational flat-vector cross-section diagram for a middle-school science app, very wide landscape composition. UPPER TWO THIRDS: a cluster of about six rounded alveoli (tiny grape-like air sacs of the lung) cut open in a clean side cross-section, side by side and sharing thin pink walls, their insides an EMPTY flat very light sky-blue air space; a short terminal bronchiole tube with a pink wall enters the cluster from the TOP CENTER of the picture and opens into the sacs. The alveoli walls are thin, one cell thick, pink with a bold dark-pink outline. LOWER PART: one long straight HORIZONTAL blood capillary tube running across the ENTIRE width of the picture from the left edge to the right edge, its inside an EMPTY flat pale cream plasma color with NO blood cells, with a thin pink-red wall and bold outline; the rounded bottoms of the alveoli rest directly on top of the capillary and touch its upper wall along the middle 70 percent of its length. Soft pale-pink lung connective tissue fills the background around the sacs. Bold clean outlines, soft flat colors with gentle shading, friendly textbook infographic style. NO blood cells, NO particles, NO dots, NO arrows, NO text, NO letters, NO labels, NO numbers. Plain pure white margin around the tissue.",
+ "layers": [
+  {
+   "id": "alveolus_rusak",
+   "register": "none",
+   "prompt": "Show the SAME alveolus cluster but damaged by emphysema: the thin walls BETWEEN the sacs are destroyed (only small broken stubs remain), so the cluster has merged into ONE large enlarged air sac with an empty very light sky-blue inside, same outer outline position, same bronchiole entering from the top center, same pink wall color and bold outline. Keep the sac's bottom wall resting on the capillary position but show only this sac and bronchiole; remove the capillary and the background tissue."
+  },
+  {
+   "id": "rongga_sehat",
+   "register": "color",
+   "prompt": "Keep ONLY the empty light sky-blue AIR SPACE inside the healthy alveoli and inside the bronchiole tube (the hollow insides), exactly where they are. Remove all walls, outlines, the capillary and the background tissue."
+  },
+  {
+   "id": "rongga_rusak",
+   "register": "none",
+   "prompt": "Keep ONLY one merged hollow air space: the combined inside of all the alveoli as if the walls between the sacs were removed, plus the inside of the bronchiole tube, filled flat very light sky blue, exactly at the same outer position. Remove all walls, outlines, the capillary and the background tissue."
+  },
+  {
+   "id": "kapiler_lumen",
+   "register": "none",
+   "prompt": "Keep ONLY the pale cream plasma INSIDE of the horizontal blood capillary (its hollow lumen), exactly where it is, edge to edge. Remove the capillary wall outlines, the alveoli, the bronchiole and the background tissue."
+  }
+ ]
+}

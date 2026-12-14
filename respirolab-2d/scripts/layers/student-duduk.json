@@ -1,0 +1,29 @@
+{
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 1200,
+ "base": "Draw the SAME character as in the reference image (same face, hair, clothes, colors and drawing style). Side view (profile facing RIGHT) full-body illustration of a friendly Indonesian junior-high student about 14 years old with short black hair, wearing a white short-sleeve school shirt and navy-blue shorts and white sneakers, sitting upright on a simple low wooden stool, feet on the floor. Arms relaxed, calm face, breathing naturally. Educational flat-vector illustration for a middle-school science app. Bold clean outlines, soft flat colors with gentle shading, friendly, NO text, NO letters, NO labels, NO numbers. Plain pure white background, generous margins, nothing else in the scene.",
+ "layers": [
+  {
+   "id": "tubuh",
+   "register": "silhouette",
+   "prompt": "Keep the COMPLETE figure exactly as it is (and any mat or stool it uses)."
+  },
+  {
+   "id": "dada",
+   "prompt": "Isolate ONLY the chest part of the torso (from the collarbones down to the bottom of the rib cage), including the shirt covering it, drawn complete as if the arm in front of it were removed. Do not include the head, neck, arms, belly or legs.",
+   "register": "none"
+  },
+  {
+   "id": "lengan",
+   "prompt": "Isolate ONLY the arm (shoulder to hand) that is closest to the viewer, drawn complete.",
+   "register": "none"
+  },
+  {
+   "id": "kepala",
+   "prompt": "Isolate ONLY the head with hair, face and ear (down to the chin), drawn complete.",
+   "register": "none"
+  }
+ ],
+ "baseRef": "student-berdiri"
+}

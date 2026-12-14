@@ -1,0 +1,18 @@
+{
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 1000,
+ "base": "Educational flat-vector illustration of a pair of HEALTHY human lungs seen from the front for a middle-school science app: the trachea with cream C-shaped cartilage rings at the top centre splitting into the two main bronchi, the right lung with 3 lobes and the left lung with 2 lobes and a heart notch. The lung tissue is a bright, clean, light candy-pink with soft gentle shading and a faint lighter bronchiole branching pattern inside, bold clean dark-pink outlines. No heart, no blood vessels, no ribs, no body. Medically accurate but friendly. NO text, NO letters, NO labels, NO numbers. Plain pure white background, lungs centred with generous margins, filling about 80% of the image height.",
+ "layers": [
+  {
+   "id": "paru",
+   "register": "silhouette",
+   "prompt": "Isolate ONLY the two lungs (all lobes, with their faint inner bronchiole pattern and outlines), drawn complete as if the trachea and main bronchi above them were removed. Remove the trachea, the main bronchi outside the lungs and everything else."
+  },
+  {
+   "id": "trakea",
+   "centerline": "vertical",
+   "prompt": "Isolate ONLY the trachea with its cream cartilage rings and the two main bronchi up to where they enter the lungs, drawn complete. Remove the lungs and everything else."
+  }
+ ]
+}

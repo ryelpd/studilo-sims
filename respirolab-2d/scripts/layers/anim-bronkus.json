@@ -1,0 +1,43 @@
+{
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 1200,
+ "base": "Educational flat-vector diagram for a middle-school science app: FRONT view of a pair of human lungs with the trachea and the whole bronchial tree, centered, filling most of the picture height. The trachea is a vertical tube of pale cream cartilage rings at the top center; it splits into two main bronchi (the one going to the LEFT side of the picture is shorter, wider and steeper), which branch into lobar bronchi and then into many thin branching bronchioles, all drawn in pale cream with a bold brown outline, lying on top of the lungs. The LOBES are COLOR-CODED with flat soft pastel fills and separated by bold dark fissure lines: the lung on the LEFT side of the picture has exactly THREE lobes stacked top to bottom: UPPER lobe light pink, MIDDLE lobe (a wedge on the front lower half) light peach-orange, LOWER lobe light lavender. The lung on the RIGHT side of the picture is narrower and has exactly TWO lobes: UPPER lobe light pink, LOWER lobe light lavender, separated by one oblique fissure line, and a clear curved cardiac notch on its inner lower edge where a small red heart sits partly behind it. Each lobe is one clean single-colored region with no overlap. Bold dark-pink outer outlines, gentle shading, friendly textbook style. Plain white background. NO arrows, NO particles, NO text, NO labels, NO numbers.",
+ "layers": [
+  {
+   "id": "cabang",
+   "prompt": "Keep ONLY the trachea and the whole bronchial tree (main bronchi, lobar bronchi and all bronchioles), exactly where they are. Remove the lungs, the heart and everything else.",
+   "register": "color"
+  },
+  {
+   "id": "kanan_atas",
+   "prompt": "Keep ONLY the light pink UPPER lobe of the lung on the LEFT side of the picture, exactly where it is, with the bronchioles drawn on it.",
+   "register": "color"
+  },
+  {
+   "id": "kanan_tengah",
+   "prompt": "Keep ONLY the light peach-orange MIDDLE lobe of the lung on the LEFT side of the picture, exactly where it is, with the bronchioles drawn on it.",
+   "register": "color"
+  },
+  {
+   "id": "kanan_bawah",
+   "prompt": "Keep ONLY the light lavender LOWER lobe of the lung on the LEFT side of the picture, exactly where it is, with the bronchioles drawn on it.",
+   "register": "color"
+  },
+  {
+   "id": "kiri_atas",
+   "prompt": "Keep ONLY the light pink UPPER lobe of the lung on the RIGHT side of the picture, exactly where it is, with the bronchioles drawn on it.",
+   "register": "color"
+  },
+  {
+   "id": "kiri_bawah",
+   "prompt": "Keep ONLY the light lavender LOWER lobe of the lung on the RIGHT side of the picture, exactly where it is, with the bronchioles drawn on it.",
+   "register": "color"
+  },
+  {
+   "id": "jantung",
+   "prompt": "Keep ONLY the small red heart, exactly where it is.",
+   "register": "color"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "aspect": "21:9",
+ "size": "2K",
+ "outWidth": 1600,
+ "base": "Educational flat-vector cross-section diagram for a middle-school science app, very wide landscape composition. TOP QUARTER: one long straight HORIZONTAL blood capillary tube running across the ENTIRE width of the picture from the left edge to the right edge, its inside an EMPTY flat pale cream plasma color with NO blood cells, with a thin pink-red wall one cell thick and a bold outline. MIDDLE: a narrow band of very pale aqua tissue fluid below the capillary. BOTTOM HALF: a row of FIVE equal-sized rounded body cells (like soft rounded rectangles) side by side with small gaps between them, each cell light peach colored with a bold orange-brown outline, a round lavender nucleus with a darker nucleolus on its left side, and three small orange bean-shaped mitochondria with wavy inner folds on its right side. Bold clean outlines, soft flat colors with gentle shading, friendly textbook infographic style. NO blood cells, NO particles, NO dots, NO arrows, NO text, NO letters, NO labels, NO numbers. Plain pure white margin.",
+ "layers": [
+  {
+   "id": "kapiler_lumen",
+   "register": "none",
+   "prompt": "Keep ONLY the pale cream plasma INSIDE of the horizontal blood capillary (its hollow lumen), exactly where it is, edge to edge. Remove the capillary wall outlines, the cells, the tissue fluid and everything else."
+  },
+  {
+   "id": "sel",
+   "register": "color",
+   "prompt": "Keep ONLY the five body cells (each whole cell with its outline, nucleus and mitochondria), exactly where they are. Remove the capillary, the tissue fluid band and everything else."
+  },
+  {
+   "id": "mitokondria",
+   "register": "color",
+   "prompt": "Keep ONLY the small orange bean-shaped mitochondria inside the cells, exactly where they are. Remove the cell bodies, nuclei, outlines, the capillary and everything else."
+  }
+ ]
+}

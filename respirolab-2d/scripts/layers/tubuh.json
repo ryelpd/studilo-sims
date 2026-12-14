@@ -1,0 +1,48 @@
+{
+ "aspect": "3:4",
+ "size": "2K",
+ "outWidth": 1200,
+ "base": "Educational flat-vector illustration of the complete human respiratory system for a middle-school science app, full upper body of a teenager: head and neck shown in side profile facing left with the nasal cavity, pharynx with epiglottis, larynx visible as a cut-away; chest shown from the front as a transparent window with the trachea with C-shaped cartilage rings, two main bronchi with branching bronchioles, right lung with 3 lobes and left lung with 2 lobes and a heart notch, lungs wrapped in a thin purple pleura, the rib cage with sternum and red intercostal muscles drawn semi-transparent over the lungs, and the dome-shaped diaphragm muscle below the lungs. Body skin is a soft peach color with a clean outline. Bold clean outlines, soft flat colors with gentle shading, medically accurate but friendly, consistent palette (pink lungs, cream cartilage, red muscle, white bones). NO text, NO letters, NO labels, NO numbers. Plain pure white background, figure centered, full head to waist visible, generous margins.",
+ "layers": [
+  {
+   "id": "tubuh",
+   "register": "silhouette",
+   "prompt": "Show ONLY the body silhouette: the same head with hair, ear, face, neck, shoulders, arms and torso in the same soft peach skin and outline, but with NO internal organs at all (no airway, no lungs, no ribs, no diaphragm, no cut-away), just plain skin."
+  },
+  {
+   "id": "hidung",
+   "centerline": "horizontal",
+   "prompt": "Isolate ONLY the nasal cavity inside the head (the pink cut-away air passage behind the nose with its curled conchae and the nostril opening), drawn complete. Remove the mouth, tongue, pharynx, throat, head skin and everything else."
+  },
+  {
+   "id": "faring",
+   "centerline": "vertical",
+   "prompt": "Isolate ONLY the pharynx (the throat passage behind the nasal cavity and mouth, going down to the top of the larynx and oesophagus) together with the small epiglottis flap, drawn complete. Remove the nasal cavity, mouth, larynx, trachea, head skin and everything else."
+  },
+  {
+   "id": "laring",
+   "prompt": "Isolate ONLY the larynx (the voice box made of cartilage, including the Adam's apple and vocal cords area) at the top of the trachea in the neck, drawn complete. Remove everything else."
+  },
+  {
+   "id": "trakea",
+   "centerline": "vertical",
+   "prompt": "Isolate ONLY the trachea (windpipe) with its stacked C-shaped cream cartilage rings, from below the larynx down to where it splits, drawn complete and unobstructed by the sternum or clavicles. Remove the bronchi, lungs, ribs, body and everything else."
+  },
+  {
+   "id": "bronkus",
+   "prompt": "Isolate ONLY the bronchial tree: the two main bronchi splitting from the bottom of the trachea and all their branching bronchioles inside the lung area, drawn complete in cream cartilage color with outlines, as if the lung tissue, ribs and trachea were removed. Remove everything else."
+  },
+  {
+   "id": "paru",
+   "prompt": "Isolate ONLY the two lungs (with their thin purple pleura outline and the faint bronchiole pattern inside), drawn complete and unobstructed as if the ribs, sternum, clavicles, trachea, heart and body were removed."
+  },
+  {
+   "id": "diafragma",
+   "prompt": "Isolate ONLY the diaphragm muscle: a red-pink dome-shaped muscle sheet spanning the bottom of the rib cage, drawn complete. Remove everything else."
+  },
+  {
+   "id": "rusuk",
+   "prompt": "Isolate ONLY the rib cage: ribs, costal cartilage, sternum, clavicles and the red intercostal muscles between the ribs, drawn complete. Remove the lungs, trachea, diaphragm and body."
+  }
+ ]
+}

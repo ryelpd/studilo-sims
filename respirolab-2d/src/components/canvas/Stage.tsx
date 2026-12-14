@@ -1,0 +1,262 @@
+import React, { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { MAX_ZOOM, MIN_ZOOM, getUi, setUi, useUi } from '../../store/uiStore';
+
+/* ============================================================================
+ * Fullscreen illustration stage. Each scene draws on an artboard of `world`
+ * units (e.g. 1600 × 1000); the stage fits it into the free area (left of the
+ * inspector, between the top pill and the bottom dock) and adds pan / pinch /
+ * wheel zoom. Children are SVG in world units.
+ * ========================================================================== */
+
+export const INSPECTOR_PX = 354;
+export const TOP_PX = 108;
+export const DOCK_PX = 92;
+
+export interface StageMap {
+  w: number;
+  h: number;
+  freeW: number;
+  world: { w: number; h: number };
+  /** screen px per world unit */
+  s: number;
+  /** world → screen px */
+  toScreen: (x: number, y: number) => [number, number];
+  /** screen px (relative to the stage) → world */
+  toWorld: (px: number, py: number) => [number, number];
+}
+
+const StageContext = createContext<StageMap | null>(null);
+export function useStage(): StageMap {
+  const m = useContext(StageContext);
+  if (!m) throw new Error('useStage outside <Stage>');
+  return m;
+}
+
+function makeMap(world: { w: number; h: number }, w: number, h: number, freeW: number, zoom: number, pan: { x: number; y: number }): StageMap {
+  const fitW = Math.max(100, freeW - 32);
+  const fitH = Math.max(100, h - TOP_PX - DOCK_PX);
+  const s = Math.min(fitW / world.w, fitH / world.h) * zoom;
+  const cx = 16 + fitW / 2 + pan.x;
+  const cy = TOP_PX + fitH / 2 + pan.y;
+  return {
+    w,
+    h,
+    freeW,
+    world,
+    s,
+    toScreen: (x, y) => [cx + (x - world.w / 2) * s, cy + (y - world.h / 2) * s],
+    toWorld: (px, py) => [world.w / 2 + (px - cx) / s, world.h / 2 + (py - cy) / s],
+  };
+}
+
+export interface StageProps {
+  world: { w: number; h: number };
+  children?: React.ReactNode;
+  /** HTML layer above the SVG; receives the map through useStage() */
+  overlay?: React.ReactNode;
+  /** draw the dotted lab paper behind (default true) */
+  paper?: boolean;
+  /** allow pan & zoom (default true) */
+  interactive?: boolean;
+}
+
+export const Stage: React.FC<StageProps> = ({ world, children, overlay, paper = true, interactive = true }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const plane = useUi((s) => s.plane);
+  const zoom = useUi((s) => s.zoom);
+  const pan = useUi((s) => s.pan);
+  const showHud = useUi((s) => s.showHud);
+  const inspectorOpen = useUi((s) => s.inspectorOpen);
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const gesture = useRef<{ pan: { x: number; y: number }; zoom: number; x: number; y: number; dist: number } | null>(null);
+  const [grabbing, setGrabbing] = useState(false);
+
+  // size tracking (free width excludes the inspector when it is shown in landscape)
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      const portrait = h > w && w < 900;
+      const freeW = showHud && inspectorOpen && !portrait ? Math.max(320, w - INSPECTOR_PX) : w;
+      const p = getUi().plane;
+      if (p.w !== w || p.h !== h || p.freeW !== freeW) setUi({ plane: { w, h, freeW } });
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [showHud, inspectorOpen]);
+
+  const map = useMemo(() => makeMap(world, plane.w, plane.h, plane.freeW, zoom, pan), [world, plane, zoom, pan]);
+
+  // wheel zoom around the cursor
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !interactive) return;
+    const onWheel = (e: WheelEvent) => {
+      if ((e.target as HTMLElement)?.closest?.('[data-hud]')) return;
+      e.preventDefault();
+      const r = el.getBoundingClientRect();
+      const st = getUi();
+      const z1 = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, st.zoom * Math.exp(-e.deltaY * 0.0015)));
+      zoomAround(e.clientX - r.left, e.clientY - r.top, z1);
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, [interactive, world]);
+
+  function zoomAround(px: number, py: number, z1: number) {
+    const st = getUi();
+    const m0 = makeMap(world, st.plane.w, st.plane.h, st.plane.freeW, st.zoom, st.pan);
+    const [wx, wy] = m0.toWorld(px, py);
+    const m1 = makeMap(world, st.plane.w, st.plane.h, st.plane.freeW, z1, { x: 0, y: 0 });
+    const [sx, sy] = m1.toScreen(wx, wy);
+    setUi({ zoom: z1, pan: { x: px - sx, y: py - sy } });
+  }
+
+  const onDown = (e: React.PointerEvent) => {
+    if (!interactive) return;
+    (e.currentTarget as Element).setPointerCapture(e.pointerId);
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const pts = [...pointers.current.values()];
+    const st = getUi();
+    const cx = pts.reduce((s, p) => s + p.x, 0) / pts.length;
+    const cy = pts.reduce((s, p) => s + p.y, 0) / pts.length;
+    const dist = pts.length > 1 ? Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) : 0;
+    gesture.current = { pan: st.pan, zoom: st.zoom, x: cx, y: cy, dist };
+    setGrabbing(true);
+  };
+  const onMove = (e: React.PointerEvent) => {
+    if (!pointers.current.has(e.pointerId) || !gesture.current) return;
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const pts = [...pointers.current.values()];
+    const g = gesture.current;
+    const cx = pts.reduce((s, p) => s + p.x, 0) / pts.length;
+    const cy = pts.reduce((s, p) => s + p.y, 0) / pts.length;
+    if (pts.length > 1 && g.dist > 0) {
+      const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      const r = ref.current!.getBoundingClientRect();
+      const z1 = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, g.zoom * (d / g.dist)));
+      zoomAround(cx - r.left, cy - r.top, z1);
+      gesture.current = { ...g, zoom: z1, dist: d, pan: getUi().pan, x: cx, y: cy };
+    } else {
+      setUi({ pan: { x: g.pan.x + (cx - g.x), y: g.pan.y + (cy - g.y) } });
+    }
+  };
+  const onUp = (e: React.PointerEvent) => {
+    pointers.current.delete(e.pointerId);
+    if (pointers.current.size === 0) {
+      gesture.current = null;
+      setGrabbing(false);
+    } else {
+      const pts = [...pointers.current.values()];
+      const st = getUi();
+      gesture.current = { pan: st.pan, zoom: st.zoom, x: pts[0].x, y: pts[0].y, dist: 0 };
+    }
+  };
+
+  const [ox, oy] = map.toScreen(0, 0);
+
+  return (
+    <div ref={ref} className="fixed inset-0 h-screen w-screen touch-none overflow-hidden" style={{ background: '#f8fafc' }}>
+      <svg width={plane.w} height={plane.h} className="absolute inset-0 block select-none" style={{ fontFamily: 'var(--font-sans)' }}>
+        <defs>
+          <pattern id="lab-paper" width={28} height={28} patternUnits="userSpaceOnUse">
+            <rect width={28} height={28} fill="#f8fafc" />
+            <circle cx={14} cy={14} r={1.1} fill="#d6dee8" />
+          </pattern>
+          <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="160%">
+            <feDropShadow dx={0} dy={1.5} stdDeviation={1.8} floodColor="#0f172a" floodOpacity={0.16} />
+          </filter>
+          <filter id="card-shadow" x="-10%" y="-10%" width="120%" height="130%">
+            <feDropShadow dx={0} dy={6} stdDeviation={10} floodColor="#0f172a" floodOpacity={0.1} />
+          </filter>
+        </defs>
+        <rect
+          width={plane.w}
+          height={plane.h}
+          fill={paper ? 'url(#lab-paper)' : '#f8fafc'}
+          style={{ cursor: interactive ? (grabbing ? 'grabbing' : 'grab') : 'default' }}
+          onPointerDown={onDown}
+          onPointerMove={onMove}
+          onPointerUp={onUp}
+          onPointerCancel={onUp}
+        />
+        <StageContext.Provider value={map}>
+          <g transform={`translate(${ox} ${oy}) scale(${map.s})`}>{children}</g>
+        </StageContext.Provider>
+      </svg>
+      {overlay && (
+        <StageContext.Provider value={map}>
+          <div className="pointer-events-none absolute inset-0">{overlay}</div>
+        </StageContext.Provider>
+      )}
+    </div>
+  );
+};
+
+/**
+ * Pointer drag in WORLD units for handles drawn inside <Stage>. Captures the
+ * pointer and stops it from panning the stage.
+ */
+export function useWorldDrag(onMove: (p: { x: number; y: number }, e: React.PointerEvent) => void, onEnd?: () => void) {
+  const map = useStage();
+  const id = useRef<number | null>(null);
+  const [active, setActive] = useState(false);
+  const toWorld = (e: React.PointerEvent) => {
+    const svg = (e.currentTarget as SVGElement).ownerSVGElement ?? (e.currentTarget as SVGSVGElement);
+    const r = svg.getBoundingClientRect();
+    const [x, y] = map.toWorld(e.clientX - r.left, e.clientY - r.top);
+    return { x, y };
+  };
+  return {
+    active,
+    handlers: {
+      onPointerDown: (e: React.PointerEvent) => {
+        e.stopPropagation();
+        (e.currentTarget as Element).setPointerCapture(e.pointerId);
+        id.current = e.pointerId;
+        setActive(true);
+        onMove(toWorld(e), e);
+      },
+      onPointerMove: (e: React.PointerEvent) => {
+        if (id.current !== e.pointerId) return;
+        onMove(toWorld(e), e);
+      },
+      onPointerUp: (e: React.PointerEvent) => {
+        if (id.current !== e.pointerId) return;
+        id.current = null;
+        setActive(false);
+        onEnd?.();
+      },
+      onPointerCancel: (e: React.PointerEvent) => {
+        if (id.current !== e.pointerId) return;
+        id.current = null;
+        setActive(false);
+        onEnd?.();
+      },
+    },
+  };
+}
+
+/** requestAnimationFrame loop; `fn(dt)` gets seconds since the last frame. */
+export function useFrame(fn: (dt: number, t: number) => void, running = true) {
+  const ref = useRef(fn);
+  ref.current = fn;
+  useEffect(() => {
+    if (!running) return;
+    let raf = 0;
+    let last = performance.now();
+    const t0 = last;
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      ref.current(dt, (now - t0) / 1000);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [running]);
+}
