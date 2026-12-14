@@ -1,0 +1,18 @@
+{
+ "aspect": "16:9",
+ "size": "2K",
+ "outWidth": 1400,
+ "base": "Educational flat-vector illustration for a middle-school math probability app: TWO separate large round shiny gold-coloured COINS lying flat, seen exactly from the top, side by side on a plain pure white background with generous white space between them, same size: (1) LEFT coin = the 'number' side: a raised rim, a thin laurel-leaf wreath around the edge and a big embossed numeral 500 in the middle, (2) RIGHT coin = the 'picture' side: a raised rim, a thin dotted ring and an embossed stylized eagle emblem with spread wings in the middle. Not any real country's currency. Bold clean dark outlines, soft flat colors with gentle shading, friendly modern textbook style. NO other text, NO letters.",
+ "layers": [
+  {
+   "id": "koin_angka",
+   "prompt": "Keep ONLY the LEFT gold coin with the numeral 500, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "koin_gambar",
+   "prompt": "Keep ONLY the RIGHT gold coin with the eagle emblem, exactly where it is.",
+   "register": "color"
+  }
+ ]
+}

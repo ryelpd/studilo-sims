@@ -1,0 +1,48 @@
+{
+ "aspect": "21:9",
+ "size": "2K",
+ "outWidth": 1800,
+ "base": "Set of eight friendly flat-vector ICON illustrations for a middle-school statistics app, arranged in a neat grid of TWO rows of four, evenly spaced on a plain pure white background, none touching, each icon the same size: TOP ROW (ways students go to school): (1) a student WALKING with a school backpack, (2) a student riding a BICYCLE, (3) a small family CAR (parent driving), (4) a green Indonesian public minibus ANGKOT. BOTTOM ROW (weather): (5) bright SUNNY sun, (6) CLOUDY: grey and white clouds, (7) LIGHT RAIN: a cloud with a few small rain drops, (8) HEAVY RAIN: a dark storm cloud with many drops and a lightning bolt. Bold clean dark outlines, soft flat colors with gentle shading, friendly modern textbook style. NO text.",
+ "layers": [
+  {
+   "id": "jalan",
+   "prompt": "Keep ONLY the walking student icon, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "sepeda",
+   "prompt": "Keep ONLY the bicycle rider icon, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "mobil",
+   "prompt": "Keep ONLY the family car icon, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "angkot",
+   "prompt": "Keep ONLY the green minibus icon, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "cerah",
+   "prompt": "Keep ONLY the sunny sun icon, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "berawan",
+   "prompt": "Keep ONLY the cloudy clouds icon, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "hujan_ringan",
+   "prompt": "Keep ONLY the light rain cloud icon, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "hujan_lebat",
+   "prompt": "Keep ONLY the heavy rain storm cloud icon, exactly where it is.",
+   "register": "color"
+  }
+ ]
+}

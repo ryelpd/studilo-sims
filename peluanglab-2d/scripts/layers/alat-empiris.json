@@ -1,0 +1,28 @@
+{
+ "aspect": "21:9",
+ "size": "2K",
+ "outWidth": 1600,
+ "base": "Educational flat-vector illustration for a middle-school math probability app: a neat single horizontal ROW of four separate objects resting on an invisible floor line on a plain pure white background, seen from the front-side, evenly spaced, none touching, same scale: (1) a shiny brass THUMBTACK (push pin) lying on its back with its sharp point pointing straight UP, (2) the same brass thumbtack lying TILTED on its side with the point touching the floor, (3) a red metal crown BOTTLE CAP lying with its open hollow side facing UP, (4) the same red bottle cap lying upside down with its closed top facing UP. Bold clean dark outlines, soft flat colors with gentle shading, friendly modern textbook style. NO text.",
+ "layers": [
+  {
+   "id": "paku_telentang",
+   "prompt": "Keep ONLY the thumbtack with the point pointing straight up, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "paku_miring",
+   "prompt": "Keep ONLY the thumbtack lying tilted on its side, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "tutup_telentang",
+   "prompt": "Keep ONLY the bottle cap with its open hollow side facing up, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "tutup_telungkup",
+   "prompt": "Keep ONLY the bottle cap with its closed top facing up, exactly where it is.",
+   "register": "color"
+  }
+ ]
+}

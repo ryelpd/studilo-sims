@@ -1,0 +1,10 @@
+{
+  "name": "PeluangLab 2D — Laboratorium Peluang & Percobaan Acak",
+  "short_name": "PeluangLab 2D",
+  "description": "Simulasi interaktif Matematika SMP Fase D: ruang sampel, kejadian pasti & mustahil, peluang teoretis, frekuensi harapan, frekuensi relatif, dan peluang dari data statistika.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "icons": []
+}

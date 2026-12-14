@@ -1,0 +1,23 @@
+{
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 1200,
+ "base": "Educational flat-vector illustration for a middle-school math probability app: a classroom game SPINNER seen exactly from the front on a plain pure white background: a large round board with a thick glossy dark-navy plastic RIM ring and a plain WHITE empty disc inside it (no sectors, no colours), a round silver metal HUB pin in the exact centre, and a long red ARROW POINTER needle mounted on the hub pointing straight UP, plus a small fixed dark-navy triangular INDICATOR notch on the outside of the rim at the very top pointing down. Bold clean dark outlines, soft flat colors with gentle shading, friendly modern textbook style. NO text, NO numbers.",
+ "layers": [
+  {
+   "id": "rim",
+   "prompt": "Keep ONLY the dark-navy round rim ring and the small triangular indicator notch at the top; the white inner disc, hub and red arrow must become magenta too.",
+   "register": "silhouette"
+  },
+  {
+   "id": "panah",
+   "prompt": "Keep ONLY the red arrow pointer needle, exactly where it is (WITHOUT the hub).",
+   "register": "color"
+  },
+  {
+   "id": "hub",
+   "prompt": "Keep ONLY the round silver hub pin in the centre, exactly where it is.",
+   "register": "color"
+  }
+ ]
+}

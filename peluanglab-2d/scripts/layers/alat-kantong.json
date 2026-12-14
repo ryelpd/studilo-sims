@@ -1,0 +1,38 @@
+{
+ "aspect": "16:9",
+ "size": "2K",
+ "outWidth": 1600,
+ "base": "Educational flat-vector illustration for a middle-school math probability app on a plain pure white background: on the LEFT a large empty CLEAR TRANSPARENT plastic DRAWSTRING BAG standing upright, see-through with light-blue tinted edges, glossy highlights and a white drawstring cord gathered at the open top; on the RIGHT a neat horizontal row of five separate large shiny round glass MARBLES, evenly spaced, none touching: RED, BLUE, GREEN, YELLOW, PURPLE, each with a white glossy highlight and a subtle swirl inside. Bold clean dark outlines, soft flat colors with gentle shading, friendly modern textbook style. NO text.",
+ "layers": [
+  {
+   "id": "kantong",
+   "prompt": "Keep ONLY the clear transparent drawstring bag with its cord, exactly where it is.",
+   "register": "silhouette"
+  },
+  {
+   "id": "kelereng_merah",
+   "prompt": "Keep ONLY the RED glass marble, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "kelereng_biru",
+   "prompt": "Keep ONLY the BLUE glass marble, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "kelereng_hijau",
+   "prompt": "Keep ONLY the GREEN glass marble, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "kelereng_kuning",
+   "prompt": "Keep ONLY the YELLOW glass marble, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "kelereng_ungu",
+   "prompt": "Keep ONLY the PURPLE glass marble, exactly where it is.",
+   "register": "color"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "aspect": "21:9",
+ "size": "2K",
+ "outWidth": 1800,
+ "base": "Set of seven friendly flat-vector ICON illustrations for a middle-school statistics app, arranged in a neat single horizontal ROW, evenly spaced on a plain pure white background, none touching, each icon the same size: (1) SCIENCE club: a conical lab flask with green liquid and a magnifying glass, (2) FUTSAL club: a futsal ball and a small goal net, (3) traditional DANCE club: a pair of Indonesian dance fans (kipas) with a sash, (4) ROBOTICS club: a cute small robot with a wrench, (5) a perfect large ripe golden-orange MANGO, glossy, with a green leaf (super quality), (6) a medium mango, slightly smaller and less glossy, yellow-green (medium quality), (7) a small mango with brown spots and a small bruise (poor quality). Bold clean dark outlines, soft flat colors with gentle shading, friendly modern textbook style. NO text.",
+ "layers": [
+  {
+   "id": "ipa",
+   "prompt": "Keep ONLY the science flask icon, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "futsal",
+   "prompt": "Keep ONLY the futsal ball icon, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "tari",
+   "prompt": "Keep ONLY the dance fans icon, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "robotik",
+   "prompt": "Keep ONLY the robot icon, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "mangga_super",
+   "prompt": "Keep ONLY the large perfect golden mango, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "mangga_sedang",
+   "prompt": "Keep ONLY the medium yellow-green mango, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "mangga_kurang",
+   "prompt": "Keep ONLY the small spotted mango, exactly where it is.",
+   "register": "color"
+  }
+ ]
+}

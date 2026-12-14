@@ -1,0 +1,53 @@
+{
+ "aspect": "21:9",
+ "size": "2K",
+ "outWidth": 1800,
+ "base": "Educational flat-vector illustration for a middle-school math probability app: a neat single horizontal ROW of nine separate DICE seen exactly from the TOP (only the top face visible, a rounded square with soft bevelled edges), evenly spaced on a plain pure white background, none touching, same size. The first six are classic WHITE six-sided dice with round BLACK pips showing, from left to right, exactly ONE pip (centre), TWO pips (diagonal), THREE pips (diagonal), FOUR pips (corners), FIVE pips (corners + centre), SIX pips (two columns of three). Then (7) a BLUE four-sided pyramid die (tetrahedron) seen from above showing a triangular face, (8) a GREEN eight-sided die (octahedron) seen from above showing a triangular face with bevels, (9) a PURPLE twelve-sided die (dodecahedron) seen from above showing a pentagonal face. The polyhedral dice faces are BLANK (no numbers). Bold clean dark outlines, soft flat colors with gentle shading, friendly modern textbook style. NO text, NO numbers.",
+ "layers": [
+  {
+   "id": "dadu1",
+   "prompt": "Keep ONLY the white die with exactly ONE pips (the 1st die from the left), exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "dadu2",
+   "prompt": "Keep ONLY the white die with exactly TWO pips (the 2nd die from the left), exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "dadu3",
+   "prompt": "Keep ONLY the white die with exactly THREE pips (the 3rd die from the left), exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "dadu4",
+   "prompt": "Keep ONLY the white die with exactly FOUR pips (the 4th die from the left), exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "dadu5",
+   "prompt": "Keep ONLY the white die with exactly FIVE pips (the 5th die from the left), exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "dadu6",
+   "prompt": "Keep ONLY the white die with exactly SIX pips (the 6th die from the left), exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "d4",
+   "prompt": "Keep ONLY the blue four-sided pyramid die, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "d8",
+   "prompt": "Keep ONLY the green eight-sided die, exactly where it is.",
+   "register": "color"
+  },
+  {
+   "id": "d12",
+   "prompt": "Keep ONLY the purple twelve-sided die, exactly where it is.",
+   "register": "color"
+  }
+ ]
+}
