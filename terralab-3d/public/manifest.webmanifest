@@ -1,0 +1,10 @@
+{
+  "name": "TerraLab 3D — Laboratorium Tanah & Keberlangsungan Kehidupan",
+  "short_name": "TerraLab 3D",
+  "description": "Simulasi 3D IPA SMP Kelas IX: komposisi dan pembentukan tanah, horizon dan organisme tanah, uji sifat fisik dan kimia, serta konservasi tanah berkelanjutan.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#92400e",
+  "icons": []
+}

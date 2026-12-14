@@ -1,0 +1,29 @@
+{
+  "_style": "Seamless tileable PBR albedo texture, orthographic straight-on view, perfectly even flat diffuse lighting with no directional shadows, no highlights, no vignette, no perspective, no borders, no text, no labels, photographic realism, high detail, uniform density across the whole frame so it tiles without visible seams.",
+  "textures": [
+    {"id": "litter_top", "prompt": "Top-down view of a tropical forest floor covered in fallen brown and ochre dry leaves, small twigs and decomposing leaf litter."},
+    {"id": "grass_top", "prompt": "Top-down view of dense short green tropical lawn grass turf with a few small clover leaves."},
+    {"id": "horizon_o", "prompt": "Vertical cut face of the O soil horizon: near-black dark brown humus packed with partly decomposed leaf fragments, fine fibers and tiny white fungal threads."},
+    {"id": "horizon_a", "prompt": "Vertical cut face of dark brown crumbly granular topsoil (A horizon) with rounded soil crumbs, small pores, thin pale roots and a few tiny pebbles."},
+    {"id": "horizon_b", "prompt": "Vertical cut face of dense compact reddish yellow-brown clay subsoil (B horizon) with orange rust iron mottles and fine cracks, lighter than topsoil."},
+    {"id": "horizon_c", "prompt": "Vertical cut face of weathered parent material (C horizon regolith): angular broken grey-brown rock fragments of mixed size embedded in a light tan gritty matrix."},
+    {"id": "bedrock_r", "prompt": "Solid unweathered grey andesite bedrock surface with faint mineral speckles and a few hairline fractures."},
+    {"id": "andosol", "prompt": "Vertical cut face of very dark black-brown volcanic andosol soil, loose and fluffy with fine grey volcanic ash grains and tiny pumice bits."},
+    {"id": "alluvial", "prompt": "Vertical cut face of grey-brown alluvial river sediment soil with thin horizontal fine stratified silt and sand bands."},
+    {"id": "terra_rossa", "prompt": "Vertical cut face of red terra rossa clay soil from limestone karst, brick-red to rust colour, slightly blocky with small white limestone chips."},
+    {"id": "limestone", "prompt": "Pale cream-grey limestone karst rock surface with small dissolution pits and grooves."},
+    {"id": "peat", "prompt": "Vertical cut face of waterlogged tropical peat soil: fibrous dark reddish-brown mass of matted plant fibers, roots and wood pieces, glistening wet."},
+    {"id": "sand", "prompt": "Close-up top-down view of loose light golden quartz sand grains, individual rounded grains visible."},
+    {"id": "silt", "prompt": "Close-up top-down view of fine dry pale brown-grey silt powder with a smooth floury surface and tiny clumps."},
+    {"id": "clay", "prompt": "Close-up top-down view of smooth moist orange-grey clay surface, plastic and sticky with faint smear marks."},
+    {"id": "compost", "prompt": "Top-down view of dark rich compost with small bits of decomposed leaves, straw pieces and eggshell fragments."},
+    {"id": "mulch", "prompt": "Top-down view of a dense layer of golden dry rice straw mulch covering the ground."},
+    {"id": "hardpan", "prompt": "Top-down view of compacted dry pale grey-brown cracked hardpan soil with polygon desiccation cracks."},
+    {"id": "lichen_rock", "prompt": "Top-down view of grey rock surface partially covered by pale green, yellow and orange crustose lichen patches and tiny moss."},
+    {"id": "bench_wood", "prompt": "Top-down view of light natural oak laboratory bench wood with straight fine grain, matte finish."},
+    {"id": "earthworm", "prompt": "Extreme close-up of moist pinkish-red earthworm skin with fine ring segments, slightly translucent glistening surface, filling the whole frame."},
+    {"id": "root_bark", "prompt": "Extreme close-up of pale brown plant root bark surface with fine longitudinal wrinkles, filling the whole frame."},
+    {"id": "leaf", "prompt": "Extreme close-up of a fresh green plant leaf surface with a fine branching vein network, filling the whole frame."},
+    {"id": "dolomite", "prompt": "Top-down view of fine white-grey dolomite agricultural lime powder spread on the ground, slightly granular."}
+  ]
+}
