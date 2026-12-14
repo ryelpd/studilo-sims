@@ -1,0 +1,11 @@
+{
+ "aspect": "1:1", "size": "2K", "outWidth": 900, "refs": ["tokoh"],
+ "base": "Educational clean flat-vector illustration for an Indonesian junior-high science app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Portrait BUST of Raka, the boy from the reference image (same face, same hair, same white short-sleeve SMP uniform shirt with the badge), from the chest up, front view, centred, on a plain pure white background. Calm, relaxed neutral expression, healthy skin, bright eyes. NO text.",
+ "layers": [
+  { "id": "senang", "plate": true, "prompt": "Same bust: Raka now smiles warmly and naturally, happy and satisfied, cheeks slightly raised, eyes bright (healthy joy after a good activity)." },
+  { "id": "euforia", "plate": true, "prompt": "Same bust: Raka now has an unnaturally intense over-excited expression: very wide stiff grin, eyes wide open with enlarged pupils, eyebrows high, slightly flushed cheeks — a strained, unhealthy 'too much' high (not cool, slightly unsettling)." },
+  { "id": "craving", "plate": true, "prompt": "Same bust: Raka now looks restless and preoccupied with a strong craving: eyes glancing sideways, biting his lower lip, brows tense, one hand rubbing the back of his neck, a little distracted and uneasy." },
+  { "id": "sakau", "plate": true, "prompt": "Same bust: Raka now shows withdrawal symptoms: pale greyish skin, sweat drops on the forehead, dark circles under tired eyes, anxious frown, shoulders hunched, both hands trembling near his arms as if cold and aching (small shake lines next to the hands)." },
+  { "id": "lesu", "plate": true, "prompt": "Same bust: Raka now looks flat and unmotivated: half-closed tired eyes, neutral down-turned mouth, slumped shoulders, dull expression, no interest (low dopamine, anhedonia)." }
+ ]
+}

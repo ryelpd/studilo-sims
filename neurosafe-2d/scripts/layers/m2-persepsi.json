@@ -1,0 +1,13 @@
+{
+ "aspect": "16:9",
+ "size": "2K",
+ "outWidth": 1200,
+ "base": "Educational clean flat-vector illustration for an Indonesian junior-high science app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. A calm, clear eye-level view of a quiet Indonesian street in front of a junior-high school on a sunny day: a white zebra crossing across the road, a green school fence and gate, a few round trees, a parked motorbike, a small pedestrian traffic light, a blue sky with a few clouds. Clean, orderly, straight lines, no people. NO text.",
+ "layers": [
+  {
+   "id": "kacau",
+   "plate": true,
+   "prompt": "Redraw this SAME scene as seen with strongly disturbed, distorted perception (hallucination simulation for a science lesson): the WHOLE picture is warped by big wavy ripples like a reflection in moving water — the school building walls and roof bend and sag, the fence and gate twist in S-curves, the trees stretch tall and lean, the traffic light pole wiggles, the road and zebra crossing tilt, stretch far away and swirl; colours shift into unnatural purple, acid-green and orange swirls across sky and road; several objects have doubled ghost outlines offset to the side. Keep the same overall layout and positions so it still clearly reads as the same street. Confusing and unsettling, not pretty. No people."
+  }
+ ]
+}

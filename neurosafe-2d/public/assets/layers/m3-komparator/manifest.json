@@ -1,0 +1,26 @@
+{
+ "set": "m3-komparator",
+ "sheet": true,
+ "items": {
+  "dokter": {
+   "file": "dokter.webp",
+   "w": 620,
+   "h": 468
+  },
+  "apotek": {
+   "file": "apotek.webp",
+   "w": 620,
+   "h": 468
+  },
+  "pil": {
+   "file": "pil.webp",
+   "w": 620,
+   "h": 468
+  },
+  "campur": {
+   "file": "campur.webp",
+   "w": 620,
+   "h": 468
+  }
+ }
+}

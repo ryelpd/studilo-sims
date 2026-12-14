@@ -1,0 +1,66 @@
+{
+ "set": "m4-akibat",
+ "sheet": true,
+ "items": {
+  "paru": {
+   "file": "paru.webp",
+   "w": 220,
+   "h": 190
+  },
+  "otak": {
+   "file": "otak.webp",
+   "w": 220,
+   "h": 182
+  },
+  "jantung": {
+   "file": "jantung.webp",
+   "w": 220,
+   "h": 159
+  },
+  "candu": {
+   "file": "candu.webp",
+   "w": 192,
+   "h": 220
+  },
+  "hukum": {
+   "file": "hukum.webp",
+   "w": 220,
+   "h": 197
+  },
+  "konflik": {
+   "file": "konflik.webp",
+   "w": 220,
+   "h": 160
+  },
+  "renggang": {
+   "file": "renggang.webp",
+   "w": 219,
+   "h": 220
+  },
+  "tenang": {
+   "file": "tenang.webp",
+   "w": 197,
+   "h": 220
+  },
+  "jempol": {
+   "file": "jempol.webp",
+   "w": 193,
+   "h": 220
+  },
+  "prestasi": {
+   "file": "prestasi.webp",
+   "w": 181,
+   "h": 220
+  },
+  "telepon": {
+   "file": "telepon.webp",
+   "w": 202,
+   "h": 220
+  },
+  "puskesmas": {
+   "file": "puskesmas.webp",
+   "w": 220,
+   "h": 206
+  }
+ }
+}

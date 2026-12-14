@@ -1,0 +1,26 @@
+{
+ "aspect": "16:9",
+ "size": "2K",
+ "outWidth": 1400,
+ "refs": [
+  "tokoh"
+ ],
+ "base": "Educational clean flat-vector illustration for an Indonesian junior-high science app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Wide scene, full-body characters. An Indonesian sidewalk in front of an after-school tutoring centre (bimbel) in the afternoon, with a shop front, a potted plant and a bicycle; NO tables, NO desks. Sari holds a textbook against her chest. On the left an older teenage girl in casual clothes (a pastel hoodie and jeans, NOT a school uniform) holds out a small transparent zip-lock bag containing a few plain white tablets toward Sari, whispering with a persuasive smile. The protagonist is the girl Sari from the reference image (white school hijab, white long-sleeve SMP uniform shirt with a small badge, navy-blue long skirt, black shoes), standing on the right side of the picture, facing the others, with a neutral thoughtful expression and hands relaxed at the sides. Soft natural light, clean readable composition with the characters large in the frame. NO text, NO speech bubbles.",
+ "layers": [
+  {
+   "id": "pasif",
+   "plate": true,
+   "prompt": "Change ONLY Sari's pose and expression: hesitant, unsure body language: shoulders slumped, eyes looking down at the ground, one hand rubbing the back of the neck, an awkward uneasy half-smile, NOT taking anything and NOT consuming anything. Keep everybody and everything else identical."
+  },
+  {
+   "id": "agresif",
+   "plate": true,
+   "prompt": "Change ONLY the girl on the RIGHT wearing the white hijab and school uniform (Sari): SHE is now angry, shouting with her mouth wide open and furrowed brows, pointing a finger sharply at the girl in the lilac hoodie, her other hand clenched into a fist, still holding the textbook under her arm. The girl in the lilac hoodie on the LEFT is NOT angry: she leans back slightly with a startled surprised face. Keep the background, positions and everything else identical."
+  },
+  {
+   "id": "asertif",
+   "plate": true,
+   "prompt": "Change ONLY Sari's pose and expression: calm and confident, standing tall with a friendly small smile, one open palm raised toward the other teenager in a polite but firm 'no thanks' gesture while her other hand holds up her textbook, suggesting to study together instead. Keep everybody and everything else identical."
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 900,
+ "base": "Educational clean flat-vector illustration for an Indonesian junior-high science app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. A large analog laboratory meter gauge (speedometer-style dial instrument) centred on a plain pure white background, straight front view: a sturdy rounded dark-navy housing with a wide semicircular dial face in cream; along the arc runs a smooth thick colour band going from calm blue on the far left through green in the middle to red-orange on the far right, with evenly spaced tick marks but NO numbers and NO text; one long slim dark-navy needle pointing STRAIGHT UP vertically to the top centre of the arc, pivoting on a round silver centre hub at the bottom middle of the dial; a small flat base under the housing. NO text.",
+ "layers": [
+  {
+   "id": "dial",
+   "prompt": "Keep ONLY the gauge housing, base and the dial face with its colour band and ticks, but REMOVE the needle and its round centre hub completely, filling the dial face where they were with the plain cream face colour."
+  },
+  {
+   "id": "jarum",
+   "prompt": "Keep ONLY the long slim needle together with its round silver centre hub, exactly where they are."
+  }
+ ]
+}

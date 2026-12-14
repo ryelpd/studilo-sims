@@ -1,0 +1,21 @@
+{
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 720,
+ "refs": [
+  "tokoh"
+ ],
+ "base": "Educational clean flat-vector illustration for an Indonesian junior-high science app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Head-and-shoulders BUST portrait of the same boy as the boy on the LEFT of the reference image (Raka: short neat black hair, warm brown skin, white short-sleeve SMP uniform shirt with a small school badge on the chest pocket), front view, centred, head and shoulders filling the lower two-thirds of the picture with space above the hair. He has a calm, relaxed, healthy expression with a slight gentle smile and bright eyes. Plain pure white background. NO text.",
+ "layers": [
+  {
+   "id": "cemas",
+   "plate": true,
+   "prompt": "Change ONLY his facial expression: he now looks anxious and irritable — eyebrows pulled together and slanted, tense tight frowning mouth, eyes glancing nervously to the side, a small sweat drop on his temple. Same hair, same clothes, same pose, same position, same white background."
+  },
+  {
+   "id": "murung",
+   "plate": true,
+   "prompt": "Change ONLY his facial expression and shoulders: he now looks withdrawn, sad and tired — eyes looking down, heavy droopy eyelids with tired dark circles under the eyes, mouth turned down, shoulders slightly slumped, hair a little messy. No tears. Same clothes, same position, same white background."
+  }
+ ]
+}

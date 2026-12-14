@@ -1,0 +1,8 @@
+{
+ "aspect": "4:3", "size": "2K", "outWidth": 1400,
+ "base": "Educational clean flat-vector illustration for an Indonesian junior-high science app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Character reference sheet on a plain pure white background: TWO Indonesian junior-high (SMP) students about 14 years old standing side by side in a relaxed friendly pose, full body from head to shoes, front view, with clear space between them. LEFT: a boy named Raka with short neat black hair, warm brown skin, white short-sleeve SMP uniform shirt with a small school badge on the chest pocket, navy-blue long trousers, black belt, black shoes. RIGHT: a girl named Sari wearing a white school hijab, white long-sleeve SMP uniform shirt with a small school badge, navy-blue long skirt, black shoes. Both smiling kindly, healthy and confident. NO text.",
+ "layers": [
+  { "id": "raka", "prompt": "Keep ONLY the boy on the left, exactly where he is.", "register": "color" },
+  { "id": "sari", "prompt": "Keep ONLY the girl on the right, exactly where she is.", "register": "color" }
+ ]
+}

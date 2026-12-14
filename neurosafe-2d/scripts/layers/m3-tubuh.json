@@ -1,0 +1,41 @@
+{
+ "aspect": "3:4",
+ "size": "2K",
+ "outWidth": 1200,
+ "refs": [
+  "tokoh"
+ ],
+ "base": "Educational clean flat-vector illustration for an Indonesian junior-high science app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. A medical BODY-SCANNER anatomy illustration of the same teenage boy as the boy on the LEFT of the reference image (Raka: short neat black hair, warm brown skin, about 14 years old). Front view, standing straight and symmetric, arms hanging relaxed slightly away from the body, framed from the top of his head down to the middle of his thighs, centred, filling the height of the picture. His whole figure is drawn as a translucent pale-sky-blue glass-like holographic scan silhouette with a soft cyan outline; his short black hair and his calm face (eyes, eyebrows, nose, gentle mouth) are still drawn faintly so he is recognisable. Inside the translucent body the internal organs are clearly visible in healthy natural colours, each organ clearly separated from the others with small gaps: a pink brain with folds inside the skull; two pink spongy lungs with the windpipe in the chest; a red heart in the centre of the chest slightly to his left, with a tidy network of red arteries and blue veins running up the neck, along both arms and down both legs; a large smooth reddish-brown liver under the lungs on his right side (viewer's left); two bean-shaped dark-red kidneys at the lower back on either side of the spine, at waist level. Do NOT draw the stomach or intestines so the kidneys are clearly visible. Plain pure white background outside the figure. NO text.",
+ "layers": [
+  {
+   "id": "pembuluh",
+   "prompt": "Keep ONLY the heart together with the network of red arteries and blue veins (blood vessels), exactly where they are, with the same shapes and colours. Remove the body silhouette, head, hair and all other organs."
+  },
+  {
+   "id": "paru",
+   "prompt": "Keep ONLY the two lungs and the windpipe, exactly where they are, complete lung shapes (draw the hidden parts of the lungs behind the heart as lung tissue). Remove the heart, vessels, body silhouette and all other organs."
+  },
+  {
+   "id": "otak",
+   "prompt": "Keep ONLY the pink brain, exactly where it is. Remove the head silhouette, hair, face, body and all other organs."
+  },
+  {
+   "id": "hati",
+   "prompt": "Keep ONLY the reddish-brown liver, exactly where it is. Remove everything else."
+  },
+  {
+   "id": "ginjal",
+   "prompt": "Keep ONLY the two bean-shaped kidneys, exactly where they are (complete shapes, without any blood vessels crossing them). Remove everything else."
+  },
+  {
+   "id": "menengah",
+   "plate": true,
+   "prompt": "Show the SAME boy and the SAME organs after MODERATE (medium-term) damage from substance abuse, drawn in a clean, non-graphic textbook way: the lungs turn greyish with scattered dark-brown tar spots; the liver becomes slightly swollen and pale yellowish (fatty liver); the arteries become slightly narrower with small yellow plaque deposits and the heart a little darker red; the brain becomes duller pink with a few grey patches; the kidneys become paler and slightly swollen. Body, face, pose, outline and background stay identical."
+  },
+  {
+   "id": "panjang",
+   "plate": true,
+   "prompt": "Show the SAME boy and the SAME organs after SEVERE LONG-TERM damage from substance abuse, drawn in a clean, non-graphic textbook way (no blood, no gore): the lungs mostly blackened with dark tar; the liver shrunken, lumpy and nodular orange-brown (cirrhosis); the arteries visibly narrowed with thick yellow plaque and the heart enlarged and dark red; the brain shrunken and greyish with widened grooves between the folds; the kidneys shrunken, pale grey and scarred. Each damaged organ stays in exactly the same place. Body silhouette, face, pose, outline and background stay identical."
+  }
+ ]
+}

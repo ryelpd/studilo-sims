@@ -1,0 +1,66 @@
+{
+ "set": "m2-harian",
+ "sheet": true,
+ "items": {
+  "kopi": {
+   "file": "kopi.webp",
+   "w": 360,
+   "h": 294
+  },
+  "teh": {
+   "file": "teh.webp",
+   "w": 332,
+   "h": 360
+  },
+  "cokelat": {
+   "file": "cokelat.webp",
+   "w": 348,
+   "h": 360
+  },
+  "energi": {
+   "file": "energi.webp",
+   "w": 163,
+   "h": 360
+  },
+  "rokok": {
+   "file": "rokok.webp",
+   "w": 225,
+   "h": 360
+  },
+  "vape": {
+   "file": "vape.webp",
+   "w": 360,
+   "h": 303
+  },
+  "tembakau": {
+   "file": "tembakau.webp",
+   "w": 354,
+   "h": 360
+  },
+  "alkohol": {
+   "file": "alkohol.webp",
+   "w": 131,
+   "h": 360
+  },
+  "lem": {
+   "file": "lem.webp",
+   "w": 354,
+   "h": 360
+  },
+  "tiner": {
+   "file": "tiner.webp",
+   "w": 252,
+   "h": 360
+  },
+  "bensin": {
+   "file": "bensin.webp",
+   "w": 299,
+   "h": 360
+  },
+  "catsemprot": {
+   "file": "catsemprot.webp",
+   "w": 154,
+   "h": 360
+  }
+ }
+}

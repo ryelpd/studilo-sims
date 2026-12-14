@@ -1,0 +1,36 @@
+{
+ "set": "partikel",
+ "sheet": true,
+ "items": {
+  "dopamin": {
+   "file": "dopamin.webp",
+   "w": 144,
+   "h": 143
+  },
+  "zat": {
+   "file": "zat.webp",
+   "w": 196,
+   "h": 196
+  },
+  "sinyal": {
+   "file": "sinyal.webp",
+   "w": 124,
+   "h": 196
+  },
+  "dopamin_buatan": {
+   "file": "dopamin_buatan.webp",
+   "w": 208,
+   "h": 144
+  },
+  "kilat_reseptor": {
+   "file": "kilat_reseptor.webp",
+   "w": 188,
+   "h": 188
+  },
+  "gembok": {
+   "file": "gembok.webp",
+   "w": 136,
+   "h": 178
+  }
+ }
+}

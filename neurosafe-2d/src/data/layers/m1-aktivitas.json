@@ -1,0 +1,26 @@
+{
+ "set": "m1-aktivitas",
+ "sheet": true,
+ "items": {
+  "olahraga": {
+   "file": "olahraga.webp",
+   "w": 453,
+   "h": 560
+  },
+  "belajar": {
+   "file": "belajar.webp",
+   "w": 490,
+   "h": 560
+  },
+  "makan": {
+   "file": "makan.webp",
+   "w": 560,
+   "h": 408
+  },
+  "teman": {
+   "file": "teman.webp",
+   "w": 560,
+   "h": 447
+  }
+ }
+}

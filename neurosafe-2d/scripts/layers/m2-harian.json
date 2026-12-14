@@ -1,0 +1,61 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  3
+ ],
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 360,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high science app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Twelve everyday household products shown as neutral, factual product illustrations for a health-science catalog (never glamorised), simple and readable at small size, front or three-quarter view, plain generic packaging with NO brand names, NO logos and NO lettering:",
+ "items": [
+  {
+   "id": "kopi",
+   "desc": "a white ceramic cup of hot black coffee on a saucer with a little steam"
+  },
+  {
+   "id": "teh",
+   "desc": "a clear glass of warm amber tea with a tea-bag string and tag hanging over the rim"
+  },
+  {
+   "id": "cokelat",
+   "desc": "a dark chocolate bar with square segments, partly unwrapped from a plain red-brown wrapper"
+  },
+  {
+   "id": "energi",
+   "desc": "a tall slim aluminium energy-drink can, blue and silver with a plain lightning-bolt shape"
+  },
+  {
+   "id": "rokok",
+   "desc": "an open plain white-and-grey cigarette pack with three unlit cigarettes sticking out"
+  },
+  {
+   "id": "vape",
+   "desc": "a slim dark-grey electronic cigarette (vape pen) device with a small mouthpiece, lying diagonally"
+  },
+  {
+   "id": "tembakau",
+   "desc": "a small bundle of dried golden-brown tobacco leaves tied together"
+  },
+  {
+   "id": "alkohol",
+   "desc": "a dark green glass liquor bottle with a sealed cap and a plain blank cream label"
+  },
+  {
+   "id": "lem",
+   "desc": "a squeezable tube of household glue, yellow tube with a pointed white nozzle cap"
+  },
+  {
+   "id": "tiner",
+   "desc": "a rectangular metal paint-thinner can with a small screw spout and an orange hazard diamond shape"
+  },
+  {
+   "id": "bensin",
+   "desc": "a red plastic petrol jerrycan with a handle and a spout cap"
+  },
+  {
+   "id": "catsemprot",
+   "desc": "an aerosol spray-paint can with a bright blue cap and a paint stripe"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "sheet": true,
+ "grid": [
+  3,
+  2
+ ],
+ "aspect": "3:2",
+ "size": "2K",
+ "outWidth": 560,
+ "refs": [
+  "tokoh"
+ ],
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high science app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Six small vignette illustrations about the social consequences of substance abuse in a teenager's life. Each vignette is a self-contained little scene painted inside its own rounded-rectangle panel with a soft light pastel background colour and a dark-navy outline. The teenage boy is the SAME boy as on the left of the reference image (Raka: short black hair, warm brown skin, white short-sleeve SMP shirt, navy trousers); the girl is the same girl as on the right of the reference (Sari: white hijab). Calm, non-graphic, non-sensational: no drugs, no cigarettes, no bottles, no blood, no violence. Never draw desks, tables or furniture surfaces under objects.",
+ "items": [
+  {
+   "id": "keluarga",
+   "desc": "family conflict at home: the boy standing with crossed arms looking away, while his worried mother (hijab) and father talk to him with concerned faces in a simple living room"
+  },
+  {
+   "id": "sendiri",
+   "desc": "withdrawing from friends: the boy sitting alone on a schoolyard bench looking down, while far behind him the girl and other friends talk happily together"
+  },
+  {
+   "id": "rapor",
+   "desc": "falling school achievement: an open school report book with blank lines floating at a slight tilt, a small bar chart card whose bars go down with a red downward arrow, and a closed notebook \u2014 objects floating on their own with only a soft drop shadow, NO desk, NO table, NO furniture"
+  },
+  {
+   "id": "hukum",
+   "desc": "legal consequences: a wooden judge's gavel resting on its round sound block next to an official white envelope letter stamped with a blue police shield badge emblem \u2014 objects floating on their own with only a soft drop shadow, NO desk, NO table, NO furniture"
+  },
+  {
+   "id": "jarum",
+   "desc": "a warning icon with no person: two empty medical syringes crossing each other inside a bold red prohibition circle, with a small red warning triangle and a single red droplet icon beside it (shared needles spread HIV and hepatitis)"
+  },
+  {
+   "id": "bantuan",
+   "desc": "getting help: the boy sitting on a chair talking with a kind adult school counsellor teacher (woman in a hijab) in a bright counselling room with a plant, the boy looking hopeful"
+  }
+ ]
+}

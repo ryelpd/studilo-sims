@@ -1,0 +1,21 @@
+{
+ "aspect": "3:4",
+ "size": "2K",
+ "outWidth": 1050,
+ "refs": [
+  "tokoh"
+ ],
+ "base": "Educational clean flat-vector illustration for an Indonesian junior-high science app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Full-body front view of the girl Sari from the reference image (white school hijab, white long-sleeve SMP uniform shirt with a small badge, navy-blue long skirt, black shoes), standing confidently in the centre with a calm proud smile, chin up, one hand on her hip and the other relaxed, standing on a small flat oval patch of soft green grass. She is enclosed by a LARGE translucent glowing light-cyan hemispherical protective force-field dome with a subtle hexagonal honeycomb pattern and a brighter cyan rim; the dome rests on the grass patch and leaves generous space around her; the dome fills about 75% of the picture width. Everything outside the dome is a plain pure white background. NO text.",
+ "layers": [
+  {
+   "id": "tanpa_kubah",
+   "plate": true,
+   "prompt": "Remove the protective dome / force-field completely. Keep the girl, her pose and the grass patch exactly the same, on the same plain pure white background."
+  },
+  {
+   "id": "kubah",
+   "register": "silhouette",
+   "prompt": "Keep ONLY the protective dome, drawn as a solid, fully opaque pale-cyan glassy hemisphere with its hexagonal honeycomb pattern and its bright cyan rim. Remove the girl and the grass; where the girl was, continue the same opaque pale-cyan dome surface and honeycomb pattern."
+  }
+ ]
+}

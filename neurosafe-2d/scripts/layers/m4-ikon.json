@@ -1,0 +1,61 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  3
+ ],
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 300,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high science app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Twelve small sticker-style icons, simple and readable at small size, each a single compact object, front view, no people faces except where stated:",
+ "items": [
+  {
+   "id": "literasi",
+   "desc": "a big magnifying glass examining a colourful product package label next to an open book"
+  },
+  {
+   "id": "teman",
+   "desc": "two smiling teen friends playing badminton together, small cheerful figures with rackets"
+  },
+  {
+   "id": "aktivitas",
+   "desc": "a cluster of a football, an acoustic guitar, a scout neckerchief with woggle and a small prayer mat rolled up"
+  },
+  {
+   "id": "komunikasi",
+   "desc": "an adult and a teenager sitting side by side talking warmly with two speech bubbles above them (no text in bubbles)"
+  },
+  {
+   "id": "aturan",
+   "desc": "a doctor's prescription paper with a green check mark next to a white medicine box with a label and a small magnifier"
+  },
+  {
+   "id": "menolak",
+   "desc": "a confident raised open hand in a polite 'stop / no thanks' gesture with a small gold star"
+  },
+  {
+   "id": "r_tekanan",
+   "desc": "a dark grey storm cloud with three cartoon hands pointing and beckoning forward (peer pressure)"
+  },
+  {
+   "id": "r_iklan",
+   "desc": "a flashy glossy promo flyer with sparkles, a winking smiley face and a big arrow (tempting advertisement), no letters"
+  },
+  {
+   "id": "r_stres",
+   "desc": "an exam paper with a red alarm clock and blue sweat drops (exam stress)"
+  },
+  {
+   "id": "r_penasaran",
+   "desc": "a big purple question mark with small sparkles (curiosity)"
+  },
+  {
+   "id": "r_akses",
+   "desc": "an open unlocked padlock next to a small anonymous brown paper bag (easy access)"
+  },
+  {
+   "id": "r_sendiri",
+   "desc": "a small grey rain cloud over a sad lonely heart (feeling alone with problems)"
+  }
+ ]
+}

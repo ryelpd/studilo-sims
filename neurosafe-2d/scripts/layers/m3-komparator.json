@@ -1,0 +1,29 @@
+{
+ "sheet": true,
+ "grid": [
+  2,
+  2
+ ],
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 620,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high science app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Four small vignette illustrations comparing supervised medical use of medicine with unsupervised drug misuse. Each vignette is a self-contained little scene painted inside its own rounded-rectangle panel with a dark-navy outline. No children or teenagers in any vignette. Non-graphic and non-sensational, nobody is taking or using anything. Never draw desks, tables or furniture surfaces under objects.",
+ "items": [
+  {
+   "id": "dokter",
+   "desc": "a bright clean clinic room with a soft mint background: a friendly doctor in a white coat with a stethoscope standing beside an adult male patient (about 40 years old) and writing on a clipboard prescription, both calm"
+  },
+  {
+   "id": "apotek",
+   "desc": "a bright pharmacy with soft light-blue background and neat medicine shelves: a labelled prescription medicine box, a blister pack of tablets, a small measuring dose cup and a weekly pill organiser with neatly separated compartments, plus a wall calendar with green tick marks"
+  },
+  {
+   "id": "pil",
+   "desc": "a dim shadowy dark-grey round vignette lit by a single weak cone of light from above: a small transparent zip bag with assorted loose unlabelled pills of random colours spilling out, floating on their own with a soft shadow, NO desk, NO table, NO furniture"
+  },
+  {
+   "id": "campur",
+   "desc": "a dim dark-purple background: a few loose unlabelled pills next to a dark glass bottle with no label and an energy-drink can, with a big red warning triangle with an exclamation mark above them, no people"
+  }
+ ]
+}

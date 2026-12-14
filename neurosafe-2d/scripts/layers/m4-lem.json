@@ -1,0 +1,26 @@
+{
+ "aspect": "16:9",
+ "size": "2K",
+ "outWidth": 1400,
+ "refs": [
+  "tokoh"
+ ],
+ "base": "Educational clean flat-vector illustration for an Indonesian junior-high science app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Wide scene, full-body characters. A quiet narrow alley between Indonesian houses in the late afternoon, with a wall, potted plants and a gutter; NO tables, NO desks. On the left a teenage boy in casual clothes (a baggy t-shirt and shorts, NOT a school uniform) holds out a closed yellow tube of shoe glue in one hand and an empty clear plastic bag in the other toward Raka with an inviting gesture. Nobody is sniffing anything. The protagonist is the boy Raka from the reference image (short neat black hair, warm brown skin, white short-sleeve SMP uniform shirt with a small badge, navy-blue long trousers, black shoes), standing on the right side of the picture, facing the others, with a neutral thoughtful expression and hands relaxed at the sides. Soft natural light, clean readable composition with the characters large in the frame. NO text, NO speech bubbles.",
+ "layers": [
+  {
+   "id": "pasif",
+   "plate": true,
+   "prompt": "Change ONLY Raka's pose and expression: hesitant, unsure body language: shoulders slumped, eyes looking down at the ground, one hand rubbing the back of the neck, an awkward uneasy half-smile, NOT taking anything and NOT consuming anything. Keep everybody and everything else identical."
+  },
+  {
+   "id": "agresif",
+   "plate": true,
+   "prompt": "Change ONLY the boy on the RIGHT in the white school uniform shirt (Raka): HE is now angry, shouting with his mouth wide open and furrowed brows, pointing a finger sharply at the boy in the green t-shirt, his other hand clenched into a fist. The boy in the green t-shirt on the LEFT is NOT angry: he keeps holding the glue tube and plastic bag, leaning back slightly with a startled surprised face. Keep the background, positions and everything else identical."
+  },
+  {
+   "id": "asertif",
+   "plate": true,
+   "prompt": "Change ONLY Raka's pose and expression: calm and confident, standing tall with a friendly small smile, one open palm raised toward the other teenager in a polite but firm 'no thanks' gesture while pointing with his other hand back toward the bright open street where a badminton court is visible, suggesting to go play there instead. Keep everybody and everything else identical."
+  }
+ ]
+}

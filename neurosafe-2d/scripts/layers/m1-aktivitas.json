@@ -1,0 +1,10 @@
+{
+ "sheet": true, "grid": [2, 2], "aspect": "4:3", "size": "2K", "outWidth": 560, "refs": ["tokoh"],
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high science app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Use the reference image for the two characters: Raka (the boy) and Sari (the girl in white hijab) must look exactly the same (faces, hair, uniform colours). Four small square healthy-activity vignettes, each a compact self-contained scene with the characters and a few props, no background scenery beyond a small ground shadow:",
+ "items": [
+  { "id": "olahraga", "desc": "Raka in sports clothes happily kicking a football, mid-run, energetic" },
+  { "id": "belajar", "desc": "Sari sitting reading a book with a pencil and notebook, smiling with a small lightbulb-like sparkle of understanding (no desk, she holds the book on her lap)" },
+  { "id": "makan", "desc": "Raka and Sari happily eating a healthy home meal together: plates of rice, vegetables and fruit held in their hands" },
+  { "id": "teman", "desc": "Raka and Sari laughing together with two other friends in a small group, giving each other a high-five" }
+ ]
+}

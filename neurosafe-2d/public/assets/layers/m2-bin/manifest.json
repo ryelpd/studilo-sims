@@ -1,0 +1,21 @@
+{
+ "set": "m2-bin",
+ "sheet": true,
+ "items": {
+  "bin_narkotika": {
+   "file": "bin_narkotika.webp",
+   "w": 475,
+   "h": 520
+  },
+  "bin_psikotropika": {
+   "file": "bin_psikotropika.webp",
+   "w": 475,
+   "h": 520
+  },
+  "bin_lainnya": {
+   "file": "bin_lainnya.webp",
+   "w": 475,
+   "h": 520
+  }
+ }
+}

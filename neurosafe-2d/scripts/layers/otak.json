@@ -1,0 +1,8 @@
+{
+ "aspect": "4:3", "size": "2K", "outWidth": 1200,
+ "base": "Educational clean flat-vector illustration for an Indonesian junior-high science app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. A side view (sagittal, facing left) of a teenager's HEAD silhouette in soft pale skin tone with the BRAIN visible inside (pink-lilac with clear folds), on a plain pure white background. The brain's REWARD PATHWAY is drawn as a smooth glowing bright-blue curved neural tract running from a small round node deep in the midbrain (VTA, near the brainstem) forward to a round node in the middle (nucleus accumbens), then up to the front of the brain (prefrontal cortex, a highlighted rounded area behind the forehead). NO text.",
+ "layers": [
+  { "id": "kepala", "prompt": "Keep ONLY the head silhouette and the brain, but remove the blue reward pathway and its nodes (draw normal brain there).", "register": "silhouette" },
+  { "id": "jalur", "prompt": "Keep ONLY the glowing blue reward pathway tract and its 3 nodes, exactly where they are.", "register": "color", "centerline": "horizontal" }
+ ]
+}

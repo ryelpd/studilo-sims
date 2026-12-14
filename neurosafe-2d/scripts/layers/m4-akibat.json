@@ -1,0 +1,61 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  3
+ ],
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 220,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high science app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Twelve small sticker-style icons for a consequence flow chart, simple and readable at small size, each a single compact object, front view:",
+ "items": [
+  {
+   "id": "paru",
+   "desc": "a pair of pink lungs with a light grey haze around them"
+  },
+  {
+   "id": "otak",
+   "desc": "a pink brain with a small yellow warning triangle"
+  },
+  {
+   "id": "jantung",
+   "desc": "a red heart with a fast zigzag heartbeat line"
+  },
+  {
+   "id": "candu",
+   "desc": "a heavy grey chain wrapped around a small clock (dependence)"
+  },
+  {
+   "id": "hukum",
+   "desc": "a wooden judge gavel on a small round block"
+  },
+  {
+   "id": "konflik",
+   "desc": "two speech bubbles clashing with a red lightning zigzag between them (argument), no text"
+  },
+  {
+   "id": "renggang",
+   "desc": "a broken chain link split into two pieces (strained friendship)"
+  },
+  {
+   "id": "tenang",
+   "desc": "a green shield with a white check mark and a small leaf (safe and calm)"
+  },
+  {
+   "id": "jempol",
+   "desc": "a thumbs-up hand with a small sparkle (respected)"
+  },
+  {
+   "id": "prestasi",
+   "desc": "a stack of books with a gold trophy on top (achievement)"
+  },
+  {
+   "id": "telepon",
+   "desc": "a green telephone handset with a small heart (help hotline)"
+  },
+  {
+   "id": "puskesmas",
+   "desc": "a small white community health clinic building with a green cross on the roof"
+  }
+ ]
+}

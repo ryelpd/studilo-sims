@@ -1,0 +1,66 @@
+{
+ "set": "m4-ikon",
+ "sheet": true,
+ "items": {
+  "literasi": {
+   "file": "literasi.webp",
+   "w": 300,
+   "h": 283
+  },
+  "teman": {
+   "file": "teman.webp",
+   "w": 300,
+   "h": 278
+  },
+  "aktivitas": {
+   "file": "aktivitas.webp",
+   "w": 300,
+   "h": 288
+  },
+  "komunikasi": {
+   "file": "komunikasi.webp",
+   "w": 272,
+   "h": 300
+  },
+  "aturan": {
+   "file": "aturan.webp",
+   "w": 300,
+   "h": 273
+  },
+  "menolak": {
+   "file": "menolak.webp",
+   "w": 232,
+   "h": 300
+  },
+  "r_tekanan": {
+   "file": "r_tekanan.webp",
+   "w": 300,
+   "h": 263
+  },
+  "r_iklan": {
+   "file": "r_iklan.webp",
+   "w": 263,
+   "h": 300
+  },
+  "r_stres": {
+   "file": "r_stres.webp",
+   "w": 265,
+   "h": 300
+  },
+  "r_penasaran": {
+   "file": "r_penasaran.webp",
+   "w": 202,
+   "h": 300
+  },
+  "r_akses": {
+   "file": "r_akses.webp",
+   "w": 280,
+   "h": 300
+  },
+  "r_sendiri": {
+   "file": "r_sendiri.webp",
+   "w": 230,
+   "h": 300
+  }
+ }
+}

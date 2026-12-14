@@ -1,0 +1,36 @@
+{
+ "set": "m3-sosial",
+ "sheet": true,
+ "items": {
+  "keluarga": {
+   "file": "keluarga.webp",
+   "w": 560,
+   "h": 553
+  },
+  "sendiri": {
+   "file": "sendiri.webp",
+   "w": 560,
+   "h": 552
+  },
+  "rapor": {
+   "file": "rapor.webp",
+   "w": 560,
+   "h": 553
+  },
+  "hukum": {
+   "file": "hukum.webp",
+   "w": 560,
+   "h": 553
+  },
+  "jarum": {
+   "file": "jarum.webp",
+   "w": 560,
+   "h": 552
+  },
+  "bantuan": {
+   "file": "bantuan.webp",
+   "w": 560,
+   "h": 553
+  }
+ }
+}

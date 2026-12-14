@@ -1,0 +1,25 @@
+{
+ "sheet": true,
+ "grid": [
+  3,
+  1
+ ],
+ "aspect": "21:9",
+ "size": "2K",
+ "outWidth": 520,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high science app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Three large empty open-top laboratory sorting bins made of clear acrylic with sturdy coloured corner frames, seen from the front at a slight high angle so the open top is visible, identical shape, each with a blank coloured label plate on the front (NO text on it):",
+ "items": [
+  {
+   "id": "bin_narkotika",
+   "desc": "bin with crimson-red frame and a red blank label plate"
+  },
+  {
+   "id": "bin_psikotropika",
+   "desc": "bin with violet-purple frame and a violet blank label plate"
+  },
+  {
+   "id": "bin_lainnya",
+   "desc": "bin with teal-green frame and a teal blank label plate"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "sheet": true, "grid": [3, 2], "aspect": "3:2", "size": "1K", "outWidth": 220,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high science app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Six small science icons, simple and readable at small size, front view:",
+ "items": [
+  { "id": "dopamin", "desc": "a single round glossy bright-blue molecule bead with a tiny white highlight (natural neurotransmitter dopamine)" },
+  { "id": "zat", "desc": "a single spiky round glossy orange-red molecule bead with a tiny white highlight (addictive drug molecule)" },
+  { "id": "sinyal", "desc": "a small bright yellow electric spark / lightning nerve impulse" },
+  { "id": "dopamin_buatan", "desc": "a single round glossy deep-indigo-violet molecule bead with a small orange ring around it" },
+  { "id": "kilat_reseptor", "desc": "a small soft glowing yellow-white burst / sparkle" },
+  { "id": "gembok", "desc": "a small teal-green padlock icon (blocked transporter)" }
+ ]
+}

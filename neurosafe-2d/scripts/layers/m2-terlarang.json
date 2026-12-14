@@ -1,0 +1,61 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  3
+ ],
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 360,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high science app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Twelve objects as catalogued in a police forensic laboratory and a pharmacology teaching museum, shown in a neutral, clinical, documentary way for drug-prevention education (never glamorised, nothing being used, no people, no hands):",
+ "items": [
+  {
+   "id": "opium",
+   "desc": "a dried green-grey opium poppy seed pod with a short stem, a botanical museum specimen"
+  },
+  {
+   "id": "morfin",
+   "desc": "a small clear glass medical ampoule of clear liquid next to a capped hospital syringe on a small white hospital kidney tray (hospital medical use)"
+  },
+  {
+   "id": "heroin",
+   "desc": "a sealed clear plastic forensic evidence bag with a red tamper-proof seal strip, containing a small heap of beige-brown powder"
+  },
+  {
+   "id": "ganja",
+   "desc": "a pressed green cannabis leaf with serrated leaflets mounted on a small white herbarium specimen card"
+  },
+  {
+   "id": "koka",
+   "desc": "a sprig of small oval green coca leaves, a botanical museum specimen"
+  },
+  {
+   "id": "kokain",
+   "desc": "a sealed clear plastic forensic evidence bag with a red tamper-proof seal strip, containing a small heap of white powder"
+  },
+  {
+   "id": "ekstasi",
+   "desc": "a sealed clear plastic forensic evidence bag with a red seal strip containing several small colourful round pills (pink, blue, yellow) with simple stamped shapes"
+  },
+  {
+   "id": "sabu",
+   "desc": "a sealed clear plastic forensic evidence bag with a red seal strip containing small clear bluish-white glass-like crystal shards"
+  },
+  {
+   "id": "amfetamin",
+   "desc": "a sealed clear plastic forensic evidence bag with a red seal strip containing a few small off-white round tablets"
+  },
+  {
+   "id": "diazepam",
+   "desc": "a pharmacy blister pack of small yellow round tablets with silver foil next to a small plain white prescription medicine box"
+  },
+  {
+   "id": "lsd",
+   "desc": "a sealed clear plastic forensic evidence bag with a red seal strip containing a small sheet of tiny perforated multicoloured paper squares"
+  },
+  {
+   "id": "jamur",
+   "desc": "a small cluster of thin-stemmed brown-capped wild mushrooms, a mycology museum specimen"
+  }
+ ]
+}

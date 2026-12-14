@@ -1,0 +1,10 @@
+{
+  "name": "NeuroSafe 2D \u2014 Laboratorium Zat Adiktif & Psikotropika",
+  "short_name": "NeuroSafe 2D",
+  "description": "Simulasi interaktif IPA SMP Kelas VIII: mekanisme adiksi di sinapsis, macam & contoh zat adiktif, dampak fisiologis-psikologis-sosial, dan upaya pencegahan.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "icons": []
+}

@@ -1,0 +1,66 @@
+{
+ "set": "m2-terlarang",
+ "sheet": true,
+ "items": {
+  "opium": {
+   "file": "opium.webp",
+   "w": 270,
+   "h": 360
+  },
+  "morfin": {
+   "file": "morfin.webp",
+   "w": 360,
+   "h": 324
+  },
+  "heroin": {
+   "file": "heroin.webp",
+   "w": 278,
+   "h": 360
+  },
+  "ganja": {
+   "file": "ganja.webp",
+   "w": 294,
+   "h": 360
+  },
+  "koka": {
+   "file": "koka.webp",
+   "w": 322,
+   "h": 360
+  },
+  "kokain": {
+   "file": "kokain.webp",
+   "w": 278,
+   "h": 360
+  },
+  "ekstasi": {
+   "file": "ekstasi.webp",
+   "w": 277,
+   "h": 360
+  },
+  "sabu": {
+   "file": "sabu.webp",
+   "w": 277,
+   "h": 360
+  },
+  "amfetamin": {
+   "file": "amfetamin.webp",
+   "w": 277,
+   "h": 360
+  },
+  "diazepam": {
+   "file": "diazepam.webp",
+   "w": 360,
+   "h": 259
+  },
+  "lsd": {
+   "file": "lsd.webp",
+   "w": 277,
+   "h": 360
+  },
+  "jamur": {
+   "file": "jamur.webp",
+   "w": 259,
+   "h": 360
+  }
+ }
+}
