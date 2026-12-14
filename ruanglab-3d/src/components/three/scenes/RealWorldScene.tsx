@@ -1,7 +1,6 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Line } from '@react-three/drei';
 import * as THREE from 'three';
-import { buildPolyhedron } from '../../../geometry/solidGeometry';
 import {
   computeBallsInTube,
   computeConeTreat,
@@ -13,6 +12,7 @@ import {
 } from '../../../math/solidEngine';
 import { useRuang } from '../../../store/RuangContext';
 import { LabLabel } from '../LabLabel';
+import { Dim, Guide, SoftShadow, makeTennisSeam } from './rwParts';
 
 /**
  * Modul 4B: Sandbox 5 Masalah Nyata Bangun Ruang (Clean Geometric Translucent Style)
@@ -66,6 +66,36 @@ export const RealWorldScene: React.FC = () => {
     [ballsR, ballsCount, piMode],
   );
 
+  const rBall = Math.min(0.68, 1.9 / ballsCount);
+  const seamGeo = useMemo(() => makeTennisSeam(rBall * 0.975), [rBall]);
+  useEffect(() => () => seamGeo.dispose(), [seamGeo]);
+
+  // Triangular-prism package lying on a rectangular face (Toblerone style)
+  const prismScale = 3.2 / Math.max(pkgP, pkgL, pkgT, 6);
+  const prismGeo = useMemo(() => {
+    const a = pkgP * prismScale;
+    const len = pkgT * prismScale;
+    const shape = new THREE.Shape();
+    shape.moveTo(-a / 2, 0);
+    shape.lineTo(a / 2, 0);
+    shape.lineTo(0, (a * Math.sqrt(3)) / 2);
+    shape.closePath();
+    const g = new THREE.ExtrudeGeometry(shape, { depth: len, bevelEnabled: false });
+    g.translate(0, 0, -len / 2);
+    return g;
+  }, [pkgP, pkgT, prismScale]);
+  useEffect(() => () => prismGeo.dispose(), [prismGeo]);
+  const prismEdges = useMemo(() => new THREE.EdgesGeometry(prismGeo), [prismGeo]);
+  useEffect(() => () => prismEdges.dispose(), [prismEdges]);
+  const boxEdges = useMemo(() => {
+    const sc = 3.2 / Math.max(pkgP, pkgL, pkgT, 6);
+    const ww = pkgP * sc;
+    const dd = (pkgShape === 'kubus' ? pkgP : pkgL) * sc;
+    const hh = (pkgShape === 'kubus' ? pkgP : pkgT) * sc;
+    return new THREE.EdgesGeometry(new THREE.BoxGeometry(ww, hh, dd));
+  }, [pkgP, pkgL, pkgT, pkgShape]);
+  useEffect(() => () => boxEdges.dispose(), [boxEdges]);
+
   // 1. KEMASAN KARTON
   if (rwScenario === 'kemasan') {
     const scale = 3.2 / Math.max(pkgP, pkgL, pkgT, 6);
@@ -73,29 +103,26 @@ export const RealWorldScene: React.FC = () => {
     const d = (pkgShape === 'kubus' ? pkgP : pkgL) * scale;
     const h = (pkgShape === 'kubus' ? pkgP : pkgT) * scale;
 
+    const C = '#92400e';
     if (pkgShape === 'prisma3') {
-      const poly = buildPolyhedron(
-        'prisma',
-        { s: 4, p: pkgP, l: pkgL, t: pkgT, a: pkgP, r: 3 },
-        3,
-        scale * 0.85,
-      );
+      const a = pkgP * prismScale;
+      const len = pkgT * prismScale;
       return (
         <group>
-          <group>
-            {poly.edges.map(([a, b], i) => (
-              <Line key={i} points={[poly.vertices[a], poly.vertices[b]]} color="#78350f" lineWidth={2.4} />
-            ))}
-            <mesh position={[0, (pkgT * scale * 0.85) * 0.5, 0]}>
-              <cylinderGeometry args={[pkgP * scale * 0.48, pkgP * scale * 0.48, pkgT * scale * 0.85, 3]} />
-              <meshStandardMaterial color="#c8965a" roughness={0.8} metalness={0.04} transparent opacity={0.96} />
-            </mesh>
-          </group>
+          <SoftShadow w={a * 1.7} d={len * 1.35} />
+          <mesh geometry={prismGeo}>
+            <meshStandardMaterial color="#c8965a" roughness={0.82} metalness={0.03} />
+          </mesh>
+          <lineSegments geometry={prismEdges}>
+            <lineBasicMaterial color="#78350f" />
+          </lineSegments>
+          <Dim a={[-a / 2, 0.02, len / 2 + 0.28]} b={[a / 2, 0.02, len / 2 + 0.28]} tick={[0, 0, 0.07]} label={`a = ${formatNumID(pkgP, 1)} cm`} labelOffset={[0, 0, 0.22]} color={C} />
+          <Dim a={[a / 2 + 0.3, 0.02, len / 2]} b={[a / 2 + 0.3, 0.02, -len / 2]} tick={[0.07, 0, 0]} label={`t = ${formatNumID(pkgT, 1)} cm`} labelOffset={[0.42, 0, 0]} color={C} />
           <LabLabel
-            position={[0, h + 0.6, 0]}
-            text={`Kemasan Prisma | Karton = ${formatNumID(pkg.cartonAreaCm2, 1)} cm^2 | Biaya ${formatIDR(pkg.totalCostIDR)}`}
-            color="#92400e"
-            fontSize={0.18}
+            position={[0, -0.02, len / 2 + 1.45]}
+            text={`Kemasan Prisma Segitiga\nKarton = ${formatNumID(pkg.cartonAreaCm2, 1)} cm^2 · Biaya ${formatIDR(pkg.totalCostIDR)}`}
+            color={C}
+            fontSize={0.17}
           />
         </group>
       );
@@ -104,13 +131,14 @@ export const RealWorldScene: React.FC = () => {
     const wallT = 0.04;
     return (
       <group>
+        <SoftShadow w={w * 1.6} d={d * 1.6} />
         {pkgLidless ? (
           /* Hollow Open-Top Cardboard Box */
           <group>
             {/* Bottom */}
             <mesh position={[0, wallT * 0.5, 0]}>
               <boxGeometry args={[w, wallT, d]} />
-              <meshStandardMaterial color="#b48046" roughness={0.85} />
+              <meshStandardMaterial color="#9a6a36" roughness={0.9} />
             </mesh>
             {/* Front & Back walls */}
             <mesh position={[0, h * 0.5, d * 0.5 - wallT * 0.5]}>
@@ -178,17 +206,31 @@ export const RealWorldScene: React.FC = () => {
           </group>
         )}
 
-        {/* Crisp edge wireframe */}
-        <lineSegments position={[0, h * 0.5, 0]}>
-          <edgesGeometry args={[new THREE.BoxGeometry(w, h, d)]} />
+        <lineSegments position={[0, h * 0.5, 0]} geometry={boxEdges}>
           <lineBasicMaterial color="#78350f" />
         </lineSegments>
 
+        {(() => {
+          const isCube = pkgShape === 'kubus';
+          const fmt = (v: number) => `${formatNumID(v, 1)} cm`;
+          return (
+            <>
+              <Dim a={[-w / 2, 0.02, d / 2 + 0.28]} b={[w / 2, 0.02, d / 2 + 0.28]} tick={[0, 0, 0.07]} label={`${isCube ? 's' : 'p'} = ${fmt(pkgP)}`} labelOffset={[0, 0, 0.22]} color={C} />
+              {!isCube && (
+                <Dim a={[w / 2 + 0.3, 0.02, d / 2]} b={[w / 2 + 0.3, 0.02, -d / 2]} tick={[0.07, 0, 0]} label={`l = ${fmt(pkgL)}`} labelOffset={[0.42, 0, 0]} color={C} />
+              )}
+              {!isCube && (
+                <Dim a={[-w / 2 - 0.3, 0, d / 2]} b={[-w / 2 - 0.3, h, d / 2]} tick={[0.07, 0, 0]} label={`t = ${fmt(pkgT)}`} labelOffset={[-0.42, 0, 0]} color={C} />
+              )}
+            </>
+          );
+        })()}
+
         <LabLabel
-          position={[0, h + 0.68, 0]}
-          text={`Karton = ${formatNumID(pkg.cartonAreaCm2, 1)} cm^2 | Isi = ${formatNumID(pkg.volumeMl, 0)} mL | ${formatIDR(pkg.totalCostIDR)}`}
-          color="#92400e"
-          fontSize={0.18}
+          position={[0, -0.02, d / 2 + 1.45]}
+          text={`Karton = ${formatNumID(pkg.cartonAreaCm2, 1)} cm^2 · Isi = ${formatNumID(pkg.volumeMl, 0)} mL\nBiaya bahan ${formatIDR(pkg.totalCostIDR)}`}
+          color={C}
+          fontSize={0.17}
         />
       </group>
     );
@@ -213,8 +255,10 @@ export const RealWorldScene: React.FC = () => {
         -b / 2, 0, p / 2,   b / 2, 0, p / 2, 0, h, p / 2,
         -b / 2, 0, -p / 2,  0, h, -p / 2,  b / 2, 0, -p / 2,
       ]);
+      const C = '#9a3412';
       return (
         <group>
+          <SoftShadow w={b * 1.7} d={p * 1.5} />
           {/* Waterproof Tent Floor Mat */}
           <mesh position={[0, 0.015, 0]}>
             <boxGeometry args={[b * 1.01, 0.03, p * 1.01]} />
@@ -295,21 +339,26 @@ export const RealWorldScene: React.FC = () => {
             color="#7c2d12"
             lineWidth={2.2}
           />
+          {/* dimensions */}
+          <Dim a={[-b / 2, 0.02, p / 2 + 0.5]} b={[b / 2, 0.02, p / 2 + 0.5]} tick={[0, 0, 0.07]} label={`b = ${tentB} cm`} labelOffset={[0, 0, 0.22]} color={C} />
+          <Dim a={[b / 2 + 0.6, 0.02, p / 2]} b={[b / 2 + 0.6, 0.02, -p / 2]} tick={[0.07, 0, 0]} label={`p = ${tentP} cm`} labelOffset={[0.45, 0, 0]} color={C} />
+          <Guide a={[0, h, p / 2]} b={[-b / 2 - 0.6, h, p / 2]} />
+          <Dim a={[-b / 2 - 0.6, 0, p / 2]} b={[-b / 2 - 0.6, h, p / 2]} tick={[0.07, 0, 0]} label={`h = ${tentH} cm`} labelOffset={[-0.45, 0, 0]} color={C} />
           <LabLabel
-            position={[0, h + 0.48, 0]}
-            text={`Tenda Prisma | Terpal = ${formatNumID(tent.fabricAreaM2, 2)} m^2 | Volume = ${formatNumID(tent.volumeM3, 2)} m^3`}
-            color="#9a3412"
-            fontSize={0.18}
+            position={[0, -0.02, p / 2 + 1.65]}
+            text={`Tenda Prisma · Terpal = ${formatNumID(tent.fabricAreaM2, 2)} m^2\nVolume ruang = ${formatNumID(tent.volumeM3, 2)} m^3`}
+            color={C}
+            fontSize={0.17}
           />
         </group>
       );
     }
 
     // Atap Limas Segiempat on top of detailed house body
-    const scale = 3.2 / Math.max(roofS, roofT);
+    const scale = 2.7 / Math.max(roofS, roofT * 1.3);
     const s = roofS * scale;
     const t = roofT * scale;
-    const houseH = 1.25;
+    const houseH = 1.1;
     const positions = new Float32Array([
       -s / 2, houseH, s / 2,   s / 2, houseH, s / 2,   0, houseH + t, 0,
       s / 2, houseH, s / 2,    s / 2, houseH, -s / 2,  0, houseH + t, 0,
@@ -317,8 +366,10 @@ export const RealWorldScene: React.FC = () => {
       -s / 2, houseH, -s / 2,  -s / 2, houseH, s / 2,  0, houseH + t, 0,
     ]);
     const hw = s * 0.88;
+    const C = '#92400e';
     return (
       <group>
+        <SoftShadow w={s * 1.5} d={s * 1.5} />
         {/* Foundation Plinth */}
         <mesh position={[0, 0.05, 0]}>
           <boxGeometry args={[hw * 1.05, 0.1, hw * 1.05]} />
@@ -346,7 +397,7 @@ export const RealWorldScene: React.FC = () => {
           <bufferGeometry onUpdate={(g) => g.computeVertexNormals()}>
             <bufferAttribute attach="attributes-position" args={[positions, 3]} />
           </bufferGeometry>
-          <meshStandardMaterial color="#b45309" roughness={0.72} side={THREE.DoubleSide} />
+          <meshStandardMaterial color="#b45309" roughness={0.72} side={THREE.DoubleSide} transparent opacity={0.88} depthWrite={false} />
         </mesh>
         <Line
           points={[
@@ -372,11 +423,20 @@ export const RealWorldScene: React.FC = () => {
             lineWidth={2}
           />
         ))}
+        {/* tinggi atap t (inside, dashed) and tinggi sisi tegak ts on the front face */}
+        <Line points={[new THREE.Vector3(0, houseH, 0), new THREE.Vector3(0, houseH + t, 0)]} color="#1e293b" lineWidth={1.6} dashed dashSize={0.07} gapSize={0.05} />
+        <Line points={[new THREE.Vector3(0, houseH, 0), new THREE.Vector3(0, houseH, s / 2)]} color="#1e293b" lineWidth={1.2} dashed dashSize={0.05} gapSize={0.05} />
+        <Line points={[new THREE.Vector3(0, houseH + 0.01, s / 2 + 0.01), new THREE.Vector3(0, houseH + t, 0)]} color="#facc15" lineWidth={3.4} />
+        <LabLabel position={[0.32, houseH + t * 0.5, s / 4 + 0.12]} text={`ts = ${formatNumID(tent.slantCm, 1)} cm`} color="#a16207" fontSize={0.15} />
+        <Guide a={[0, houseH + t, 0]} b={[s / 2 + 0.45, houseH + t, 0]} />
+        <Guide a={[s / 2, houseH, 0]} b={[s / 2 + 0.45, houseH, 0]} />
+        <Dim a={[s / 2 + 0.45, houseH, 0]} b={[s / 2 + 0.45, houseH + t, 0]} tick={[0.07, 0, 0]} label={`t = ${roofT} cm`} labelOffset={[0.42, 0, 0]} color={C} />
+        <Dim a={[-s / 2, houseH, s / 2 + 0.3]} b={[s / 2, houseH, s / 2 + 0.3]} tick={[0, 0.07, 0]} label={`s = ${roofS} cm`} labelOffset={[0, -0.2, 0.05]} color={C} />
         <LabLabel
-          position={[0, houseH + t + 0.45, 0]}
-          text={`Atap Limas | ts = ${formatNumID(tent.slantCm, 1)} cm | Genteng = ${formatNumID(tent.fabricAreaM2, 2)} m^2`}
-          color="#92400e"
-          fontSize={0.18}
+          position={[0, -0.02, s / 2 + 0.75]}
+          text={`Atap Limas · Genteng = ${formatNumID(tent.fabricAreaM2, 2)} m^2\nVolume loteng = ${formatNumID(tent.volumeM3, 2)} m^3`}
+          color={C}
+          fontSize={0.17}
         />
       </group>
     );
@@ -384,14 +444,16 @@ export const RealWorldScene: React.FC = () => {
 
   // 3. TANDON AIR / KALENG MINUMAN
   if (rwScenario === 'tandon') {
-    const scale = 3.2 / Math.max(tankR * 2, tankT);
+    const scale = 3.0 / Math.max(tankR * 2, tankT + (tankDome ? tankR : 0));
     const r = Math.max(0.45, tankR * scale);
     const t = Math.max(0.9, tankT * scale);
     const waterH = t * (tankFillPct / 100);
     const isCan = tankMode === 'kaleng';
 
+    const C = '#0369a1';
     return (
       <group>
+        <SoftShadow w={r * 3.4} d={r * 3.4} />
         {/* Translucent Tank / Can Body */}
         <mesh position={[0, t * 0.5, 0]} renderOrder={2}>
           <cylinderGeometry args={[r, r, t, 48, 1, true]} />
@@ -409,24 +471,24 @@ export const RealWorldScene: React.FC = () => {
         {/* Bottom Base Disc & Metallic Rim */}
         <mesh position={[0, 0.008, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <circleGeometry args={[r, 48]} />
-          <meshStandardMaterial color="#475569" roughness={0.4} metalness={0.6} side={THREE.DoubleSide} />
+          <meshStandardMaterial color="#cbd5e1" roughness={0.35} metalness={0.55} side={THREE.DoubleSide} />
         </mesh>
         <mesh position={[0, 0.018, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[r, 0.024, 10, 48]} />
-          <meshStandardMaterial color="#334155" roughness={0.35} metalness={0.65} />
+          <torusGeometry args={[r, 0.016, 10, 48]} />
+          <meshStandardMaterial color="#cbd5e1" roughness={0.35} metalness={0.25} />
         </mesh>
 
         {/* Structural Reinforcement Ribs (Tandon) or Top Rim */}
         {!isCan &&
           [0.35, 0.7].map((frac, idx) => (
             <mesh key={idx} position={[0, t * frac, 0]} rotation={[Math.PI / 2, 0, 0]}>
-              <torusGeometry args={[r * 1.005, 0.016, 8, 48]} />
-              <meshStandardMaterial color="#64748b" roughness={0.4} metalness={0.5} />
+              <torusGeometry args={[r * 1.004, 0.012, 8, 48]} />
+              <meshStandardMaterial color="#94a3b8" roughness={0.4} metalness={0.2} />
             </mesh>
           ))}
         <mesh position={[0, t, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[r, 0.024, 10, 48]} />
-          <meshStandardMaterial color={isCan ? '#94a3b8' : '#334155'} roughness={0.3} metalness={0.7} />
+          <torusGeometry args={[r, 0.016, 10, 48]} />
+          <meshStandardMaterial color="#cbd5e1" roughness={0.35} metalness={0.25} />
         </mesh>
 
         {/* Top Dome / Flat Lid + Manhole Hatch or Pull Tab */}
@@ -513,11 +575,37 @@ export const RealWorldScene: React.FC = () => {
           </>
         )}
 
+        {/* water level marker */}
+        {waterH > 0.03 && (
+          <>
+            <Line points={[new THREE.Vector3(r + 0.04, waterH, 0), new THREE.Vector3(r + 0.34, waterH, 0)]} color="#0284c7" lineWidth={2.2} />
+            <LabLabel position={[r + 0.62, waterH, 0]} text={`${tankFillPct}%`} color="#0284c7" fontSize={0.15} />
+          </>
+        )}
+        {/* r on the rim, t on the left */}
+        <Line points={[new THREE.Vector3(0, t + 0.012, 0), new THREE.Vector3(r, t + 0.012, 0)]} color={C} lineWidth={2} />
+        <mesh position={[0, t + 0.012, 0]}>
+          <sphereGeometry args={[0.03, 10, 8]} />
+          <meshBasicMaterial color={C} />
+        </mesh>
+        <LabLabel position={[r * 0.5, t + 0.2, 0]} text={`r = ${formatNumID(tankR, 1)} cm`} color={C} fontSize={0.15} />
+        {(() => {
+          // left-hand side as seen from the iso camera
+          const k = r + 0.35;
+          const x = -0.8 * k;
+          const z = 0.6 * k;
+          return (
+            <>
+              <Guide a={[-0.8 * r, t, 0.6 * r]} b={[x, t, z]} />
+              <Dim a={[x, 0, z]} b={[x, t, z]} tick={[-0.056, 0, 0.042]} label={`t = ${formatNumID(tankT, 1)} cm`} labelOffset={[-0.45, 0, 0]} color={C} />
+            </>
+          );
+        })()}
         <LabLabel
-          position={[0, t + (tankDome ? r : 0) + 0.48, 0]}
-          text={`Air ${tankFillPct}% = ${formatNumID(tank.waterLiters, 2)} L / ${formatNumID(tank.totalLiters, 1)} L | Cat = ${formatNumID(tank.paintAreaM2, 2)} m^2`}
-          color="#0369a1"
-          fontSize={0.175}
+          position={[0, -0.02, r + 0.85]}
+          text={`${isCan ? 'Kaleng' : 'Tandon'} · Air ${tankFillPct}% = ${formatNumID(tank.waterLiters, 2)} L dari ${formatNumID(tank.totalLiters, 1)} L\nLuas cat = ${formatNumID(tank.paintAreaM2, 2)} m^2`}
+          color={C}
+          fontSize={0.17}
         />
       </group>
     );
@@ -531,8 +619,10 @@ export const RealWorldScene: React.FC = () => {
 
     if (coneMode === 'topi') {
       const bandHeights = [0.28, 0.55];
+      const C = '#be185d';
       return (
         <group>
+          <SoftShadow w={r * 3} d={r * 3} />
           {/* Solid Festive Cardboard Cone */}
           <mesh key="topi-cone-shell" position={[0, t * 0.5, 0]}>
             <cylinderGeometry args={[0.008, r, t, 48, 1, true]} />
@@ -568,35 +658,47 @@ export const RealWorldScene: React.FC = () => {
           </mesh>
           {/* Slant Height (s) Highlight Line */}
           <Line
-            points={[new THREE.Vector3(r * 1.01, 0.015, 0), new THREE.Vector3(0, t, 0)]}
-            color="#fef08a"
-            lineWidth={2.6}
+            points={[new THREE.Vector3(r * 0.6 * 1.012, 0.015, r * 0.8 * 1.012), new THREE.Vector3(0, t * 1.003, 0)]}
+            color="#facc15"
+            lineWidth={3.4}
           />
+          <LabLabel position={[r * 0.3 + 0.42, t * 0.5, r * 0.4 + 0.1]} text={`s = ${formatNumID(cone.slantCm, 1)} cm`} color="#a16207" fontSize={0.15} />
+          <Guide a={[0, t, 0]} b={[-r - 0.4, t, 0]} />
+          <Dim a={[-r - 0.4, 0, 0]} b={[-r - 0.4, t, 0]} tick={[0.07, 0, 0]} label={`t = ${formatNumID(coneT, 1)} cm`} labelOffset={[-0.45, 0, 0]} color={C} />
+          <Guide a={[r, 0.02, 0]} b={[r, 0.02, r + 0.3]} />
+          <Dim a={[0, 0.02, r + 0.3]} b={[r, 0.02, r + 0.3]} tick={[0, 0, 0.07]} label={`r = ${formatNumID(coneR, 1)} cm`} labelOffset={[0, 0, 0.22]} color={C} />
           <LabLabel
-            position={[0, t + 0.48, 0]}
-            text={`Topi Kerucut | s = ${formatNumID(cone.slantCm, 1)} cm | Selimut = ${formatNumID(cone.selimutAreaCm2, 1)} cm^2`}
-            color="#be185d"
-            fontSize={0.18}
+            position={[0, -0.02, r + 1.4]}
+            text={`Topi Kerucut (tanpa alas)\nKarton selimut = ${formatNumID(cone.selimutAreaCm2, 1)} cm^2`}
+            color={C}
+            fontSize={0.17}
           />
         </group>
       );
     }
 
-    // Waffle cone ribs (8 slant lines + 4 horizontal rings for clear 3D waffle depth)
-    const waffleRibs = Array.from({ length: 8 }, (_, i) => {
-      const a = (i * Math.PI * 2) / 8;
-      return [new THREE.Vector3(Math.cos(a) * r, t, Math.sin(a) * r), new THREE.Vector3(0, 0, 0)];
-    });
-    const waffleRings = [0.25, 0.5, 0.75, 1].map((frac) =>
+    // Diamond waffle lattice: two families of helices from apex to rim
+    const waffleRibs = [1, -1].flatMap((dir) =>
+      Array.from({ length: 10 }, (_, i) => {
+        const a0 = (i * Math.PI * 2) / 10;
+        return Array.from({ length: 25 }, (_, k) => {
+          const f = k / 24;
+          const a = a0 + dir * f * 1.4;
+          return new THREE.Vector3(Math.cos(a) * r * f * 1.012, t * f, Math.sin(a) * r * f * 1.012);
+        });
+      }),
+    );
+    const waffleRings = [1].map((frac) =>
       Array.from({ length: 49 }, (_, i) => {
         const a = (i * Math.PI * 2) / 48;
-        const rr = r * frac;
-        return new THREE.Vector3(Math.cos(a) * rr, t * frac, Math.sin(a) * rr);
-      })
+        return new THREE.Vector3(Math.cos(a) * r * frac, t * frac, Math.sin(a) * r * frac);
+      }),
     );
+    const C = '#be185d';
 
     return (
       <group>
+        <SoftShadow w={r * 2.2} d={r * 2.2} />
         {/* Waffle Cone standing apex down with crisp ribs & rim */}
         <mesh key="eskrim-waffle-cone" position={[0, t * 0.5, 0]} rotation={[Math.PI, 0, 0]}>
           <cylinderGeometry args={[0.008, r, t, 48, 1, false]} />
@@ -611,10 +713,10 @@ export const RealWorldScene: React.FC = () => {
           />
         </mesh>
         {waffleRibs.map((pts, idx) => (
-          <Line key={`rib-${idx}`} points={pts} color="#78350f" lineWidth={1.4} />
+          <Line key={`rib-${idx}`} points={pts} color="#6b3410" lineWidth={1.6} />
         ))}
         {waffleRings.map((pts, idx) => (
-          <Line key={`ring-${idx}`} points={pts} color="#92400e" lineWidth={idx === 3 ? 2.4 : 1.3} />
+          <Line key={`ring-${idx}`} points={pts} color="#92400e" lineWidth={2.4} />
         ))}
 
         {/* Strawberry Ice Cream Scoop + Collar */}
@@ -627,73 +729,113 @@ export const RealWorldScene: React.FC = () => {
           <meshStandardMaterial color="#fbcfe8" roughness={0.5} />
         </mesh>
 
+        {/* scoop drips / ruffle */}
+        {Array.from({ length: 14 }, (_, i) => {
+          const a = (i * Math.PI * 2) / 14;
+          return (
+            <mesh key={i} position={[Math.cos(a) * r * 0.93, t - 0.01 - (i % 3) * 0.035, Math.sin(a) * r * 0.93]}>
+              <sphereGeometry args={[r * 0.17, 14, 10]} />
+              <meshStandardMaterial color="#f472b6" roughness={0.45} />
+            </mesh>
+          );
+        })}
+        <Guide a={[r, t, 0]} b={[r + 0.45, t, 0]} />
+        <Dim a={[r + 0.45, 0, 0]} b={[r + 0.45, t, 0]} tick={[0.07, 0, 0]} label={`t = ${formatNumID(coneT, 1)} cm`} labelOffset={[0.45, 0, 0]} color={C} />
+        <Guide a={[-r, t, 0]} b={[-r, 0.02, 0]} />
+        <Dim a={[-r, 0.02, 0]} b={[0, 0.02, 0]} tick={[0, 0, 0.07]} label={`r = ${formatNumID(coneR, 1)} cm`} labelOffset={[0, 0, 0.24]} color={C} />
         <LabLabel
-          position={[0, t + r + 0.45, 0]}
-          text={`Es Krim = ${formatNumID(cone.totalVolumeCm3, 1)} cm^3 (${formatNumID(cone.coneVolumeCm3, 1)} cone + ${formatNumID(cone.scoopVolumeCm3, 1)} scoop)`}
-          color="#be185d"
-          fontSize={0.175}
+          position={[0, -0.02, r + 0.85]}
+          text={`Es Krim = ${formatNumID(cone.totalVolumeCm3, 1)} cm^3\n(kerucut ${formatNumID(cone.coneVolumeCm3, 1)} + 1/2 bola ${formatNumID(cone.scoopVolumeCm3, 1)})`}
+          color={C}
+          fontSize={0.17}
         />
       </group>
     );
   }
 
   // 5. PENGEMASAN BOLA DALAM TABUNG
-  const rBall = Math.min(0.68, 1.9 / ballsCount);
+  const tubeR = rBall * 1.04;
   const tubeH = 2 * rBall * ballsCount;
-  const seamPts = Array.from({ length: 49 }, (_, i) => {
-    const t = (i / 48) * Math.PI * 2;
-    const sr = rBall * 0.985;
-    // Classic tennis ball saddle curve
-    const x = sr * Math.sin(t) * Math.cos(t * 0.5);
-    const y = sr * Math.cos(t) * 0.88;
-    const z = sr * Math.sin(t) * Math.sin(t * 0.5) + sr * 0.25 * Math.cos(2 * t);
-    return new THREE.Vector3(x, y, z).normalize().multiplyScalar(sr);
-  });
-
+  const C = '#3f6212';
   return (
-    <group>
-      {/* Clear PET Canister Body */}
+    <group scale={ballsCount > 1 ? 0.86 : 1.15}>
+      <SoftShadow w={tubeR * 4} d={tubeR * 4} />
+      {/* Clear PET canister */}
       <mesh position={[0, tubeH * 0.5, 0]} renderOrder={2}>
-        <cylinderGeometry args={[rBall * 1.04, rBall * 1.04, tubeH, 48, 1, true]} />
-        <meshStandardMaterial
-          color="#cbd5e1"
-          transparent
-          opacity={0.22}
-          roughness={0.08}
-          metalness={0.12}
-          side={THREE.DoubleSide}
-          depthWrite={false}
+        <cylinderGeometry args={[tubeR, tubeR, tubeH, 56, 1, true]} />
+        <meshStandardMaterial color="#e0f2fe" transparent opacity={0.2} roughness={0.05} metalness={0.1} side={THREE.DoubleSide} depthWrite={false} />
+      </mesh>
+      {/* silhouette rims */}
+      {[0.02, tubeH].map((y, i) => (
+        <Line
+          key={i}
+          points={Array.from({ length: 65 }, (_, k) => {
+            const a = (k / 64) * Math.PI * 2;
+            return new THREE.Vector3(Math.cos(a) * tubeR, y, Math.sin(a) * tubeR);
+          })}
+          color="#94a3b8"
+          lineWidth={1.4}
         />
+      ))}
+      {/* Bottom cap: white plastic */}
+      <mesh position={[0, 0.03, 0]}>
+        <cylinderGeometry args={[tubeR * 1.05, tubeR * 1.05, 0.06, 48]} />
+        <meshStandardMaterial color="#f1f5f9" roughness={0.45} />
       </mesh>
-      {/* Bottom Metal Cap Disc + 3D Rims */}
-      <mesh position={[0, 0.008, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <circleGeometry args={[rBall * 1.04, 48]} />
-        <meshStandardMaterial color="#475569" roughness={0.4} metalness={0.6} side={THREE.DoubleSide} />
-      </mesh>
-      <mesh position={[0, 0.016, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[rBall * 1.04, 0.022, 10, 48]} />
-        <meshStandardMaterial color="#334155" roughness={0.35} metalness={0.65} />
-      </mesh>
-      <mesh position={[0, tubeH, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[rBall * 1.04, 0.024, 10, 48]} />
-        <meshStandardMaterial color="#1e293b" roughness={0.35} metalness={0.65} />
+      {/* Top lid: translucent plastic */}
+      <mesh position={[0, tubeH + 0.035, 0]} renderOrder={3}>
+        <cylinderGeometry args={[tubeR * 1.06, tubeR * 1.06, 0.07, 48]} />
+        <meshStandardMaterial color="#f8fafc" transparent opacity={0.55} roughness={0.25} depthWrite={false} />
       </mesh>
 
       {Array.from({ length: ballsCount }).map((_, idx) => (
-        <group key={idx} position={[0, rBall + idx * 2 * rBall, 0]} rotation={[0.3 * idx, 0.8 * idx, 0.2]}>
+        <group key={idx} position={[0, rBall + idx * 2 * rBall, 0]} rotation={[0.5 + 0.9 * idx, 0.8 * idx, 0.25]}>
           <mesh renderOrder={1}>
-            <sphereGeometry args={[rBall * 0.975, 40, 28]} />
-            <meshStandardMaterial color="#a3e635" roughness={0.58} metalness={0.05} />
+            <sphereGeometry args={[rBall * 0.975, 48, 32]} />
+            <meshStandardMaterial color="#d9f03f" roughness={0.88} />
           </mesh>
-          <Line points={seamPts} color="#f8fafc" lineWidth={1.6} />
+          <mesh geometry={seamGeo}>
+            <meshStandardMaterial color="#f8fafc" roughness={0.6} />
+          </mesh>
         </group>
       ))}
 
+      {/* 2r per ball and total height */}
+      {ballsCount > 1 &&
+        Array.from({ length: ballsCount }).map((_, idx) => (
+          <Dim
+            key={idx}
+            a={[tubeR + 0.22, idx * 2 * rBall + 0.03, 0]}
+            b={[tubeR + 0.22, (idx + 1) * 2 * rBall - 0.03, 0]}
+            tick={[0.05, 0, 0]}
+            label="2r"
+            labelOffset={[0.24, 0, 0]}
+            color="#65a30d"
+          />
+        ))}
+      <Dim
+        a={[tubeR + (ballsCount > 1 ? 0.78 : 0.3), 0, 0]}
+        b={[tubeR + (ballsCount > 1 ? 0.78 : 0.3), tubeH, 0]}
+        tick={[0.07, 0, 0]}
+        label={`t = ${ballsCount > 1 ? '6r' : '2r'} = ${formatNumID(balls.tubeHeightCm, 1)} cm`}
+        labelOffset={[0.62, 0, 0]}
+        color={C}
+      />
+      <Guide a={[0, tubeH - rBall, 0]} b={[-tubeR - 0.3, tubeH - rBall, 0]} />
+      <Dim
+        a={[-tubeR - 0.3, tubeH - rBall, 0]}
+        b={[-tubeR - 0.3, tubeH, 0]}
+        tick={[0.06, 0, 0]}
+        label={`r = ${formatNumID(ballsR, 1)} cm`}
+        labelOffset={[-0.5, 0, 0]}
+        color={C}
+      />
+
       <LabLabel
-        position={[0, tubeH + 0.48, 0]}
-        text={`${ballsCount} Bola dalam Tabung | Ruang Kosong = ${formatNumID(balls.emptyVolumeCm3, 1)} cm^3 (33,3%)`}
-        color="#3f6212"
-        fontSize={0.18}
+        position={[0, -0.02, tubeR + 0.85]}
+        text={`${ballsCount} bola dalam tabung\nRuang kosong = ${formatNumID(balls.emptyVolumeCm3, 1)} cm^3 = 1/3 V tabung`}
+        color={C}
+        fontSize={0.17}
       />
     </group>
   );

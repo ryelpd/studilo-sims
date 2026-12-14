@@ -26,7 +26,7 @@ function renderTex(tex: string): string {
 function formatLineHtml(line: string): string {
   // Tokenize known math expressions in order of specificity
   const pattern =
-    /(Terisi\s+\d+\/\d+|(?:\b\d+\/\d+\s+)?(?:2\.pi\.r|pi\.r\^\d(?:\.t)?)|(?:cm|m)\^[23]|\b[a-zA-Z]\^[23]\b|L_alas|r_juring|\b(?:1\/3|2\/3|4\/3|1\/2)\b|\bpi\b|->)/g;
+    /(Terisi\s+\d+\/\d+|(?:\b\d+\/\d+\s+)?(?:2\.pi\.r|pi\.r\^\d(?:\.t)?)|(?:cm|m)\^[23]|\b[a-zA-Z]\^[23]\b|L_alas|r_juring|\b(?:1\/3|2\/3|3\/3|4\/3|1\/2)\b|\bpi\b|->)/g;
 
   let result = '';
   let lastIndex = 0;

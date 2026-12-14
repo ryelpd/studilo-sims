@@ -38,7 +38,7 @@ import {
 } from '../../math/solidEngine';
 import { getNets } from '../../geometry/netBuilder';
 import { CameraPreset, RenderMode, useRuang } from '../../store/RuangContext';
-import { KatexMath, formulaToLatex } from './KatexMath';
+import { KatexMath, formulaToLatex, stepToLatex } from './KatexMath';
 
 const MODULES: { id: ModuleId; label: string; short: string }[] = [
   { id: 'anatomi', label: 'Anatomi & Istimewa', short: 'Anatomi' },
@@ -713,11 +713,13 @@ export const RuangHud: React.FC = () => {
                       <div className="font-bold text-sky-900">
                         Bukti <KatexMath tex="V = L_{\text{alas}} \times t" />
                       </div>
-                      {metrics.formulaSteps.map((st, idx) => (
-                        <div key={idx} className="leading-relaxed">
-                          <KatexMath tex={formulaToLatex(st)} />
-                        </div>
-                      ))}
+                      {metrics.formulaSteps.flatMap((st, idx) =>
+                        stepToLatex(st).map((tex, j) => (
+                          <div key={`${idx}-${j}`} className="leading-relaxed">
+                            <KatexMath tex={tex} />
+                          </div>
+                        )),
+                      )}
                     </div>
                   </>
                 )}
@@ -928,10 +930,8 @@ export const RuangHud: React.FC = () => {
                       <input type="checkbox" checked={s.pkgLidless} onChange={(e) => s.setPkgLidless(e.target.checked)} className="accent-sky-600" />
                     </label>
                     <SliderRow label="Biaya Karton / cm²" valueText={formatIDR(s.pkgCostPerCm2)} min={5} max={50} step={5} value={s.pkgCostPerCm2} onChange={s.setPkgCostPerCm2} />
-                    <div className="space-y-1 rounded-xl bg-amber-50/80 p-2.5 text-[11px] text-slate-800">
-                      {pkg.formulaSteps.map((st, i) => (
-                        <div key={i}>{st}</div>
-                      ))}
+                    <div className="space-y-2 rounded-xl bg-amber-50/80 p-2.5 text-[11px] text-slate-800">
+                      <TexSteps steps={pkg.formulaSteps} />
                     </div>
                   </>
                 )}
@@ -954,10 +954,8 @@ export const RuangHud: React.FC = () => {
                         <SliderRow label="Tinggi Atap (t)" valueText={`${s.roofT} cm`} min={100} max={600} step={50} value={s.roofT} onChange={s.setRoofT} />
                       </>
                     )}
-                    <div className="space-y-1 rounded-xl bg-orange-50/80 p-2.5 text-[11px] text-slate-800">
-                      {tent.formulaSteps.map((st, i) => (
-                        <div key={i}>{st}</div>
-                      ))}
+                    <div className="space-y-2 rounded-xl bg-orange-50/80 p-2.5 text-[11px] text-slate-800">
+                      <TexSteps steps={tent.formulaSteps} />
                     </div>
                   </>
                 )}
@@ -975,10 +973,8 @@ export const RuangHud: React.FC = () => {
                       <span>Gabungan Kubah ½ Bola</span>
                       <input type="checkbox" checked={s.tankDome} onChange={(e) => s.setTankDome(e.target.checked)} className="accent-sky-600" />
                     </label>
-                    <div className="space-y-1 rounded-xl bg-sky-50/80 p-2.5 text-[11px] text-slate-800">
-                      {tank.formulaSteps.map((st, i) => (
-                        <div key={i}>{st}</div>
-                      ))}
+                    <div className="space-y-2 rounded-xl bg-sky-50/80 p-2.5 text-[11px] text-slate-800">
+                      <TexSteps steps={tank.formulaSteps} />
                     </div>
                   </>
                 )}
@@ -991,10 +987,8 @@ export const RuangHud: React.FC = () => {
                     </div>
                     <SliderRow label="Jari-jari (r)" valueText={`${s.coneR} cm`} min={2} max={15} step={0.5} value={s.coneR} onChange={s.setConeR} />
                     <SliderRow label="Tinggi Kerucut (t)" valueText={`${s.coneT} cm`} min={4} max={30} step={1} value={s.coneT} onChange={s.setConeT} />
-                    <div className="space-y-1 rounded-xl bg-pink-50/80 p-2.5 text-[11px] text-slate-800">
-                      {cone.formulaSteps.map((st, i) => (
-                        <div key={i}>{st}</div>
-                      ))}
+                    <div className="space-y-2 rounded-xl bg-pink-50/80 p-2.5 text-[11px] text-slate-800">
+                      <TexSteps steps={cone.formulaSteps} />
                     </div>
                   </>
                 )}
@@ -1006,10 +1000,8 @@ export const RuangHud: React.FC = () => {
                       <button type="button" onClick={() => s.setBallsCount(1)} className={`rounded-lg py-1 ${s.ballsCount === 1 ? 'bg-white text-sky-700 shadow-xs' : 'text-slate-600'}`}>1 Bola</button>
                       <button type="button" onClick={() => s.setBallsCount(3)} className={`rounded-lg py-1 ${s.ballsCount === 3 ? 'bg-white text-sky-700 shadow-xs' : 'text-slate-600'}`}>3 Bola Tenis</button>
                     </div>
-                    <div className="space-y-1 rounded-xl bg-lime-50/80 p-2.5 text-[11px] text-slate-800">
-                      {balls.formulaSteps.map((st, i) => (
-                        <div key={i}>{st}</div>
-                      ))}
+                    <div className="space-y-2 rounded-xl bg-lime-50/80 p-2.5 text-[11px] text-slate-800">
+                      <TexSteps steps={balls.formulaSteps} />
                     </div>
                   </>
                 )}
@@ -1215,3 +1207,24 @@ export const RuangHud: React.FC = () => {
     </>
   );
 };
+
+/** Worked-solution steps: a short plain label, then the calculation typeset in KaTeX. */
+const TexSteps: React.FC<{ steps: string[] }> = ({ steps }) => (
+  <>
+    {steps.map((st, i) => {
+      const cut = st.indexOf(' = ');
+      const label = cut > 0 ? st.slice(0, cut) : '';
+      const body = cut > 0 ? `= ${st.slice(cut + 3)}` : st;
+      return (
+        <div key={i} className="leading-snug">
+          {label && <div className="text-[10.5px] font-semibold text-slate-600">{label}</div>}
+          {stepToLatex(body).map((tex, j) => (
+            <div key={j} className="[&_.katex]:text-[12.5px]">
+              <KatexMath tex={tex} />
+            </div>
+          ))}
+        </div>
+      );
+    })}
+  </>
+);

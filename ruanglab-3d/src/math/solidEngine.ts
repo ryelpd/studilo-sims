@@ -710,8 +710,8 @@ export function computePackaging(input: PackagingInput): PackagingResult {
     volumeCm3 = p * l * t;
     steps.push(
       input.lidless
-        ? `Luas tanpa tutup = p.l + 2(p.t + l.t) = ${formatNumID(cartonAreaCm2, 1)} cm^2`
-        : `Luas penuh = 2(p.l + p.t + l.t) = ${formatNumID(cartonAreaCm2, 1)} cm^2`,
+        ? `Luas tanpa tutup = p × l + 2(p × t + l × t) = ${formatNumID(cartonAreaCm2, 1)} cm^2`
+        : `Luas penuh = 2(p × l + p × t + l × t) = ${formatNumID(cartonAreaCm2, 1)} cm^2`,
     );
   } else {
     const baseA = polyArea(3, p);
@@ -769,7 +769,7 @@ export function computeTentRoof(input: TentRoofInput): TentRoofResult {
       volumeM3,
       formulaSteps: [
         `Sisi miring tenda = √((${formatNumID(b / 2, 0)})^2 + ${formatNumID(h, 0)}^2) = ${formatNumID(miring, 1)} cm`,
-        `Luas terpal (tanpa alas) = 2(${formatNumID(miring, 1)} x ${formatNumID(p, 0)}) + b.h = ${formatNumID(fabricAreaM2, 2)} m^2`,
+        `Luas terpal (tanpa alas) = 2(${formatNumID(miring, 1)} x ${formatNumID(p, 0)}) + b × h = ${formatNumID(fabricAreaM2, 2)} m^2`,
         `Volume ruang tenda = ${formatNumID(volumeM3, 2)} m^3`,
       ],
     };
@@ -838,7 +838,7 @@ export function computeTank(input: TankInput): TankResult {
   const formulaSteps = [
     `Kapasitas tabung = ${piSym} x ${formatNumID(r, 1)}^2 x ${formatNumID(t, 1)} = ${formatNumID(cylV / 1000, 2)} liter`,
     ...(input.dome
-      ? [`Tambah kubah setengah bola = 2/3.${piSym}.${formatNumID(r, 1)}^3 = ${formatNumID(domeV / 1000, 2)} liter`]
+      ? [`Tambah kubah setengah bola = 2/3 x ${piSym} x ${formatNumID(r, 1)}^3 = ${formatNumID(domeV / 1000, 2)} liter`]
       : []),
     `Air terisi (${Math.round(pct * 100)}%, h=${formatNumID(waterHeightCm, 1)} cm) = ${formatNumID(waterLiters, 2)} liter`,
     `Luas cat luar = ${formatNumID(paintAreaCm2, 1)} cm^2 (${formatNumID(paintAreaM2, 2)} m^2)`,
@@ -887,11 +887,11 @@ export function computeConeTreat(input: ConeTreatInput): ConeTreatResult {
     input.mode === 'topi'
       ? [
           `Garis pelukis s = √(${formatNumID(r, 1)}^2 + ${formatNumID(t, 1)}^2) = ${formatNumID(s, 2)} cm`,
-          `Luas karton selimut (tanpa alas) = ${piSym}.${formatNumID(r, 1)}.${formatNumID(s, 2)} = ${formatNumID(selimutAreaCm2, 2)} cm^2`,
+          `Luas karton selimut (tanpa alas) = ${piSym} x ${formatNumID(r, 1)} x ${formatNumID(s, 2)} = ${formatNumID(selimutAreaCm2, 2)} cm^2`,
         ]
       : [
-          `Volume cone kerucut = 1/3.${piSym}.${formatNumID(r, 1)}^2.${formatNumID(t, 1)} = ${formatNumID(coneVolumeCm3, 2)} cm^3`,
-          `Volume scoop 1/2 bola = 2/3.${piSym}.${formatNumID(r, 1)}^3 = ${formatNumID(scoopVolumeCm3, 2)} cm^3`,
+          `Volume cone kerucut = 1/3 x ${piSym} x ${formatNumID(r, 1)}^2 x ${formatNumID(t, 1)} = ${formatNumID(coneVolumeCm3, 2)} cm^3`,
+          `Volume scoop 1/2 bola = 2/3 x ${piSym} x ${formatNumID(r, 1)}^3 = ${formatNumID(scoopVolumeCm3, 2)} cm^3`,
           `Total es krim = ${formatNumID(totalVolumeCm3, 2)} cm^3 (${formatNumID(totalVolumeCm3, 1)} mL)`,
         ];
 
@@ -940,9 +940,9 @@ export function computeBallsInTube(input: BallsInTubeInput): BallsInTubeResult {
     emptyFraction,
     formulaSteps: [
       `Tinggi tabung pas = ${n} x 2r = ${formatNumID(tubeHeightCm, 1)} cm`,
-      `Volume tabung = ${piSym}.${formatNumID(r, 1)}^2.${formatNumID(tubeHeightCm, 1)} = ${formatNumID(tubeVolumeCm3, 2)} cm^3`,
-      `Volume ${n} bola = ${n} x 4/3.${piSym}.${formatNumID(r, 1)}^3 = ${formatNumID(ballsVolumeCm3, 2)} cm^3`,
-      `Ruang kosong = ${formatNumID(emptyVolumeCm3, 2)} cm^3 (tepat 1/3 = ${formatNumID(emptyFraction * 100, 1)}% dari tabung!)`,
+      `Volume tabung = ${piSym} x ${formatNumID(r, 1)}^2 x ${formatNumID(tubeHeightCm, 1)} = ${formatNumID(tubeVolumeCm3, 2)} cm^3`,
+      `Volume ${n} bola = ${n} x 4/3 x ${piSym} x ${formatNumID(r, 1)}^3 = ${formatNumID(ballsVolumeCm3, 2)} cm^3`,
+      `Ruang kosong = ${formatNumID(emptyVolumeCm3, 2)} cm^3 = 1/3 x V tabung (${formatNumID(emptyFraction * 100, 1)}%)`,
     ],
   };
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Line } from '@react-three/drei';
 import * as THREE from 'three';
 import {
@@ -16,6 +16,7 @@ import { useRuang } from '../../../store/RuangContext';
 import { PolyhedronView } from '../PolyhedronView';
 import { CurvedSolidView } from '../CurvedSolidView';
 import { LabLabel } from '../LabLabel';
+import { UnitCubeStack } from './UnitCubeStack';
 
 interface TripodStandProps {
   x: number;
@@ -25,41 +26,44 @@ interface TripodStandProps {
   labelColor: string;
 }
 
+const STEEL = { color: '#94a3b8', roughness: 0.28, metalness: 0.75 } as const;
+
 const TripodStand: React.FC<TripodStandProps> = ({ x, collarR, collarY, label, labelColor }) => {
-  const footR = collarR * 1.32;
+  const footR = collarR * 1.5;
   const legData = useMemo(() => {
     return [0, 1, 2].map((leg) => {
       const ang = (leg * Math.PI * 2) / 3 + Math.PI / 6;
       const top = new THREE.Vector3(Math.cos(ang) * collarR, collarY, Math.sin(ang) * collarR);
-      const bot = new THREE.Vector3(Math.cos(ang) * footR, 0.015, Math.sin(ang) * footR);
+      const bot = new THREE.Vector3(Math.cos(ang) * footR, 0.03, Math.sin(ang) * footR);
       const mid = top.clone().add(bot).multiplyScalar(0.5);
       const dir = bot.clone().sub(top);
       const len = dir.length();
       const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
-      return { mid, len, quat };
+      return { mid, len, quat, bot };
     });
   }, [collarR, collarY, footR]);
 
   return (
     <group position={[x, 0, 0]}>
-      {/* Upper support collar */}
+      {/* support ring the vessel rests in */}
       <mesh position={[0, collarY, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[collarR, 0.022, 10, 40]} />
-        <meshStandardMaterial color="#475569" roughness={0.35} metalness={0.65} />
+        <torusGeometry args={[collarR, 0.016, 12, 48]} />
+        <meshStandardMaterial {...STEEL} />
       </mesh>
-      {/* Grounded base ring */}
-      <mesh position={[0, 0.016, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[footR, 0.02, 10, 40]} />
-        <meshStandardMaterial color="#64748b" roughness={0.4} metalness={0.55} />
-      </mesh>
-      {/* 3 steel tripod legs */}
       {legData.map((l, idx) => (
-        <mesh key={idx} position={l.mid} quaternion={l.quat}>
-          <cylinderGeometry args={[0.018, 0.022, l.len, 10]} />
-          <meshStandardMaterial color="#475569" roughness={0.35} metalness={0.65} />
-        </mesh>
+        <group key={idx}>
+          <mesh position={l.mid} quaternion={l.quat}>
+            <cylinderGeometry args={[0.011, 0.014, l.len, 10]} />
+            <meshStandardMaterial {...STEEL} />
+          </mesh>
+          {/* rubber foot */}
+          <mesh position={[l.bot.x, 0.022, l.bot.z]}>
+            <sphereGeometry args={[0.032, 12, 8]} />
+            <meshStandardMaterial color="#334155" roughness={0.8} />
+          </mesh>
+        </group>
       ))}
-      <LabLabel position={[0, -0.28, 0]} text={label} color={labelColor} fontSize={0.16} />
+      <LabLabel position={[0, -0.06, footR + 0.32]} text={label} color={labelColor} fontSize={0.16} />
     </group>
   );
 };
@@ -125,8 +129,6 @@ export const VolumeScene: React.FC = () => {
     renderMode,
   } = useRuang();
 
-  const cubesInstRef = useRef<THREE.InstancedMesh>(null);
-
   // ==================== 3A: UNIT CUBES & SLICE STACK ====================
   const solid3A =
     solid === 'kubus' || solid === 'balok' || solid === 'prisma' || solid === 'tabung'
@@ -148,50 +150,6 @@ export const VolumeScene: React.FC = () => {
     if (solid3A === 'tabung') return null;
     return buildPolyhedron(solid3A, boxDims3A, baseSides);
   }, [solid3A, boxDims3A, baseSides]);
-
-  useEffect(() => {
-    if (volumeSub !== '3a' || (solid3A !== 'kubus' && solid3A !== 'balok')) return;
-    const mesh = cubesInstRef.current;
-    if (!mesh) return;
-    const dummy = new THREE.Object3D();
-    const u = WORLD_PER_CM;
-    const layerPalette = [
-      '#38bdf8',
-      '#fbbf24',
-      '#34d399',
-      '#f472b6',
-      '#a78bfa',
-      '#60a5fa',
-      '#fb923c',
-      '#2dd4bf',
-      '#f87171',
-    ];
-    const tmpColor = new THREE.Color();
-
-    for (let idx = 0; idx < totalUnitCubes; idx++) {
-      if (idx >= visibleCubes) {
-        dummy.scale.set(0, 0, 0);
-        dummy.position.set(0, -10, 0);
-      } else {
-        const yLayer = Math.floor(idx / (nx * nz));
-        const rem = idx % (nx * nz);
-        const zIdx = Math.floor(rem / nx);
-        const xIdx = rem % nx;
-
-        const wx = (-nx / 2 + xIdx + 0.5) * u;
-        const wy = (yLayer + 0.5) * u;
-        const wz = (nz / 2 - zIdx - 0.5) * u;
-        dummy.position.set(wx, wy, wz);
-        dummy.scale.set(u * 0.87, u * 0.87, u * 0.87);
-        tmpColor.set(layerPalette[yLayer % layerPalette.length]);
-        mesh.setColorAt(idx, tmpColor);
-      }
-      dummy.updateMatrix();
-      mesh.setMatrixAt(idx, dummy.matrix);
-    }
-    mesh.instanceMatrix.needsUpdate = true;
-    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-  }, [volumeSub, solid3A, nx, ny, nz, totalUnitCubes, visibleCubes]);
 
   // Prisma n-gon base shape for 3A slice stacking
   const prismaSliceGeo = useMemo(() => {
@@ -240,39 +198,44 @@ export const VolumeScene: React.FC = () => {
 
   useEffect(() => () => invertedLimasGeo.dispose(), [invertedLimasGeo]);
 
+  // Same pyramid closed with its top face: the liquid body inside the inverted limas
+  const limasLiquidGeo = useMemo(() => {
+    const g = invertedLimasGeo.clone();
+    const pos = Array.from(g.getAttribute('position').array as Float32Array);
+    const t = dims.t * WORLD_PER_CM;
+    const R = polyCircumR(baseSides, dims.a * WORLD_PER_CM);
+    for (let i = 0; i < baseSides; i++) {
+      const th1 = -Math.PI / 2 - Math.PI / baseSides + (i * Math.PI * 2) / baseSides;
+      const th2 = -Math.PI / 2 - Math.PI / baseSides + (((i + 1) % baseSides) * Math.PI * 2) / baseSides;
+      pos.push(0, t, 0, R * Math.cos(th2), t, -R * Math.sin(th2), R * Math.cos(th1), t, -R * Math.sin(th1));
+    }
+    const out = new THREE.BufferGeometry();
+    out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    out.computeVertexNormals();
+    g.dispose();
+    return out;
+  }, [invertedLimasGeo, dims.a, dims.t, baseSides]);
+
+  useEffect(() => () => limasLiquidGeo.dispose(), [limasLiquidGeo]);
+
   if (volumeSub === '3a') {
-    const curLayers = Math.min(ny, Math.ceil(visibleCubes / Math.max(1, nx * nz)));
     const sliceHeightW = Math.max(0.02, fillProgress * dims.t * WORLD_PER_CM);
     const rW = dims.r * WORLD_PER_CM;
     const tW = dims.t * WORLD_PER_CM;
     const filledCmCount = Math.floor(fillProgress * dims.t);
+    // small solids are framed larger so the unit cubes read clearly
+    const extentW =
+      solid3A === 'kubus' || solid3A === 'balok'
+        ? Math.max(nx, ny, nz) * WORLD_PER_CM
+        : Math.max(dims.t, solid3A === 'tabung' ? dims.r * 2 : dims.a * 1.6) * WORLD_PER_CM;
+    const frame = clamp(2.5 / Math.max(0.1, extentW), 1, 2.1);
 
     return (
-      <group>
+      <group scale={frame}>
         {(solid3A === 'kubus' || solid3A === 'balok') && poly3AData && (
           <>
             <PolyhedronView data={poly3AData} renderMode="xray" showFaces showEdges />
-            <instancedMesh
-              ref={cubesInstRef}
-              args={[undefined, undefined, totalUnitCubes]}
-              frustumCulled={false}
-              renderOrder={2}
-            >
-              <boxGeometry args={[1, 1, 1]} />
-              <meshLambertMaterial color="#ffffff" />
-            </instancedMesh>
-            <LabLabel
-              position={[0, ny * WORLD_PER_CM + 0.72, 0]}
-              text={`Terisi ${visibleCubes} / ${totalUnitCubes} kubus satuan (Lapis ${curLayers}/${ny})`}
-              color="#0369a1"
-              fontSize={0.18}
-            />
-            <LabLabel
-              position={[0, 0.08, (nz * WORLD_PER_CM) * 0.5 + 0.45]}
-              text={`Alas = ${nx} x ${nz} = ${nx * nz} kubus/lapis`}
-              color="#334155"
-              fontSize={0.155}
-            />
+            <UnitCubeStack nx={nx} ny={ny} nz={nz} visible={visibleCubes} />
           </>
         )}
 
@@ -362,9 +325,10 @@ export const VolumeScene: React.FC = () => {
       return new THREE.Vector3(radPrism * Math.cos(th), tW, -radPrism * Math.sin(th));
     });
     const coneMeridians = [0, Math.PI * 0.5, Math.PI, Math.PI * 1.5];
+    const frame3B = clamp(5.6 / Math.max(0.1, rightX - leftX + rimR * 2 + 0.8), 1, 1.45);
 
     return (
-      <group>
+      <group scale={frame3B}>
         {/* Grounded Steel Tripod Stand */}
         <TripodStand
           x={leftX}
@@ -381,7 +345,7 @@ export const VolumeScene: React.FC = () => {
               {pourPair === 'limas' ? (
                 <>
                   <mesh geometry={invertedLimasGeo} renderOrder={2}>
-                    <meshStandardMaterial color="#fb7185" transparent opacity={0.26} roughness={0.15} metalness={0.05} side={THREE.DoubleSide} depthWrite={false} />
+                    <meshStandardMaterial color="#fda4af" transparent opacity={0.2} roughness={0.1} metalness={0.05} side={THREE.DoubleSide} depthWrite={false} />
                   </mesh>
                   <Line points={[...limasTopPts, limasTopPts[0]]} color="#881337" lineWidth={2.2} />
                   {limasTopPts.map((pt, idx) => (
@@ -389,11 +353,11 @@ export const VolumeScene: React.FC = () => {
                   ))}
                   {leftFillFrac > 0.03 && (
                     <mesh
-                      geometry={invertedLimasGeo}
+                      geometry={limasLiquidGeo}
                       scale={[Math.cbrt(leftFillFrac) * 0.96, Math.cbrt(leftFillFrac) * 0.96, Math.cbrt(leftFillFrac) * 0.96]}
                       renderOrder={1}
                     >
-                      <meshStandardMaterial color="#0284c7" roughness={0.12} metalness={0.1} transparent opacity={0.82} side={THREE.DoubleSide} />
+                      <meshStandardMaterial color="#0ea5e9" roughness={0.12} metalness={0.05} transparent opacity={0.78} side={THREE.DoubleSide} depthWrite={false} />
                     </mesh>
                   )}
                 </>
@@ -401,7 +365,7 @@ export const VolumeScene: React.FC = () => {
                 <>
                   <mesh position={[0, tW * 0.5, 0]} rotation={[Math.PI, 0, 0]} renderOrder={2}>
                     <coneGeometry args={[rW, tW, 48, 1, true]} />
-                    <meshStandardMaterial color="#fb7185" transparent opacity={0.26} roughness={0.15} metalness={0.05} side={THREE.DoubleSide} depthWrite={false} />
+                    <meshStandardMaterial color="#fda4af" transparent opacity={0.2} roughness={0.1} metalness={0.05} side={THREE.DoubleSide} depthWrite={false} />
                   </mesh>
                   <mesh position={[0, tW, 0]} rotation={[Math.PI / 2, 0, 0]}>
                     <torusGeometry args={[rW, 0.018, 10, 48]} />
@@ -461,7 +425,7 @@ export const VolumeScene: React.FC = () => {
                 scale={[0.97, rightFillFrac * tW, 0.97]}
                 renderOrder={1}
               >
-                <meshStandardMaterial color="#0284c7" roughness={0.12} metalness={0.1} transparent opacity={0.8} side={THREE.DoubleSide} />
+                <meshStandardMaterial color="#0ea5e9" roughness={0.12} metalness={0.05} transparent opacity={0.72} />
               </mesh>
             ) : (
               <>
@@ -490,16 +454,18 @@ export const VolumeScene: React.FC = () => {
                     const a = (i * Math.PI * 2) / 40;
                     return new THREE.Vector3(Math.cos(a) * ringR, ly, Math.sin(a) * ringR);
                   });
+            const reached = pourCount >= idx + 1;
             return (
               <group key={idx}>
-                <Line points={pts} color={pourCount >= idx + 1 ? '#0369a1' : '#94a3b8'} lineWidth={2} />
-                <LabLabel position={[ringR + 0.35, ly, 0]} text={`${idx + 1}/3`} color="#0369a1" fontSize={0.14} />
+                <Line points={pts} color={reached ? '#0369a1' : '#94a3b8'} lineWidth={reached ? 2.6 : 1.6} dashed={!reached} dashSize={0.06} gapSize={0.05} />
+                <Line points={[new THREE.Vector3(ringR, ly, 0), new THREE.Vector3(ringR + 0.18, ly, 0)]} color={reached ? '#0369a1' : '#94a3b8'} lineWidth={2} />
+                <LabLabel position={[ringR + 0.42, ly, 0]} text={`${idx + 1}/3`} color={reached ? '#0369a1' : '#64748b'} fontSize={0.14} />
               </group>
             );
           })}
 
           <LabLabel
-            position={[0, -0.28, 0]}
+            position={[0, -0.06, rimR + 0.45]}
             text={pourPair === 'limas' ? `Prisma (Terisi ${pourCount}/3)` : `Tabung (Terisi ${pourCount}/3)`}
             color="#0369a1"
             fontSize={0.16}
@@ -558,7 +524,7 @@ export const VolumeScene: React.FC = () => {
           <group position={[0, -rArch * 0.5, 0]}>
             <mesh position={[0, rArch * 0.5, 0]} rotation={[Math.PI, 0, 0]} renderOrder={2}>
               <coneGeometry args={[rArch, rArch, 48, 1, true]} />
-              <meshStandardMaterial color="#fb7185" transparent opacity={0.26} roughness={0.15} metalness={0.05} side={THREE.DoubleSide} depthWrite={false} />
+              <meshStandardMaterial color="#fda4af" transparent opacity={0.2} roughness={0.1} metalness={0.05} side={THREE.DoubleSide} depthWrite={false} />
             </mesh>
             <mesh position={[0, rArch, 0]} rotation={[Math.PI / 2, 0, 0]}>
               <torusGeometry args={[rArch, 0.02, 10, 48]} />
