@@ -87,7 +87,7 @@ export const GeoHud: React.FC = () => {
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 via-teal-600 to-violet-600 text-[11px] font-black text-white">
               T′
             </span>
-            <span className="hidden text-sm font-bold text-slate-900 lg:inline">TransGeoLab 2D</span>
+            <span className="hidden text-sm font-bold text-slate-900 lg:inline">Simulasi Translasi, Refleksi, Rotasi & Dilatasi</span>
           </div>
           {MODULES.map((m) => (
             <button

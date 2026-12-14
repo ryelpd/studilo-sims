@@ -210,7 +210,7 @@ export const ExcretaHud: React.FC = () => {
           <div className="frosted-hud flex flex-wrap items-center gap-1 rounded-2xl p-1.5">
             <div className="mr-1 flex items-center gap-1.5 px-2.5 py-1 text-xs font-extrabold tracking-tight text-slate-900">
               <HeartPulse className="h-4 w-4 text-rose-600" />
-              <span>ExcretaLab 3D</span>
+              <span>Simulasi Organ Ekskresi & Filtrasi Nefron</span>
             </div>
             {MODULES.map((m) => (
               <button

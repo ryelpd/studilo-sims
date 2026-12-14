@@ -130,7 +130,7 @@ export const LinearHud: React.FC = () => {
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-orange-500 text-[11px] font-black text-white">
               Lx
             </span>
-            <span className="hidden text-sm font-bold text-slate-900 lg:inline">LinearLab 2D</span>
+            <span className="hidden text-sm font-bold text-slate-900 lg:inline">Simulasi Grafik & Penyelesaian SPLDV</span>
           </div>
           {MODULES.map((m) => (
             <button

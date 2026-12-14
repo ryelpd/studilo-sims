@@ -341,7 +341,7 @@ export default function App() {
           <header className="fixed top-4 left-4 right-4 z-30 flex items-center justify-between gap-3 pointer-events-none">
             <div className="pointer-events-auto flex items-center gap-3 frosted-hud border border-slate-200/90 rounded-2xl px-3 py-1.5 shadow-md max-w-full overflow-x-auto lab-scroll">
               <span className="font-display text-sm font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 pl-1">
-                DigestiLab
+                Simulasi Nutrisi & Sistem Pencernaan Manusia
               </span>
               <span className="h-4 w-px bg-slate-200 shrink-0" aria-hidden="true" />
               <nav aria-label="Navigasi Modul DigestiLab" className="flex items-center gap-1">

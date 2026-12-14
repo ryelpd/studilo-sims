@@ -95,7 +95,7 @@ export const PeluangHud: React.FC = () => {
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 via-violet-500 to-pink-500">
               <DieMark />
             </span>
-            <span className="hidden text-sm font-bold text-slate-900 2xl:inline">PeluangLab 2D</span>
+            <span className="hidden text-sm font-bold text-slate-900 2xl:inline">Simulasi Percobaan Acak & Peluang Empiris</span>
           </div>
           {MODULES.map((m) => (
             <button

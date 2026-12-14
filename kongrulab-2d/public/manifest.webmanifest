@@ -1,10 +1,12 @@
 {
-  "name": "KongruLab 2D — Laboratorium Kekongruenan & Segi Empat Istimewa",
-  "short_name": "KongruLab",
-  "description": "Simulasi interaktif kekongruenan segitiga & segi empat serta ciri segi empat istimewa, SMP Kelas IX.",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#2563eb",
-  "icons": []
+    "name":  "Eksplorasi Kekongruenan Segitiga \u0026 Segi Empat",
+    "short_name":  "Eksplorasi Kekongruenan Segitiga \u0026 Segi Empat",
+    "description":  "Simulasi interaktif kekongruenan segitiga \u0026 segi empat serta ciri segi empat istimewa, SMP Kelas IX.",
+    "start_url":  "/",
+    "display":  "standalone",
+    "background_color":  "#f8fafc",
+    "theme_color":  "#2563eb",
+    "icons":  [
+
+              ]
 }

@@ -1,10 +1,12 @@
 {
-  "name": "RespiroLab 2D — Laboratorium Sistem Pernapasan Manusia",
-  "short_name": "RespiroLab",
-  "description": "Simulasi interaktif sistem pernapasan manusia IPA SMP Kelas VIII: anatomi, mekanisme napas, spirometer, pertukaran gas, gangguan, rokok & polusi.",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#0ea5e9",
-  "icons": []
+    "name":  "Simulasi Mekanisme Pernapasan \u0026 Kapasitas Paru",
+    "short_name":  "Simulasi Mekanisme Pernapasan \u0026 Kapasitas Paru",
+    "description":  "Simulasi interaktif sistem pernapasan manusia IPA SMP Kelas VIII: anatomi, mekanisme napas, spirometer, pertukaran gas, gangguan, rokok \u0026 polusi.",
+    "start_url":  "/",
+    "display":  "standalone",
+    "background_color":  "#f8fafc",
+    "theme_color":  "#0ea5e9",
+    "icons":  [
+
+              ]
 }

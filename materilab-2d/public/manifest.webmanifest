@@ -1,10 +1,12 @@
 {
-  "name": "MateriLab 2D — Laboratorium Unsur, Senyawa & Campuran",
-  "short_name": "MateriLab 2D",
-  "description": "Simulasi interaktif IPA SMP Kelas VIII: unsur, senyawa, campuran homogen & heterogen, metode pemisahan campuran serta manfaat dan dampaknya.",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#0d9488",
-  "icons": []
+    "name":  "Simulasi Klasifikasi Unsur, Senyawa \u0026 Campuran",
+    "short_name":  "Simulasi Klasifikasi Unsur, Senyawa \u0026 Campuran",
+    "description":  "Simulasi interaktif IPA SMP Kelas VIII: unsur, senyawa, campuran homogen \u0026 heterogen, metode pemisahan campuran serta manfaat dan dampaknya.",
+    "start_url":  "/",
+    "display":  "standalone",
+    "background_color":  "#f8fafc",
+    "theme_color":  "#0d9488",
+    "icons":  [
+
+              ]
 }

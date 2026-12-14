@@ -523,7 +523,7 @@ export const MekanoHud: React.FC = () => {
           <div className="frosted-hud flex flex-wrap items-center gap-1 rounded-2xl p-1.5">
             <div className="mr-1 flex items-center gap-1.5 px-2.5 py-1 text-xs font-extrabold tracking-tight text-slate-900">
               <Gauge className="h-4 w-4 text-sky-600" />
-              <span>MekanoLab 3D</span>
+              <span>Simulasi Usaha, Energi & Pesawat Sederhana</span>
             </div>
             {MODULES.map((m, i) => (
               <button

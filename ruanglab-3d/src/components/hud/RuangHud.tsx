@@ -252,7 +252,7 @@ export const RuangHud: React.FC = () => {
           <div className="frosted-hud flex flex-wrap items-center gap-1 rounded-2xl p-1">
             <div className="flex items-center gap-1.5 px-2 py-1">
               <Box className="h-4 w-4 shrink-0 text-sky-600" />
-              <span className="text-sm font-bold tracking-tight text-slate-900">RuangLab 3D</span>
+              <span className="text-sm font-bold tracking-tight text-slate-900">Eksplorasi Jaring-Jaring, Volume & Faktor Skala Bangun Ruang</span>
             </div>
 
             <div className="h-4 w-px bg-slate-200" />

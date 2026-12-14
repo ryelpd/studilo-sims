@@ -82,7 +82,7 @@ export const KongruHud: React.FC = () => {
         <nav className="frosted-hud pointer-events-auto flex max-w-full items-center gap-1 overflow-x-auto rounded-2xl p-1.5">
           <div className="mr-1 flex shrink-0 items-center gap-2 pl-2 pr-1">
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 via-teal-600 to-violet-600 text-[13px] font-black text-white">≅</span>
-            <span className="hidden text-sm font-bold text-slate-900 xl:inline">KongruLab 2D</span>
+            <span className="hidden text-sm font-bold text-slate-900 xl:inline">Eksplorasi Kekongruenan Segitiga & Segi Empat</span>
           </div>
           {MODULES.map((m) => (
             <button

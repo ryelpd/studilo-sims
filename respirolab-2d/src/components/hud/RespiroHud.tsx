@@ -80,7 +80,7 @@ export const RespiroHud: React.FC = () => {
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500 via-rose-500 to-pink-500">
               <LungsMark />
             </span>
-            <span className="hidden text-sm font-bold text-slate-900 xl:inline">RespiroLab 2D</span>
+            <span className="hidden text-sm font-bold text-slate-900 xl:inline">Simulasi Mekanisme Pernapasan & Kapasitas Paru</span>
           </div>
           {MODULES.map((m) => (
             <button

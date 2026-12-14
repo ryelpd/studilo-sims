@@ -83,7 +83,7 @@ export const MateriHud: React.FC = () => {
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-teal-500 via-cyan-500 to-violet-500">
               <FlaskMark />
             </span>
-            <span className="hidden text-sm font-bold text-slate-900 xl:inline">MateriLab 2D</span>
+            <span className="hidden text-sm font-bold text-slate-900 xl:inline">Simulasi Klasifikasi Unsur, Senyawa & Campuran</span>
           </div>
           {MODULES.map((m) => (
             <button
