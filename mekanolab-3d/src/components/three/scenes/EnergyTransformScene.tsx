@@ -9,7 +9,7 @@ import {
   computePhotosynthesis,
   ENERGY_FORM_COLORS,
 } from '../../../physics/mekanoEngine';
-import { getGranularMaps, getLeafTissueMaps, getProtractorTexture, getSolarPanelTexture } from '../pbr/textures';
+import { getGranularMaps, getProtractorTexture } from '../pbr/textures';
 import {
   BorosilicateVessel,
   BrassMaterial,
@@ -30,6 +30,8 @@ import {
 import { TABLE_TOP_Y } from '../SceneViewport';
 import { EnergyParticleStream } from '../EnergyParticleStream';
 import { LabLabel } from '../LabLabel';
+import { DeskFan, PvModule, SunLamp } from './solarChainParts';
+import { DisplayBase, GasApparatus, GrowLamp, LEAF_W, LeafCrossSection, STOMATA_X, WaterFeed } from './leafModel';
 
 /**
  * Glowing directional electric current pulses gliding flush along an exact 3D cable curve.
@@ -197,11 +199,9 @@ export const EnergyTransformScene: React.FC = () => {
     stepNonce,
   } = useMekano();
 
-  const leafMaps = useMemo(() => getLeafTissueMaps(), []);
   const barkMaps = useMemo(() => getGranularMaps('#8a5a36', 0.28, [2, 3]), []);
   const turfMaps = useMemo(() => getGranularMaps('#4e9a3e', 0.24, [3, 3]), []);
   const protractorTex = useMemo(() => getProtractorTexture(), []);
-  const solarTex = useMemo(() => getSolarPanelTexture(), []);
 
   // True dimpled apple profile (LatheGeometry) for Modul 2B Apel Jatuh
   const appleGeo = useMemo(() => {
@@ -268,6 +268,7 @@ export const EnergyTransformScene: React.FC = () => {
 
   /* ==================== Custom Precision Geometries (2A) ==================== */
 
+
   // 1. Parabolic Spun-Aluminum Reflector Shade (Sun Halogen Lamp)
   const lampShadeGeo = useMemo(() => {
     const pts = [
@@ -308,20 +309,6 @@ export const EnergyTransformScene: React.FC = () => {
   }, []);
   useEffect(() => () => fanBladeGeo.dispose(), [fanBladeGeo]);
 
-  // 3. Bullet-Shaped Vintage Fan Motor Nacelle (LatheGeometry)
-  const fanNacelleGeo = useMemo(() => {
-    const pts = [
-      new THREE.Vector2(0, -0.24),
-      new THREE.Vector2(0.09, -0.22),
-      new THREE.Vector2(0.15, -0.14),
-      new THREE.Vector2(0.165, 0.0),
-      new THREE.Vector2(0.155, 0.12),
-      new THREE.Vector2(0.11, 0.16),
-      new THREE.Vector2(0, 0.16),
-    ];
-    return new THREE.LatheGeometry(pts, 32);
-  }, []);
-  useEffect(() => () => fanNacelleGeo.dispose(), [fanNacelleGeo]);
 
   // 4. Pear-Shaped Edison Glass Bulb Envelope (LatheGeometry)
   const bulbGlassGeo = useMemo(() => {
@@ -733,66 +720,7 @@ export const EnergyTransformScene: React.FC = () => {
 
         {/* ==================== STATION 1: SUMBER ENERGI (x = -2.65) ==================== */}
         <group position={[-2.65, PLINTH_TOP, 0]}>
-          {energySource === 'matahari' && (
-            <group>
-              {/* Stepped weighted cast-iron lamp foot + brass knurled base collar */}
-              <mesh position={[-0.18, 0.045, 0]} castShadow receiveShadow>
-                <cylinderGeometry args={[0.34, 0.4, 0.09, 28]} />
-                <CastIronMaterial color="#27323f" />
-              </mesh>
-              <mesh position={[-0.18, 0.11, 0]} castShadow>
-                <cylinderGeometry args={[0.12, 0.16, 0.05, 22]} />
-                <BrassMaterial />
-              </mesh>
-              {/* Articulated twin-segment chrome gooseneck studio arm + brass knuckle */}
-              <Rod a={[-0.18, 0.12, 0]} b={[-0.4, 0.88, 0]} radius={0.038}>
-                <ChromeMaterial />
-              </Rod>
-              <mesh position={[-0.4, 0.88, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
-                <cylinderGeometry args={[0.072, 0.072, 0.11, 18]} />
-                <BrassMaterial />
-              </mesh>
-              <Rod a={[-0.4, 0.88, 0]} b={[-0.08, 1.48, 0]} radius={0.032}>
-                <ChromeMaterial />
-              </Rod>
-              {/* Parabolic Spun-Aluminum Studio Halogen Reflector aimed directly at Solar Panel */}
-              <group position={[0.12, 1.46, 0]} rotation={[0, 0, -2.02]}>
-                {/* Rear black finned cooling heatsink housing */}
-                <mesh position={[0, -0.36, 0]} castShadow>
-                  <cylinderGeometry args={[0.11, 0.14, 0.2, 20]} />
-                  <CastIronMaterial color="#1f2731" />
-                </mesh>
-                {/* Brushed aluminum parabolic dome */}
-                <mesh geometry={lampShadeGeo} castShadow receiveShadow>
-                  <SteelMaterial color="#cbd5e1" roughness={0.24} />
-                </mesh>
-                {/* Brass rim accent band */}
-                <mesh position={[0, 0.26, 0]} rotation={[Math.PI / 2, 0, 0]}>
-                  <torusGeometry args={[0.42, 0.016, 10, 32]} />
-                  <BrassMaterial />
-                </mesh>
-                {/* Glowing quartz halogen core inside parabolic bowl */}
-                <mesh position={[0, 0.02, 0]}>
-                  <sphereGeometry args={[0.17, 24, 24]} />
-                  <meshStandardMaterial color="#fef08a" emissive="#f59e0b" emissiveIntensity={2.6} roughness={0.12} />
-                </mesh>
-                {/* Soft volumetric warm light cone projecting onto the solar panel */}
-                {chain.compatible && (
-                  <mesh position={[0, 1.05, 0]} renderOrder={GLASS_RENDER_ORDER + 1}>
-                    <cylinderGeometry args={[0.38, 0.88, 1.62, 24, 1, true]} />
-                    <meshBasicMaterial
-                      color="#fde047"
-                      transparent
-                      opacity={0.11}
-                      depthWrite={false}
-                      side={THREE.DoubleSide}
-                      blending={THREE.AdditiveBlending}
-                    />
-                  </mesh>
-                )}
-              </group>
-            </group>
-          )}
+          {energySource === 'matahari' && <SunLamp beam={chain.compatible} />}
 
           {energySource === 'air' && (
             <group>
@@ -957,58 +885,7 @@ export const EnergyTransformScene: React.FC = () => {
         {/* ==================== STATION 2: KONVERTER ENERGI (x = 0) ==================== */}
         <group position={[0, PLINTH_TOP, 0]}>
           {energyConverter === 'panel_surya' && (
-            <group>
-              {/* Twin-Post Steel Bench Gimbal Easel with Brass Locking Knobs */}
-              <RoundedBox args={[1.1, 0.08, 0.72]} radius={0.02} position={[0, 0.04, 0]} castShadow receiveShadow>
-                <CastIronMaterial color="#26313e" />
-              </RoundedBox>
-              {[-0.46, 0.46].map((gx) => (
-                <group key={gx} position={[gx, 0.08, 0]}>
-                  <mesh position={[0, 0.36, 0]} castShadow>
-                    <cylinderGeometry args={[0.036, 0.042, 0.72, 16]} />
-                    <ChromeMaterial />
-                  </mesh>
-                  <mesh position={[gx > 0 ? 0.06 : -0.06, 0.7, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
-                    <cylinderGeometry args={[0.062, 0.062, 0.07, 16]} />
-                    <BrassMaterial />
-                  </mesh>
-                </group>
-              ))}
-              {/* Framed Monocrystalline Photovoltaic Panel angled squarely toward Sun Lamp & Camera */}
-              <group position={[0, 0.78, 0]} rotation={[0.46, -0.22, 0]}>
-                {/* Dark backing substrate + rear junction box */}
-                <RoundedBox args={[1.56, 0.06, 1.12]} radius={0.015} castShadow receiveShadow>
-                  <CastIronMaterial color="#1f2733" />
-                </RoundedBox>
-                <RoundedBox args={[0.32, 0.09, 0.24]} radius={0.015} position={[0, -0.06, -0.15]} castShadow>
-                  <RubberMaterial color="#181c22" />
-                </RoundedBox>
-                {/* 4 Extruded Anodized Aluminum Perimeter Frame Rails */}
-                {[-0.56, 0.56].map((fz) => (
-                  <mesh key={`fz-${fz}`} position={[0, 0.02, fz]} castShadow>
-                    <boxGeometry args={[1.62, 0.09, 0.05]} />
-                    <SteelMaterial color="#cbd5e1" roughness={0.28} />
-                  </mesh>
-                ))}
-                {[-0.785, 0.785].map((fx) => (
-                  <mesh key={`fx-${fx}`} position={[fx, 0.02, 0]} castShadow>
-                    <boxGeometry args={[0.05, 0.09, 1.17]} />
-                    <SteelMaterial color="#cbd5e1" roughness={0.28} />
-                  </mesh>
-                ))}
-                {/* High-detail Octagonal Monocrystalline Silicon Wafer Grid + Tempered Glass Clearcoat */}
-                <mesh position={[0, 0.036, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-                  <planeGeometry args={[1.52, 1.07]} />
-                  <meshPhysicalMaterial
-                    map={solarTex}
-                    roughness={0.1}
-                    metalness={0.35}
-                    clearcoat={1}
-                    clearcoatRoughness={0.04}
-                  />
-                </mesh>
-              </group>
-            </group>
+            <PvModule watts={Math.round(chain.inputPowerW * 0.24)} active={chain.compatible && energySource === 'matahari'} />
           )}
 
           {energyConverter === 'turbin_generator' && (
@@ -1205,111 +1082,9 @@ export const EnergyTransformScene: React.FC = () => {
           )}
 
           {energyOutput === 'kipas' && (
-            <group>
-              {/* Authentic Tabletop Laboratory Electric Fan */}
-              {/* Stepped weighted cast-iron base with speed buttons */}
-              <mesh position={[0, 0.045, 0]} castShadow receiveShadow>
-                <cylinderGeometry args={[0.36, 0.44, 0.09, 32]} />
-                <CastIronMaterial color="#242e3a" />
-              </mesh>
-              <mesh position={[0, 0.11, 0]} castShadow>
-                <cylinderGeometry args={[0.24, 0.32, 0.06, 28]} />
-                <CastIronMaterial color="#2c3846" />
-              </mesh>
-              {/* Speed control buttons on base front */}
-              {[-0.09, 0, 0.09].map((bx, i) => (
-                <mesh key={bx} position={[bx, 0.11, 0.29]} rotation={[0.4, 0, 0]} castShadow>
-                  <boxGeometry args={[0.05, 0.035, 0.06]} />
-                  <PaintMaterial color={i === 0 ? '#dc2626' : '#e2e8f0'} roughness={0.25} />
-                </mesh>
-              ))}
-
-              {/* Chrome stand neck & brass pivot knuckle */}
-              <mesh position={[0, 0.48, -0.06]} castShadow>
-                <cylinderGeometry args={[0.048, 0.06, 0.72, 18]} />
-                <ChromeMaterial />
-              </mesh>
-              <mesh position={[0, 0.84, -0.06]} rotation={[0, 0, Math.PI / 2]} castShadow>
-                <cylinderGeometry args={[0.065, 0.065, 0.12, 16]} />
-                <BrassMaterial />
-              </mesh>
-
-              {/* Fan Head Assembly: Bullet Motor Nacelle + 4 Swept Blades + Full 3D Chrome Wire Guard */}
-              <group position={[0, 0.96, 0]}>
-                {/* Bullet-shaped enamelled motor housing */}
-                <mesh position={[0, 0, -0.14]} rotation={[Math.PI / 2, 0, 0]} geometry={fanNacelleGeo} castShadow receiveShadow>
-                  <PaintMaterial color="#1d4ed8" roughness={0.26} metalness={0.35} />
-                </mesh>
-                {/* Chrome shaft collar */}
-                <mesh position={[0, 0, 0.05]} rotation={[Math.PI / 2, 0, 0]}>
-                  <cylinderGeometry args={[0.04, 0.04, 0.14, 14]} />
-                  <ChromeMaterial />
-                </mesh>
-
-                {/* Spinning Hub + 4 Sculpted Aerodynamic Pitched Paddle Blades */}
-                <group ref={fanRef} position={[0, 0, 0.13]}>
-                  <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
-                    <cylinderGeometry args={[0.085, 0.105, 0.11, 20]} />
-                    <ChromeMaterial />
-                  </mesh>
-                  <mesh position={[0, 0, 0.06]}>
-                    <sphereGeometry args={[0.082, 18, 14]} />
-                    <BrassMaterial />
-                  </mesh>
-                  {[0, 1, 2, 3].map((b) => (
-                    <group key={b} rotation={[0, 0, (b * Math.PI) / 2]}>
-                      <mesh geometry={fanBladeGeo} rotation={[0, 0.42, 0]} castShadow>
-                        <PaintMaterial color="#0ea5e9" roughness={0.22} metalness={0.28} />
-                      </mesh>
-                    </group>
-                  ))}
-                </group>
-
-                {/* Full 3D Chrome Protective Wire Safety Cage */}
-                {/* Concentric front & rear perimeter rings */}
-                <mesh position={[0, 0, 0.22]} castShadow>
-                  <torusGeometry args={[0.5, 0.015, 10, 40]} />
-                  <ChromeMaterial />
-                </mesh>
-                <mesh position={[0, 0, 0.25]}>
-                  <torusGeometry args={[0.32, 0.01, 8, 32]} />
-                  <ChromeMaterial />
-                </mesh>
-                <mesh position={[0, 0, 0.04]}>
-                  <torusGeometry args={[0.48, 0.014, 10, 40]} />
-                  <ChromeMaterial />
-                </mesh>
-                {/* 8 radial safety guard spokes + front brass medallion badge */}
-                {Array.from({ length: 8 }).map((_, idx) => {
-                  const ang = (idx * Math.PI * 2) / 8;
-                  const rx = Math.cos(ang) * 0.5;
-                  const ry = Math.sin(ang) * 0.5;
-                  return (
-                    <group key={idx}>
-                      <Rod a={[0, 0, 0.27]} b={[rx, ry, 0.22]} radius={0.008} castShadow={false}>
-                        <ChromeMaterial />
-                      </Rod>
-                      <Rod a={[rx, ry, 0.22]} b={[rx * 0.96, ry * 0.96, 0.04]} radius={0.008} castShadow={false}>
-                        <ChromeMaterial />
-                      </Rod>
-                    </group>
-                  );
-                })}
-                <mesh position={[0, 0, 0.275]} rotation={[Math.PI / 2, 0, 0]} castShadow>
-                  <cylinderGeometry args={[0.095, 0.095, 0.025, 22]} />
-                  <BrassMaterial />
-                </mesh>
-                {/* Proper swirling aerodynamic airflow streamlines blowing forward out of the fan cage */}
-                <FanWindStream
-                  visible={chain.compatible}
-                  isPlaying={isPlaying}
-                  simSpeed={simSpeed}
-                  length={1.38}
-                  radius={0.38}
-                  color="#7dd3fc"
-                />
-              </group>
-            </group>
+            <DeskFan fanRef={fanRef} spinning={chain.compatible && isPlaying}>
+              <FanWindStream visible={chain.compatible} isPlaying={isPlaying} simSpeed={simSpeed} length={1.38} radius={0.38} color="#7dd3fc" />
+            </DeskFan>
           )}
 
           {energyOutput === 'speaker' && (
@@ -1721,37 +1496,16 @@ export const EnergyTransformScene: React.FC = () => {
 
   return (
     <group position={[-0.25, 0, 0]}>
+      <DisplayBase tableY={TABLE_TOP_Y} />
       <group position={[0, TABLE_TOP_Y, 0]}>
-        <RoundedBox args={[4.8, 0.16, 2.5]} radius={0.03} position={[0, 0.08, 0]} castShadow receiveShadow>
-          <CastIronMaterial />
-        </RoundedBox>
-        {[-1.5, 1.5].map((sx) => (
-          <group key={sx} position={[sx, 0.16, 0]}>
-            <mesh position={[0, 0.38, 0]} castShadow>
-              <cylinderGeometry args={[0.08, 0.11, 0.76, 16]} />
-              <BrassMaterial />
-            </mesh>
-          </group>
-        ))}
-        <RetortStand position={[0, 0, -1.15]} height={4.35} baseW={1.1} baseD={0.8} />
-        <Rod a={[0, 4.35, -1.15]} b={[0, 4.25, 0]} radius={0.04}>
+        <RetortStand position={[0, 0, -1.75]} height={4.35} baseW={1.1} baseD={0.8} />
+        <Rod a={[0, 4.35, -1.75]} b={[0, 4.25, 0]} radius={0.04}>
           <ChromeMaterial />
         </Rod>
       </group>
 
       <group position={[0, 2.05, 0]}>
-        <mesh position={[0, 0.12, 0]} geometry={lampShadeGeo} rotation={[Math.PI, 0, 0]} scale={[1.15, 0.9, 1.15]} castShadow>
-          <SteelMaterial />
-        </mesh>
-        <mesh position={[0, -0.04, 0]}>
-          <sphereGeometry args={[0.26, 24, 24]} />
-          <meshStandardMaterial
-            color={photo.isDark ? '#475569' : '#fef08a'}
-            emissive={photo.isDark ? '#000000' : '#f59e0b'}
-            emissiveIntensity={photo.isDark ? 0 : 0.6 + (lightPct / 100) * 1.8}
-            roughness={0.18}
-          />
-        </mesh>
+        <GrowLamp light={lightPct} isDark={photo.isDark} shadeGeo={lampShadeGeo} />
         <LabLabel
           position={[1.45, 0.05, 0]}
           text={photo.isDark ? 'Gelap (0% Cahaya)' : `Cahaya Matahari (${lightPct}%)`}
@@ -1761,43 +1515,15 @@ export const EnergyTransformScene: React.FC = () => {
       </group>
 
       <group position={[0, STAGE_TOP + 0.65, 0]}>
-        <RoundedBox position={[0, 0.62, 0]} args={[4.4, 0.14, 2.2]} radius={0.03} renderOrder={GLASS_RENDER_ORDER}>
-          <Glass opacity={0.18} tint="#bbf7d0" edge={0.55} />
+        {/* Clear acrylic cradle the section rests in */}
+        <RoundedBox position={[0, -0.57, 0]} args={[4.4, 0.06, 2.18]} radius={0.02} renderOrder={GLASS_RENDER_ORDER}>
+          <Glass opacity={0.16} tint="#e2e8f0" edge={0.6} />
         </RoundedBox>
-        <RoundedBox position={[0, 0, 0]} args={[4.3, 1.06, 2.08]} radius={0.05} castShadow receiveShadow>
-          <meshStandardMaterial map={leafMaps.map} normalMap={leafMaps.normalMap} roughnessMap={leafMaps.roughnessMap} roughness={0.65} />
-        </RoundedBox>
-        <RoundedBox position={[0, -0.56, 0]} args={[4.36, 0.1, 2.14]} radius={0.025} castShadow>
-          <PaintMaterial color="#15803d" roughness={0.55} />
-        </RoundedBox>
-        {[-1.2, 0, 1.2].map((cx) => (
-          <group key={cx} position={[cx, 0.04, 0.94]}>
-            <mesh castShadow>
-              <capsuleGeometry args={[0.25, 0.48, 10, 18]} />
-              <PaintMaterial
-                color="#16a34a"
-                emissive={photo.isDark ? '#000000' : '#22c55e'}
-                emissiveIntensity={photo.isDark ? 0 : (photo.ratePct / 100) * 0.55}
-                roughness={0.3}
-              />
-            </mesh>
-            {[-0.12, 0, 0.12].map((gy) => (
-              <mesh key={gy} position={[0, gy, 0.18]} rotation={[Math.PI / 2, 0, 0]}>
-                <cylinderGeometry args={[0.09, 0.09, 0.04, 14]} />
-                <PaintMaterial color="#4ade80" />
-              </mesh>
-            ))}
-          </group>
-        ))}
-        <mesh position={[-2.45, -0.2, 0.35]} rotation={[0, 0, Math.PI / 2]} castShadow>
-          <cylinderGeometry args={[0.14, 0.16, 1.1, 18]} />
-          <PaintMaterial color="#0284c7" roughness={0.3} />
-        </mesh>
-        <mesh position={[1.15, -0.62, 0.35]} rotation={[Math.PI / 2, 0, 0]} castShadow>
-          <torusGeometry args={[0.22, 0.065, 12, 24]} />
-          <PaintMaterial color="#166534" roughness={0.45} />
-        </mesh>
+        <LeafCrossSection rate={photo.ratePct} water={waterPct} light={lightPct} isDark={photo.isDark} />
       </group>
+
+      <WaterFeed water={waterPct} tableY={TABLE_TOP_Y} leafY={STAGE_TOP + 0.65} leafLeftX={-LEAF_W / 2} />
+      <GasApparatus co2={co2Pct} rate={photo.ratePct} isDark={photo.isDark} tableY={TABLE_TOP_Y} co2X={STOMATA_X[0]} o2X={2.05} />
 
       <EnergyParticleStream
         points={[[0, 1.55, 0.2], [0, 0.65, 0.6], [0, STAGE_TOP + 0.72, 0.95]]}
