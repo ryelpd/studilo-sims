@@ -1,0 +1,13 @@
+{
+ "aspect": "16:9",
+ "size": "2K",
+ "outWidth": 1400,
+ "base": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Wide side CROSS-SECTION diagram of a fertile farm field: the top 35 percent of the picture is a pale sky with soft white clouds and a row of lush healthy bright-green corn and vegetable plants growing on the ground surface; the lower 65 percent is a clean rectangular cut-away of the soil seen from the side, showing a rich dark-brown crumbly topsoil layer full of humus and fine plant roots, a medium-brown subsoil layer below with a few small rounded stones, and white root hairs spreading down from the plants. The soil areas have plenty of plain open space (no animals, no worms, no insects). Clean readable composition, straight front view, everything fills the frame edge to edge. NO text, NO labels, NO arrows, NO desk, NO table, NO people.",
+ "layers": [
+  {
+   "id": "masam",
+   "plate": true,
+   "prompt": "Change ONLY the condition so this becomes ACIDIC damaged soil: the sky becomes overcast grey with dark grey clouds and slanted grey acid-rain streaks; the corn and vegetable plants become stunted, yellowing with brown dry leaf tips and drooping; the topsoil becomes paler greyish-brown and compacted with fewer roots; keep the soil layers, stones and everything else in the same place. No animals, no worms."
+  }
+ ]
+}

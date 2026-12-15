@@ -1,0 +1,77 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  4
+ ],
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 384,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. A neat 4 by 4 grid of separate glossy 3D-looking spheres used as atoms in a molecular model kit, one sphere centred in each cell, all spheres exactly the SAME size, each with a soft white specular highlight at the upper left and gentle shading, dark-navy outline. The background of the whole image is perfectly flat solid pure magenta #FF00FF (no shadows, no gradients, no grid lines). NO text, NO letters, NO numbers.",
+ "items": [
+  {
+   "id": "H",
+   "desc": "white sphere (hydrogen)"
+  },
+  {
+   "id": "O",
+   "desc": "bright red sphere (oxygen)"
+  },
+  {
+   "id": "Cl",
+   "desc": "bright green sphere (chlorine)"
+  },
+  {
+   "id": "Mg",
+   "desc": "light silver-grey sphere (magnesium)"
+  },
+  {
+   "id": "C",
+   "desc": "dark charcoal black sphere (carbon)"
+  },
+  {
+   "id": "N",
+   "desc": "medium blue sphere (nitrogen)"
+  },
+  {
+   "id": "Na",
+   "desc": "violet purple sphere (sodium)"
+  },
+  {
+   "id": "Ca",
+   "desc": "pale olive green sphere (calcium)"
+  },
+  {
+   "id": "K",
+   "desc": "deep magenta-purple sphere, clearly darker than pure magenta, with a strong dark outline (potassium)"
+  },
+  {
+   "id": "Pb",
+   "desc": "dark slate grey-blue sphere (lead)"
+  },
+  {
+   "id": "I",
+   "desc": "dark indigo violet sphere (iodine)"
+  },
+  {
+   "id": "Mn",
+   "desc": "steel grey-lavender sphere (manganese)"
+  },
+  {
+   "id": "S",
+   "desc": "yellow sphere (sulfur)"
+  },
+  {
+   "id": "Fe",
+   "desc": "rusty orange-brown sphere (iron)"
+  },
+  {
+   "id": "Cu",
+   "desc": "copper orange sphere (copper)"
+  },
+  {
+   "id": "Al",
+   "desc": "pale pink-grey sphere (aluminium)"
+  }
+ ]
+}

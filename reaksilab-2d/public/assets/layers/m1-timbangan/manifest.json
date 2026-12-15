@@ -1,0 +1,26 @@
+{
+ "set": "m1-timbangan",
+ "sheet": true,
+ "items": {
+  "tiang": {
+   "file": "tiang.webp",
+   "w": 377,
+   "h": 640
+  },
+  "lengan": {
+   "file": "lengan.webp",
+   "w": 640,
+   "h": 331
+  },
+  "piring": {
+   "file": "piring.webp",
+   "w": 461,
+   "h": 640
+  },
+  "lensa": {
+   "file": "lensa.webp",
+   "w": 616,
+   "h": 640
+  }
+ }
+}

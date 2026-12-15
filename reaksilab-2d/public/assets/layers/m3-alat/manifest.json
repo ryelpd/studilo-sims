@@ -1,0 +1,66 @@
+{
+ "set": "m3-alat",
+ "sheet": true,
+ "items": {
+  "dolomit": {
+   "file": "dolomit.webp",
+   "w": 367,
+   "h": 417
+  },
+  "antasida": {
+   "file": "antasida.webp",
+   "w": 463,
+   "h": 325
+  },
+  "pasta_gigi": {
+   "file": "pasta_gigi.webp",
+   "w": 484,
+   "h": 332
+  },
+  "naoh": {
+   "file": "naoh.webp",
+   "w": 426,
+   "h": 244
+  },
+  "nh4no3": {
+   "file": "nh4no3.webp",
+   "w": 426,
+   "h": 252
+  },
+  "urea": {
+   "file": "urea.webp",
+   "w": 426,
+   "h": 249
+  },
+  "elektroda": {
+   "file": "elektroda.webp",
+   "w": 84,
+   "h": 488
+  },
+  "cacing": {
+   "file": "cacing.webp",
+   "w": 446,
+   "h": 269
+  },
+  "tablet": {
+   "file": "tablet.webp",
+   "w": 289,
+   "h": 227
+  },
+  "pelet": {
+   "file": "pelet.webp",
+   "w": 286,
+   "h": 220
+  },
+  "tangan_panas": {
+   "file": "tangan_panas.webp",
+   "w": 412,
+   "h": 421
+  },
+  "tangan_dingin": {
+   "file": "tangan_dingin.webp",
+   "w": 412,
+   "h": 348
+  }
+ }
+}

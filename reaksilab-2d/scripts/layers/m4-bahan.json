@@ -1,0 +1,19 @@
+{
+ "sheet": true,
+ "grid": [3, 3],
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 512,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. A neat 3 by 3 grid of separate isolated laboratory objects and chemical samples, one object centred in each cell with generous empty space around it, nothing touching the cell borders, each object upright in straight front view (very slightly from above for the solid samples), all drawn at a consistent scale feeling. NO text, NO numbers, NO labels, NO desk, NO table, NO hands.",
+ "items": [
+  {"id": "marmer_bongkahan", "desc": "ONE single big rough chunk of white-grey marble stone (calcium carbonate) with soft grey veins, one solid lump"},
+  {"id": "marmer_kepingan", "desc": "a small tight cluster of about seven medium white-grey marble chips with soft grey veins, the chips touching each other in one small heap"},
+  {"id": "marmer_serbuk", "desc": "a small cone-shaped heap of very fine white-grey marble powder with a soft grainy texture"},
+  {"id": "botol_hcl", "desc": "a clear glass laboratory reagent bottle with a glass stopper, filled two thirds with colourless water-clear liquid, a big blank plain white label on the front"},
+  {"id": "mno2", "desc": "a small cone-shaped heap of fine dark charcoal-black manganese dioxide powder"},
+  {"id": "ki", "desc": "a small heap of tiny white crystals of potassium iodide, slightly glittering"},
+  {"id": "hotplate", "desc": "a compact white laboratory digital hot plate seen from the front: a flat square grey metal heating plate on top of a white box body, with one blank dark rectangular display window and one round control knob on the front panel"},
+  {"id": "sumbat", "desc": "a dark charcoal-grey rubber stopper (bung) for a flask, tapered, with one short straight clear glass tube pushed vertically through its centre and sticking out above it"},
+  {"id": "vial", "desc": "a small empty open clear glass vial (short tiny cylindrical glass tube with a rounded bottom), upright"}
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "set": "m1-pop",
+ "sheet": true,
+ "items": {
+  "lidi_bara": {
+   "file": "lidi_bara.webp",
+   "w": 54,
+   "h": 512
+  },
+  "api_lidi": {
+   "file": "api_lidi.webp",
+   "w": 216,
+   "h": 337
+  },
+  "ledakan": {
+   "file": "ledakan.webp",
+   "w": 512,
+   "h": 506
+  },
+  "asap": {
+   "file": "asap.webp",
+   "w": 256,
+   "h": 512
+  },
+  "gelembung_pop": {
+   "file": "gelembung_pop.webp",
+   "w": 512,
+   "h": 428
+  },
+  "lidi_padam": {
+   "file": "lidi_padam.webp",
+   "w": 53,
+   "h": 512
+  }
+ }
+}

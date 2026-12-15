@@ -1,0 +1,16 @@
+{
+ "sheet": true,
+ "grid": [3, 2],
+ "aspect": "3:2",
+ "size": "2K",
+ "outWidth": 640,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Six separate isolated laboratory objects in a 3 by 2 grid, one object centred in each cell with generous empty space around it, straight front view. NO text, NO letters, NO numbers, NO labels, NO desk, NO table, NO hands, NO people. Absolutely no purple, no pink, no magenta anywhere.",
+ "items": [
+  { "id": "rak_strip", "desc": "a wide low wooden drying stand for test strips: a long flat rectangular light-wood base plank, one thin vertical wooden post at each end, and one long straight horizontal wooden crossbar joining the tops of the posts; the space under the crossbar is completely open and empty (nothing hanging)" },
+  { "id": "klip", "desc": "one small shiny silver-grey metal binder clip seen from the front, its two folded wire handles pointing up, the black-steel jaw at the bottom" },
+  { "id": "penjepit", "desc": "a small laboratory clip stand: a heavy round dark-grey metal base disc, one thin straight vertical silver rod rising from it, and a small silver crocodile clip at the very top of the rod pointing sideways" },
+  { "id": "nampan", "desc": "an empty shallow oval woven bamboo tray basket seen from slightly above, warm natural tan colour, completely empty" },
+  { "id": "tisu", "desc": "a small white box of facial tissues with a sky-blue band and one white tissue sticking out of the top slot" },
+  { "id": "kotak_sarung", "desc": "a small open white cardboard box of disposable light-blue nitrile lab gloves with one glove cuff sticking out" }
+ ]
+}

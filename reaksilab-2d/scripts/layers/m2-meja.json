@@ -1,0 +1,16 @@
+{
+ "sheet": true,
+ "grid": [3, 2],
+ "aspect": "3:2",
+ "size": "2K",
+ "outWidth": 680,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Six separate isolated school-laboratory objects in a 3 by 2 grid, one object centred in each cell with generous empty space around it, straight front view, no perspective tilt. NO text, NO letters, NO numbers, NO labels, NO symbols, NO desk, NO table, NO hands, NO people. Absolutely no purple, no pink, no magenta anywhere.",
+ "items": [
+  { "id": "papan_tulis", "desc": "a wide landscape wall-mounted classroom whiteboard, about 16 by 9 proportion, thin silver aluminium frame with small grey corner caps and a narrow aluminium marker tray along the bottom holding two small markers (one blue, one red); the writing surface is completely blank plain clean white, perfectly flat, no writing, no reflections" },
+  { "id": "poster_k3", "desc": "a wide landscape laboratory safety notice board, about 16 by 10 proportion: a thick border of diagonal yellow and black hazard stripes around a large completely blank plain white rectangular centre panel, a small silver screw at each corner; the white centre is totally empty" },
+  { "id": "tv", "desc": "a large wide flat-screen television monitor, exactly 16 by 9 proportion, thin dark charcoal-grey bezel of even width all round, a tiny green power light at the bottom right of the bezel, NO stand and NO legs; the screen is one flat uniform plain pale blue-grey colour, completely blank, no picture, no reflections" },
+  { "id": "toples_masam", "desc": "a squat clear glass sample jar with a white screw lid, filled two thirds with pale yellowish-grey dry crumbly acidic soil with a few small stones, blank cream paper label area left empty" },
+  { "id": "toples_subur", "desc": "a squat clear glass sample jar with a white screw lid, filled two thirds with rich dark-brown moist fertile soil with a tiny green sprout and a few root bits, blank cream paper label area left empty" },
+  { "id": "botol_sungai", "desc": "a squat clear glass sample jar with a white screw lid, filled two thirds with murky cloudy grey-green polluted river water with a little dark sediment at the bottom and a few small bubbles, blank cream paper label area left empty" }
+ ]
+}

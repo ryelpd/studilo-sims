@@ -1,0 +1,45 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  2
+ ],
+ "aspect": "16:9",
+ "size": "2K",
+ "outWidth": 420,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. A neat 4 by 2 grid of separate isolated small organisms and plants for a soil and river ecology diagram, each drawn in side view. Each object upright in straight front view, all drawn at a consistent scale feeling, one object centred in each cell with generous empty space around it, nothing touching the cell borders. The background of the whole image is perfectly flat solid pure magenta #FF00FF (no shadows, no gradients, no grid lines). NO text, NO numbers, NO letters, NO labels, NO desk, NO table, NO hands.",
+ "items": [
+  {
+   "id": "cacing_sehat",
+   "desc": "a lively healthy earthworm in a wavy S-shaped curve, warm reddish-brown and orange-brown body with clear segment rings and a lighter saddle band, clearly NOT pink and NOT magenta"
+  },
+  {
+   "id": "cacing_lemas",
+   "desc": "a weak sick earthworm lying limp and curled up, pale greyish-beige body with faint segment rings"
+  },
+  {
+   "id": "bakteri",
+   "desc": "a cluster of friendly soil microbes as seen in a microscope: several green rod-shaped bacteria and teal round cocci bacteria with tiny flagella"
+  },
+  {
+   "id": "bakteri_mati",
+   "desc": "a cluster of shrivelled inactive microbes: grey wrinkled rod and round bacteria, broken and deflated"
+  },
+  {
+   "id": "ikan_sehat",
+   "desc": "a healthy small freshwater fish (tilapia) swimming to the right, silver-blue body with soft green-grey fins and a bright eye"
+  },
+  {
+   "id": "ikan_mati",
+   "desc": "a dead small freshwater fish floating belly-up, pale greyish body, a cross-shaped dead eye, drooping fins"
+  },
+  {
+   "id": "tanaman_sehat",
+   "desc": "a healthy young corn seedling with lush bright green leaves standing upright, with its white roots visible below"
+  },
+  {
+   "id": "tanaman_layu",
+   "desc": "a sick young corn seedling with yellowing, brown-tipped, drooping leaves and short weak roots visible below"
+  }
+ ]
+}

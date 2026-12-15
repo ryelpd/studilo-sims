@@ -1,0 +1,77 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  4
+ ],
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 512,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. A neat 4 by 4 grid of separate isolated laboratory objects, one object centred in each cell with generous empty space around it, nothing touching the cell borders, each object upright in straight front view, all drawn at a consistent scale feeling. The background of the whole image is perfectly flat solid pure magenta #FF00FF (no shadows, no gradients, no grid lines). NO text, NO numbers, NO labels, NO desk, NO table, NO hands.",
+ "items": [
+  {
+   "id": "ph_meter",
+   "desc": "a handheld digital pH meter pen with a blank light-grey LCD window and a long glass probe tip pointing down"
+  },
+  {
+   "id": "termometer",
+   "desc": "a long thin vertical glass laboratory thermometer with a red liquid column and a bulb at the bottom, fine tick marks, no numbers"
+  },
+  {
+   "id": "pipet",
+   "desc": "a glass dropper pipette with a red rubber bulb on top, pointing down"
+  },
+  {
+   "id": "lumpang",
+   "desc": "a white porcelain mortar bowl with a pestle resting inside it"
+  },
+  {
+   "id": "bunsen",
+   "desc": "a Bunsen burner with a metal barrel and round base, unlit, with a short rubber hose"
+  },
+  {
+   "id": "stopwatch",
+   "desc": "a silver analog laboratory stopwatch with a blank white dial and a top button"
+  },
+  {
+   "id": "spatula",
+   "desc": "a stainless steel laboratory spatula lying diagonally"
+  },
+  {
+   "id": "botol",
+   "desc": "a brown glass reagent bottle with a glass stopper and a blank white label"
+  },
+  {
+   "id": "lakmus_merah",
+   "desc": "a single thin vertical strip of pink-red litmus paper"
+  },
+  {
+   "id": "lakmus_biru",
+   "desc": "a single thin vertical strip of blue litmus paper"
+  },
+  {
+   "id": "strip_universal",
+   "desc": "a single thin vertical universal indicator test strip, white plastic stick with a small pale yellow-orange pad near the bottom"
+  },
+  {
+   "id": "statif",
+   "desc": "a tall laboratory retort stand with heavy rectangular base, vertical steel rod and one burette clamp near the top"
+  },
+  {
+   "id": "spuit",
+   "desc": "a large horizontal glass gas syringe with a plunger pushed fully in, fine tick marks, no numbers"
+  },
+  {
+   "id": "rak",
+   "desc": "a white plastic test tube rack with 4 empty holes"
+  },
+  {
+   "id": "kaca_arloji",
+   "desc": "a shallow round glass watch glass dish seen slightly from above"
+  },
+  {
+   "id": "pengaduk",
+   "desc": "a thin glass stirring rod lying diagonally"
+  }
+ ]
+}

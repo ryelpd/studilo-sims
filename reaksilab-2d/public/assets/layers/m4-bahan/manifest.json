@@ -1,0 +1,51 @@
+{
+ "set": "m4-bahan",
+ "sheet": true,
+ "items": {
+  "marmer_bongkahan": {
+   "file": "marmer_bongkahan.webp",
+   "w": 436,
+   "h": 375
+  },
+  "marmer_kepingan": {
+   "file": "marmer_kepingan.webp",
+   "w": 465,
+   "h": 306
+  },
+  "marmer_serbuk": {
+   "file": "marmer_serbuk.webp",
+   "w": 482,
+   "h": 265
+  },
+  "botol_hcl": {
+   "file": "botol_hcl.webp",
+   "w": 255,
+   "h": 512
+  },
+  "mno2": {
+   "file": "mno2.webp",
+   "w": 475,
+   "h": 265
+  },
+  "ki": {
+   "file": "ki.webp",
+   "w": 434,
+   "h": 238
+  },
+  "hotplate": {
+   "file": "hotplate.webp",
+   "w": 508,
+   "h": 408
+  },
+  "sumbat": {
+   "file": "sumbat.webp",
+   "w": 252,
+   "h": 463
+  },
+  "vial": {
+   "file": "vial.webp",
+   "w": 175,
+   "h": 392
+  }
+ }
+}

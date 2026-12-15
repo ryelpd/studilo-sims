@@ -1,0 +1,36 @@
+{
+ "set": "m2-meja",
+ "sheet": true,
+ "items": {
+  "papan_tulis": {
+   "file": "papan_tulis.webp",
+   "w": 679,
+   "h": 472
+  },
+  "poster_k3": {
+   "file": "poster_k3.webp",
+   "w": 680,
+   "h": 461
+  },
+  "tv": {
+   "file": "tv.webp",
+   "w": 678,
+   "h": 416
+  },
+  "toples_masam": {
+   "file": "toples_masam.webp",
+   "w": 368,
+   "h": 556
+  },
+  "toples_subur": {
+   "file": "toples_subur.webp",
+   "w": 368,
+   "h": 556
+  },
+  "botol_sungai": {
+   "file": "botol_sungai.webp",
+   "w": 368,
+   "h": 557
+  }
+ }
+}

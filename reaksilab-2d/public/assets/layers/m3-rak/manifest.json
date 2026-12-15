@@ -1,0 +1,36 @@
+{
+ "set": "m3-rak",
+ "sheet": true,
+ "items": {
+  "botol_semprot": {
+   "file": "botol_semprot.webp",
+   "w": 267,
+   "h": 520
+  },
+  "botol_reagen": {
+   "file": "botol_reagen.webp",
+   "w": 230,
+   "h": 520
+  },
+  "botol_tetes": {
+   "file": "botol_tetes.webp",
+   "w": 188,
+   "h": 520
+  },
+  "toples": {
+   "file": "toples.webp",
+   "w": 360,
+   "h": 514
+  },
+  "karung": {
+   "file": "karung.webp",
+   "w": 371,
+   "h": 520
+  },
+  "papan_klip": {
+   "file": "papan_klip.webp",
+   "w": 360,
+   "h": 520
+  }
+ }
+}

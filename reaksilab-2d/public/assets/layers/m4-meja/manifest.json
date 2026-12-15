@@ -1,0 +1,21 @@
+{
+ "set": "m4-meja",
+ "sheet": true,
+ "items": {
+  "statif_klem": {
+   "file": "statif_klem.webp",
+   "w": 381,
+   "h": 640
+  },
+  "botol_semprot": {
+   "file": "botol_semprot.webp",
+   "w": 315,
+   "h": 640
+  },
+  "kacamata": {
+   "file": "kacamata.webp",
+   "w": 640,
+   "h": 330
+  }
+ }
+}

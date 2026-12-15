@@ -1,0 +1,37 @@
+{
+ "sheet": true,
+ "grid": [
+  3,
+  2
+ ],
+ "aspect": "3:2",
+ "size": "2K",
+ "outWidth": 640,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Six small square vignette illustrations about acid-base neutralisation in daily life, arranged as before/after pairs. Each vignette is a self-contained little scene painted inside its own rounded-square panel with a dark-navy outline and its own soft background colour; panels never touch each other. No people's faces in close-up, non-graphic, friendly. NO text, NO letters, NO numbers, NO desk, NO table, NO furniture.",
+ "items": [
+  {
+   "id": "tanah_masam",
+   "desc": "a cross-section of ACIDIC poor farm soil: pale greyish-yellow cracked dry soil layer, a small wilted yellowing corn seedling with drooping leaves on top, a few grey acid raindrops falling from a grey cloud, no earthworms, dull muted colours, background soft grey-beige"
+  },
+  {
+   "id": "tanah_subur",
+   "desc": "the SAME soil cross-section after liming: rich dark-brown crumbly moist soil with a few small white lime granules mixed in, a healthy green upright corn seedling with fresh leaves, small round root hairs, two curved warm orange-brown earthworm tunnels (empty tunnels, no worms), bright sunny sky-blue background"
+  },
+  {
+   "id": "lambung_asam",
+   "desc": "a simple friendly cartoon human STOMACH organ (orange-coral, clearly NOT pink or magenta) shown alone, inside it a sloshing bright yellow-orange liquid that is too high, small jagged red-orange zigzag pain marks around it and a few sharp little flame shapes rising up the oesophagus tube, background pale warm cream"
+  },
+  {
+   "id": "lambung_netral",
+   "desc": "the SAME cartoon STOMACH organ (orange-coral, clearly NOT pink or magenta) now calm and relaxed with a gentle green liquid at a normal low level, two small round white chewable antacid tablets dissolving with tiny bubbles, soft green check-mark-free glow, background pale mint green"
+  },
+  {
+   "id": "gigi_asam",
+   "desc": "a big cartoon MOLAR TOOTH with a yellowish stained crown, small sticky brown food crumbs and sugar crystals on top, tiny round grey-green bacteria blobs around them, a small dark brown cavity hole starting on the side, background pale yellow"
+  },
+  {
+   "id": "gigi_sehat",
+   "desc": "the SAME cartoon MOLAR TOOTH now shiny bright white and clean, covered by a thin layer of white-and-mint-green toothpaste foam bubbles, a small sparkle star, no cavity, background light sky-blue"
+  }
+ ]
+}

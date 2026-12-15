@@ -1,0 +1,10 @@
+{
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 900,
+ "base": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. ONE half of a red apple lying on its back with its freshly cut flat face turned toward the viewer, filling about 70 percent of the picture width, centred: fresh juicy pale cream-white flesh, a star-shaped core with five dark brown seeds, a thin bright red skin rim and a short brown stem. Plain pure white background. NO plate, NO knife, NO text, NO desk, NO table, NO hands.",
+ "layers": [
+  { "id": "segar", "prompt": "Keep ONLY the apple half exactly as it is (fresh pale cream-white flesh, core, seeds, red skin, stem), exactly where it is.", "register": "silhouette" },
+  { "id": "coklat", "prompt": "Keep ONLY the apple half exactly where it is with the same outline, skin, stem and seeds, but the cut flesh face has turned oxidised: an uneven rusty golden-brown to dark caramel-brown browning all over the cut surface, darker near the edges, like an apple left in the air for an hour.", "register": "silhouette" }
+ ]
+}

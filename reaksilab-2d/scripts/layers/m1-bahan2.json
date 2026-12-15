@@ -1,0 +1,12 @@
+{
+ "sheet": true,
+ "grid": [2, 1],
+ "aspect": "16:9",
+ "size": "2K",
+ "outWidth": 512,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Two separate isolated laboratory objects side by side, one object centred in each half with generous empty space around it, upright in straight front view. NO text, NO numbers, NO labels, NO desk, NO table, NO hands.",
+ "items": [
+  { "id": "kaki_tiga", "desc": "a black metal laboratory tripod stand with three straight legs seen from the front, with a flat square wire gauze sheet lying on top drawn as a thin solid DARK CHARCOAL-GREY slab seen almost edge-on with a white ceramic centre stripe (no see-through holes, no purple, no pink)" },
+  { "id": "uap", "desc": "a soft wispy steam plume rising upward in gentle curls, coloured pale icy blue-grey and white with light grey outlines (absolutely no purple, no pink, no lilac)" }
+ ]
+}

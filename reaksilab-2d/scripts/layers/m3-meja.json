@@ -1,0 +1,16 @@
+{
+ "sheet": true,
+ "grid": [3, 2],
+ "aspect": "3:2",
+ "size": "2K",
+ "outWidth": 700,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Six separate isolated school-laboratory objects in a 3 by 2 grid, one object centred in each cell with generous empty space around it, straight front view. Every screen and every board surface is COMPLETELY BLANK and EMPTY (no picture, no chart, no icons, no writing). NO text, NO letters, NO numbers, NO labels, NO desk, NO table, NO hands, NO people. Absolutely no purple, no pink, no magenta anywhere.",
+ "items": [
+  { "id": "papan_tulis", "desc": "a wide landscape wall-mounted classroom WHITEBOARD (about twice as wide as tall), thin silver aluminium frame with small grey corner caps, a narrow silver marker tray along the bottom edge holding one blue marker, one red marker and a small grey felt eraser; the big white writing surface is completely blank and clean" },
+  { "id": "monitor", "desc": "a modern flat desktop computer MONITOR on a short silver-grey stand with a flat oval foot, thin dark-navy bezel, wide 16:10 screen that is completely blank plain very pale blue-white (empty, nothing on it)" },
+  { "id": "laptop", "desc": "an open silver-grey LAPTOP in straight front view seen very slightly from above, the screen upright with a thin dark bezel and completely blank plain very pale blue-white (empty), the dark-grey keyboard base visible below the screen as a thin flat slab" },
+  { "id": "ph_meja", "desc": "a BENCHTOP digital pH METER: a compact light-grey and teal plastic box with a sloped front panel, a large blank rectangular pale-green LCD display window (empty, no digits) at the top of the panel and a row of four small round grey buttons below it, a small black cable socket on the side, no electrode, no cable" },
+  { "id": "ubin", "desc": "one flat square plain WHITE ceramic TILE lying flat on a surface seen from the front and slightly above, so it looks like a thin wide white slab with a light-grey front edge" },
+  { "id": "bingkai", "desc": "an empty landscape POSTER FRAME (about 3 wide by 2 tall) made of thin warm light-wood, holding one sheet of plain blank off-white paper; a tiny silver nail-hook at the top centre" }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  3
+ ],
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 420,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. A neat 4 by 3 grid of separate isolated everyday and laboratory acid-base SAMPLE containers. Each object upright in straight front view, all drawn at a consistent scale feeling, one object centred in each cell with generous empty space around it, nothing touching the cell borders. The background of the whole image is perfectly flat solid pure magenta #FF00FF (no shadows, no gradients, no grid lines). NO text, NO numbers, NO letters, NO labels, NO desk, NO table, NO hands.",
+ "items": [
+  {
+   "id": "aki",
+   "desc": "a small black car battery (accumulator) with a red plus terminal and a dark grey minus terminal, a blank white sticker, and a translucent side showing clear battery acid liquid inside"
+  },
+  {
+   "id": "lemon",
+   "desc": "one whole bright yellow lemon with a green leaf and one lemon cut in half showing the pale yellow juicy inside"
+  },
+  {
+   "id": "cuka",
+   "desc": "a tall clear glass bottle of kitchen vinegar with a red screw cap, almost colourless pale liquid inside, blank white label"
+  },
+  {
+   "id": "hujan",
+   "desc": "a clear glass jar half full of collected rainwater with a small dark grey rain cloud dripping raindrops into it from above"
+  },
+  {
+   "id": "aquades",
+   "desc": "a laboratory plastic squeeze wash bottle of distilled water with a bent thin nozzle tube, clear water inside, white cap"
+  },
+  {
+   "id": "laut",
+   "desc": "a clear glass bottle of blue-green seawater with a cork, a small orange seashell and a little sand at its foot"
+  },
+  {
+   "id": "soda_kue",
+   "desc": "a small open cardboard box of baking soda (light blue and white box, blank) with a heap of fine white powder in front of it"
+  },
+  {
+   "id": "obat_maag",
+   "desc": "a white plastic medicine bottle of milky white antacid suspension with a green cap, and two round pale green chewable tablets beside it"
+  },
+  {
+   "id": "sabun",
+   "desc": "a clear glass of cloudy soapy water topped with white foam and a few floating soap bubbles, a light green soap bar leaning beside it"
+  },
+  {
+   "id": "naoh",
+   "desc": "a white plastic laboratory reagent bottle with a blue screw cap and a blank label, a few small white round pellets lying in front of it"
+  },
+  {
+   "id": "lampu_uji",
+   "desc": "a simple electrical conductivity tester: a small yellow light bulb on a socket on a little wooden block with two straight metal electrode rods hanging down and a black battery, connected with short red and black wires"
+  },
+  {
+   "id": "tetes_universal",
+   "desc": "a small amber-brown glass dropper bottle with a black rubber teat dropper cap, holding universal indicator liquid"
+  }
+ ]
+}

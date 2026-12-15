@@ -1,0 +1,18 @@
+{
+ "aspect": "9:16",
+ "size": "2K",
+ "outWidth": 600,
+ "base": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. ONE long thin vertical glass laboratory thermometer, straight front view, centered, filling about 92 percent of the picture height: a clear glass rod with a round rimmed top end, a thin EMPTY clear capillary bore running down its centre (the bore is drawn as a thin white channel with a fine dark outline, completely EMPTY, no liquid in it), fine dark-navy graduation tick marks on the right side of the bore (no numbers), and at the bottom a round glass bulb filled with RED liquid. Bold dark-navy outline, a white vertical glare highlight on the glass. Plain pure white background. NO text, NO numbers, NO labels, NO desk, NO table, NO hands.",
+ "layers": [
+  {
+   "id": "rongga",
+   "prompt": "Keep ONLY the thin inner capillary bore channel together with the inside of the round bottom bulb (one continuous hollow channel from just below the top end down into the bulb), filled flat solid medium grey, exactly where it is. Remove the glass outline, highlights and tick marks.",
+   "register": "none"
+  },
+  {
+   "id": "kaca",
+   "prompt": "Keep the WHOLE thermometer exactly as it is (glass body, outline, top ring, highlight, tick marks, empty bore and the red bulb); only the plain white background around the thermometer becomes magenta.",
+   "register": "color"
+  }
+ ]
+}

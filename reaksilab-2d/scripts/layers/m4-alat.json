@@ -1,0 +1,12 @@
+{
+ "sheet": true,
+ "grid": [2, 1],
+ "aspect": "16:9",
+ "size": "2K",
+ "outWidth": 512,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Two separate isolated laboratory objects side by side, each centred in its own half of the picture with generous empty space around it, straight front view. NO text, NO numbers, NO labels, NO desk, NO table, NO hands.",
+ "items": [
+  {"id": "stopwatch", "desc": "a silver analog laboratory stopwatch with a top crown button and a ring, a big plain white dial with only fine minute tick marks around the edge, and NO hands at all on the dial (completely empty dial centre), no small sub-dial"},
+  {"id": "termometer_digital", "desc": "a slim digital laboratory thermometer: a small white body with a blank light-grey LCD window and a long thin steel probe pointing straight down"}
+ ]
+}

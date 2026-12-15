@@ -1,0 +1,23 @@
+{
+ "aspect": "9:16",
+ "size": "2K",
+ "outWidth": 900,
+ "base": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. ONE empty clear glass laboratory BURETTE: a very long thin vertical graduated glass tube with fine dark tick marks along its whole length (no numbers), and at the bottom a glass STOPCOCK (tap) with a white PTFE handle sticking out horizontally to the right, ending in a narrow drip tip, filling about 90 percent of the picture height, straight front view, centered. Transparent glass drawn with a bold dark-navy outline, a few short white vertical glare highlights on the glass. The inside is completely EMPTY and shows the plain white background through the glass. Plain pure white background. NO liquid, NO text, NO numbers, NO labels, NO desk, NO table, NO hands.",
+ "layers": [
+  {
+   "id": "rongga",
+   "prompt": "Keep ONLY the empty INSIDE volume of the glassware (the hollow space bounded by the inner walls and the inner bottom, up to the rim), filled flat solid medium grey, exactly where it is. Remove the glass walls, outline, rim, highlights and tick marks.",
+   "register": "none"
+  },
+  {
+   "id": "kaca",
+   "prompt": "Keep ONLY the glass itself: the dark outline, the rim, the thick bottom, the white glare highlights and any graduation tick marks, exactly where they are; the hollow inside becomes magenta too.",
+   "register": "color"
+  },
+  {
+   "id": "keran",
+   "prompt": "Keep ONLY the white stopcock handle (the horizontal tap lever) exactly where it is.",
+   "register": "color"
+  }
+ ]
+}

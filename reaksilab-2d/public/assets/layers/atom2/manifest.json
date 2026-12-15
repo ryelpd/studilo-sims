@@ -1,0 +1,26 @@
+{
+ "set": "atom2",
+ "sheet": true,
+ "items": {
+  "K": {
+   "file": "K.webp",
+   "w": 384,
+   "h": 383
+  },
+  "Zn": {
+   "file": "Zn.webp",
+   "w": 384,
+   "h": 383
+  },
+  "Ag": {
+   "file": "Ag.webp",
+   "w": 384,
+   "h": 383
+  },
+  "Br": {
+   "file": "Br.webp",
+   "w": 384,
+   "h": 384
+  }
+ }
+}

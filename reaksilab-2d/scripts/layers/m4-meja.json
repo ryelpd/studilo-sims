@@ -1,0 +1,13 @@
+{
+ "sheet": true,
+ "grid": [3, 1],
+ "aspect": "16:9",
+ "size": "2K",
+ "outWidth": 640,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Three separate isolated laboratory objects side by side, each centred in its own third of the picture with generous empty space around it, straight front view. NO text, NO letters, NO numbers, NO labels, NO desk, NO table, NO hands, NO people. Absolutely no purple, no pink, no magenta anywhere.",
+ "items": [
+  { "id": "statif_klem", "desc": "a laboratory retort stand holding nothing: a heavy flat rectangular dark-grey metal base plate, one tall thin straight vertical silver rod rising from the right end of the base; on the upper part of the rod a silver boss-head with a black thumb screw and a short horizontal silver clamp arm pointing to the LEFT, ending in a large open two-finger clamp with brown cork pads, the clamp jaws empty" },
+  { "id": "botol_semprot", "desc": "a plastic laboratory wash bottle: soft translucent white squeeze bottle with clear water inside, a light-blue screw cap and a thin bent nozzle tube pointing up and to the left" },
+  { "id": "kacamata", "desc": "a pair of clear protective laboratory safety goggles with a light-blue frame and a grey elastic strap, seen from the front lying flat" }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "set": "alat",
+ "sheet": true,
+ "items": {
+  "ph_meter": {
+   "file": "ph_meter.webp",
+   "w": 116,
+   "h": 420
+  },
+  "termometer": {
+   "file": "termometer.webp",
+   "w": 56,
+   "h": 424
+  },
+  "pipet": {
+   "file": "pipet.webp",
+   "w": 88,
+   "h": 397
+  },
+  "lumpang": {
+   "file": "lumpang.webp",
+   "w": 311,
+   "h": 299
+  },
+  "bunsen": {
+   "file": "bunsen.webp",
+   "w": 286,
+   "h": 380
+  },
+  "stopwatch": {
+   "file": "stopwatch.webp",
+   "w": 292,
+   "h": 394
+  },
+  "spatula": {
+   "file": "spatula.webp",
+   "w": 360,
+   "h": 359
+  },
+  "botol": {
+   "file": "botol.webp",
+   "w": 183,
+   "h": 393
+  },
+  "lakmus_merah": {
+   "file": "lakmus_merah.webp",
+   "w": 103,
+   "h": 368
+  },
+  "lakmus_biru": {
+   "file": "lakmus_biru.webp",
+   "w": 103,
+   "h": 369
+  },
+  "strip_universal": {
+   "file": "strip_universal.webp",
+   "w": 58,
+   "h": 378
+  },
+  "statif": {
+   "file": "statif.webp",
+   "w": 269,
+   "h": 441
+  },
+  "spuit": {
+   "file": "spuit.webp",
+   "w": 409,
+   "h": 238
+  },
+  "rak": {
+   "file": "rak.webp",
+   "w": 386,
+   "h": 223
+  },
+  "kaca_arloji": {
+   "file": "kaca_arloji.webp",
+   "w": 340,
+   "h": 205
+  },
+  "pengaduk": {
+   "file": "pengaduk.webp",
+   "w": 331,
+   "h": 331
+  }
+ }
+}

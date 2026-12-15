@@ -1,0 +1,36 @@
+{
+ "set": "lab-alat",
+ "sheet": true,
+ "items": {
+  "rak_strip": {
+   "file": "rak_strip.webp",
+   "w": 640,
+   "h": 418
+  },
+  "klip": {
+   "file": "klip.webp",
+   "w": 357,
+   "h": 410
+  },
+  "penjepit": {
+   "file": "penjepit.webp",
+   "w": 341,
+   "h": 532
+  },
+  "nampan": {
+   "file": "nampan.webp",
+   "w": 622,
+   "h": 335
+  },
+  "tisu": {
+   "file": "tisu.webp",
+   "w": 525,
+   "h": 433
+  },
+  "kotak_sarung": {
+   "file": "kotak_sarung.webp",
+   "w": 548,
+   "h": 478
+  }
+ }
+}

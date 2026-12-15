@@ -1,0 +1,16 @@
+{
+ "sheet": true,
+ "grid": [3, 2],
+ "aspect": "3:2",
+ "size": "2K",
+ "outWidth": 512,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Six separate isolated objects in a 3 by 2 grid, one object centred in each cell with generous empty space around it, straight front view. NO text, NO letters, NO numbers, NO labels, NO desk, NO table, NO hands. Absolutely no purple, no pink, no magenta, no lilac anywhere in the objects.",
+ "items": [
+  { "id": "lidi_bara", "desc": "a long thin straight light-wood splint (wooden stick) standing perfectly vertical, its top tip slightly charred dark brown with a small glowing bright orange-red ember, NO flame" },
+  { "id": "api_lidi", "desc": "a single small bright candle-style flame alone, teardrop shape pointing straight up, yellow-white core, orange middle and red-orange outer edge, NO stick, NO wick" },
+  { "id": "ledakan", "desc": "a cartoon pop flash burst: a round bright white-yellow glowing core surrounded by a spiky orange and golden-yellow starburst explosion with a few small flying spark dots, flat and symmetric" },
+  { "id": "asap", "desc": "a thin curling wisp of smoke rising upward, neutral warm grey and soft white with light grey outline (absolutely no purple, no pink, no lilac)" },
+  { "id": "gelembung_pop", "desc": "an EMPTY comic-book exclamation bubble with a jagged spiky star outline, filled solid golden yellow with a thick dark-navy outline and a thin white inner rim, completely empty in the middle with NO text and NO letters" },
+  { "id": "lidi_padam", "desc": "a long thin straight light-wood splint (wooden stick) standing perfectly vertical whose top tip is burnt black charcoal with a tiny grey ash end, no flame and no glow" }
+ ]
+}

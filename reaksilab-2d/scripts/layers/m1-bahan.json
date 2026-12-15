@@ -1,0 +1,26 @@
+{
+ "sheet": true,
+ "grid": [4, 4],
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 512,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. A neat 4 by 4 grid of separate isolated laboratory and kitchen objects, one object centred in each cell with generous empty space around it, nothing touching the cell borders, each object upright in straight front view, all drawn at a consistent scale feeling. NO text, NO numbers, NO labels, NO desk, NO table, NO hands.",
+ "items": [
+  { "id": "pita_mg", "desc": "a short strip of shiny silver-grey magnesium metal ribbon, a thin flat metal tape gently curled into a loose S-shaped coil" },
+  { "id": "penjepit", "desc": "a pair of shiny steel laboratory crucible tongs, closed, lying diagonally" },
+  { "id": "botol_bening", "desc": "a clear transparent glass laboratory reagent bottle with a ground glass stopper, filled two-thirds with colourless water-clear liquid, with one large blank plain white rectangular paper label on the front" },
+  { "id": "botol_semprot", "desc": "a translucent white plastic laboratory wash bottle (squeeze bottle) with a thin bent nozzle, filled with clear water" },
+  { "id": "sirup", "desc": "a tall glass bottle of bright cherry-red fruit syrup with a red screw cap, the red liquid clearly visible, with one blank plain white label" },
+  { "id": "pasir", "desc": "a shallow clear glass watch-glass dish holding a heap of golden-beige fine sand" },
+  { "id": "kapur", "desc": "a shallow clear glass watch-glass dish holding five white chalky irregular rough lumps of quicklime" },
+  { "id": "kaki_tiga", "desc": "a black metal laboratory tripod stand with three legs and a square wire gauze mesh with a white ceramic centre lying flat on top, front view" },
+  { "id": "api", "desc": "a single blue gas burner flame on its own, a tall slim cone of light sky-blue with a smaller inner darker royal-blue cone, isolated" },
+  { "id": "uap", "desc": "a soft wispy pale grey-white steam plume rising upward in gentle curls, isolated" },
+  { "id": "lidi", "desc": "a thin light-brown wooden splint stick held vertically with a small bright orange-yellow flame burning at its upper tip" },
+  { "id": "termometer", "desc": "a long thin vertical glass laboratory thermometer whose narrow inner capillary tube is completely EMPTY and clear (no coloured liquid column at all), a small silver bulb at the bottom, fine dark tick marks, no numbers" },
+  { "id": "apel_utuh", "desc": "a whole shiny red apple with a short brown stem and one green leaf" },
+  { "id": "pisau", "desc": "a small kitchen fruit knife with a stainless steel blade and a dark navy handle, lying diagonally" },
+  { "id": "botol_tetes", "desc": "a small clear glass dropper bottle with a black rubber teat dropper cap, colourless clear liquid inside, a small blank plain white label" },
+  { "id": "butir_pasir", "desc": "one single magnified grain of sand, an irregular rounded translucent golden-amber quartz pebble with facets" }
+ ]
+}

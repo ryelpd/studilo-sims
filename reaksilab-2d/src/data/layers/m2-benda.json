@@ -1,0 +1,66 @@
+{
+ "set": "m2-benda",
+ "sheet": true,
+ "items": {
+  "ghs_korosif": {
+   "file": "ghs_korosif.webp",
+   "w": 420,
+   "h": 419
+  },
+  "ghs_iritan": {
+   "file": "ghs_iritan.webp",
+   "w": 420,
+   "h": 419
+  },
+  "larangan_cicip": {
+   "file": "larangan_cicip.webp",
+   "w": 420,
+   "h": 420
+  },
+  "kacamata": {
+   "file": "kacamata.webp",
+   "w": 420,
+   "h": 261
+  },
+  "sarung_tangan": {
+   "file": "sarung_tangan.webp",
+   "w": 420,
+   "h": 380
+  },
+  "kubis": {
+   "file": "kubis.webp",
+   "w": 398,
+   "h": 405
+  },
+  "kunyit": {
+   "file": "kunyit.webp",
+   "w": 420,
+   "h": 309
+  },
+  "sepatu": {
+   "file": "sepatu.webp",
+   "w": 420,
+   "h": 416
+  },
+  "kubis_iris": {
+   "file": "kubis_iris.webp",
+   "w": 420,
+   "h": 259
+  },
+  "kunyit_iris": {
+   "file": "kunyit_iris.webp",
+   "w": 420,
+   "h": 232
+  },
+  "sepatu_kelopak": {
+   "file": "sepatu_kelopak.webp",
+   "w": 420,
+   "h": 258
+  },
+  "botol_tetes": {
+   "file": "botol_tetes.webp",
+   "w": 152,
+   "h": 420
+  }
+ }
+}

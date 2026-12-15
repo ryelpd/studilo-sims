@@ -1,0 +1,16 @@
+{
+  "name": "ReaksiLab 2D \u2014 Laboratorium Reaksi Kimia, Asam-Basa & Laju Reaksi",
+  "short_name": "ReaksiLab 2D",
+  "description": "Simulasi 2D IPA SMP Kelas IX: ciri reaksi kimia, persamaan reaksi, asam-basa & pH, netralisasi, eksoterm-endoterm, dan laju reaksi.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#7c3aed",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

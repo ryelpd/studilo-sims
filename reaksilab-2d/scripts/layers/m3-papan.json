@@ -1,0 +1,12 @@
+{
+ "sheet": true,
+ "grid": [1, 2],
+ "aspect": "16:9",
+ "size": "2K",
+ "outWidth": 1100,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Two separate isolated very WIDE wall objects stacked in 1 column by 2 rows, each centred in its own row with generous empty margin around it, straight front view. Every surface is COMPLETELY BLANK and EMPTY (no drawing, no chart, no writing). NO text, NO letters, NO numbers, NO labels, NO wall, NO hands, NO people. Absolutely no purple, no pink, no magenta anywhere.",
+ "items": [
+  { "id": "papan_lebar", "desc": "a very wide, low landscape classroom WHITEBOARD about two and a half times as wide as tall, thin silver aluminium frame with small grey corner caps, a narrow silver marker tray along the bottom edge holding one blue marker, one red marker and a small grey felt eraser at the right end; the big white writing surface is completely blank and clean" },
+  { "id": "papan_gabus", "desc": "a very wide, low landscape CORK NOTICE BOARD about three times as wide as tall, thin warm light-wood frame, the cork surface is a plain flat light tan colour, completely empty (no papers, no pins)" }
+ ]
+}

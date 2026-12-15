@@ -1,0 +1,36 @@
+{
+ "set": "m3-meja",
+ "sheet": true,
+ "items": {
+  "papan_tulis": {
+   "file": "papan_tulis.webp",
+   "w": 680,
+   "h": 491
+  },
+  "monitor": {
+   "file": "monitor.webp",
+   "w": 636,
+   "h": 518
+  },
+  "laptop": {
+   "file": "laptop.webp",
+   "w": 676,
+   "h": 453
+  },
+  "ph_meja": {
+   "file": "ph_meja.webp",
+   "w": 616,
+   "h": 480
+  },
+  "ubin": {
+   "file": "ubin.webp",
+   "w": 658,
+   "h": 367
+  },
+  "bingkai": {
+   "file": "bingkai.webp",
+   "w": 636,
+   "h": 511
+  }
+ }
+}

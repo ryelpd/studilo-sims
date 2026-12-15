@@ -1,0 +1,86 @@
+{
+ "set": "m1-bahan",
+ "sheet": true,
+ "items": {
+  "pita_mg": {
+   "file": "pita_mg.webp",
+   "w": 350,
+   "h": 335
+  },
+  "penjepit": {
+   "file": "penjepit.webp",
+   "w": 390,
+   "h": 394
+  },
+  "botol_bening": {
+   "file": "botol_bening.webp",
+   "w": 196,
+   "h": 411
+  },
+  "botol_semprot": {
+   "file": "botol_semprot.webp",
+   "w": 233,
+   "h": 412
+  },
+  "sirup": {
+   "file": "sirup.webp",
+   "w": 153,
+   "h": 418
+  },
+  "pasir": {
+   "file": "pasir.webp",
+   "w": 402,
+   "h": 226
+  },
+  "kapur": {
+   "file": "kapur.webp",
+   "w": 403,
+   "h": 238
+  },
+  "kaki_tiga": {
+   "file": "kaki_tiga.webp",
+   "w": 345,
+   "h": 350
+  },
+  "api": {
+   "file": "api.webp",
+   "w": 127,
+   "h": 377
+  },
+  "uap": {
+   "file": "uap.webp",
+   "w": 248,
+   "h": 427
+  },
+  "lidi": {
+   "file": "lidi.webp",
+   "w": 95,
+   "h": 427
+  },
+  "termometer": {
+   "file": "termometer.webp",
+   "w": 55,
+   "h": 433
+  },
+  "apel_utuh": {
+   "file": "apel_utuh.webp",
+   "w": 285,
+   "h": 345
+  },
+  "pisau": {
+   "file": "pisau.webp",
+   "w": 345,
+   "h": 356
+  },
+  "botol_tetes": {
+   "file": "botol_tetes.webp",
+   "w": 144,
+   "h": 391
+  },
+  "butir_pasir": {
+   "file": "butir_pasir.webp",
+   "w": 290,
+   "h": 281
+  }
+ }
+}

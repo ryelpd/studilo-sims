@@ -1,0 +1,61 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  3
+ ],
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 420,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. A neat 4 by 3 grid of separate isolated objects: safety pictograms, safety gear and natural indicator plants. Each object upright in straight front view, all drawn at a consistent scale feeling, one object centred in each cell with generous empty space around it, nothing touching the cell borders. The background of the whole image is perfectly flat solid pure magenta #FF00FF (no shadows, no gradients, no grid lines). NO text, NO numbers, NO letters, NO labels, NO desk, NO table, NO hands.",
+ "items": [
+  {
+   "id": "ghs_korosif",
+   "desc": "a GHS hazard pictogram: a square tilted 45 degrees (diamond) with a thick bright red border and white inside, showing in black two test tubes pouring liquid drops onto a black metal bar and onto a black hand, both being eaten away (corrosive symbol)"
+  },
+  {
+   "id": "ghs_iritan",
+   "desc": "a GHS hazard pictogram: a square tilted 45 degrees (diamond) with a thick bright red border and white inside, showing one big bold black exclamation mark in the centre"
+  },
+  {
+   "id": "larangan_cicip",
+   "desc": "a safety sign: a round thick red prohibition circle with a diagonal red bar crossing over a simple cartoon open mouth with a tongue sticking out (do not taste)"
+  },
+  {
+   "id": "kacamata",
+   "desc": "a pair of clear laboratory safety goggles with a light blue elastic strap"
+  },
+  {
+   "id": "sarung_tangan",
+   "desc": "a pair of light blue nitrile laboratory gloves"
+  },
+  {
+   "id": "kubis",
+   "desc": "a whole red cabbage head drawn in deep grape violet and dark indigo-purple tones, clearly NOT magenta and NOT pink, with pale whitish veins"
+  },
+  {
+   "id": "kunyit",
+   "desc": "a few fresh turmeric rhizomes with light brown skin, one broken open showing a bright deep orange-yellow inside"
+  },
+  {
+   "id": "sepatu",
+   "desc": "a single bright scarlet-red hibiscus flower (bunga sepatu) with five wide petals, a long yellow-tipped stamen and two green leaves"
+  },
+  {
+   "id": "kubis_iris",
+   "desc": "a small heap of chopped red cabbage pieces in deep grape violet and dark indigo-purple, clearly NOT magenta"
+  },
+  {
+   "id": "kunyit_iris",
+   "desc": "a small heap of thin round slices of turmeric, bright orange-yellow inside with brown rims"
+  },
+  {
+   "id": "sepatu_kelopak",
+   "desc": "a small heap of loose scarlet-red hibiscus petals"
+  },
+  {
+   "id": "botol_tetes",
+   "desc": "a small empty clear glass dropper vial with a black rubber teat cap, the inside plain and empty"
+  }
+ ]
+}

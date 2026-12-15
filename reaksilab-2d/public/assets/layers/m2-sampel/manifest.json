@@ -1,0 +1,66 @@
+{
+ "set": "m2-sampel",
+ "sheet": true,
+ "items": {
+  "aki": {
+   "file": "aki.webp",
+   "w": 395,
+   "h": 376
+  },
+  "lemon": {
+   "file": "lemon.webp",
+   "w": 386,
+   "h": 370
+  },
+  "cuka": {
+   "file": "cuka.webp",
+   "w": 170,
+   "h": 420
+  },
+  "hujan": {
+   "file": "hujan.webp",
+   "w": 207,
+   "h": 420
+  },
+  "aquades": {
+   "file": "aquades.webp",
+   "w": 233,
+   "h": 420
+  },
+  "laut": {
+   "file": "laut.webp",
+   "w": 277,
+   "h": 420
+  },
+  "soda_kue": {
+   "file": "soda_kue.webp",
+   "w": 343,
+   "h": 420
+  },
+  "obat_maag": {
+   "file": "obat_maag.webp",
+   "w": 292,
+   "h": 420
+  },
+  "sabun": {
+   "file": "sabun.webp",
+   "w": 348,
+   "h": 398
+  },
+  "naoh": {
+   "file": "naoh.webp",
+   "w": 283,
+   "h": 420
+  },
+  "lampu_uji": {
+   "file": "lampu_uji.webp",
+   "w": 392,
+   "h": 420
+  },
+  "tetes_universal": {
+   "file": "tetes_universal.webp",
+   "w": 153,
+   "h": 420
+  }
+ }
+}

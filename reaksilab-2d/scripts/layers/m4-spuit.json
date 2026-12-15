@@ -1,0 +1,23 @@
+{
+ "aspect": "21:9",
+ "size": "2K",
+ "outWidth": 1400,
+ "base": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. ONE large horizontal clear glass laboratory GAS SYRINGE (100 mL) lying perfectly horizontal, straight side view, centered. The long wide cylindrical glass barrel spans about 70 percent of the picture width; on the LEFT end of the barrel a short narrow glass nozzle tip pointing left. The glass plunger is pushed FULLY IN: its plunger head (a thick light-grey glass disk with a dark-grey rubber ring) sits at the far LEFT inside the barrel, right next to the nozzle; a straight slim glass plunger rod runs from the head through the whole barrel, exits at the open RIGHT end of the barrel and continues to the right for about the same length again, ending in a flat round thumb cap near the right edge of the picture. Neat thin dark graduation tick marks evenly spaced along the top edge of the barrel (no numbers). Transparent glass drawn with a bold dark-navy outline and a few short white glare highlights; the inside of the barrel shows the plain white background through the glass. Plain pure white background. NO text, NO numbers, NO labels, NO hands, NO stand, NO desk, NO table.",
+ "layers": [
+  {
+   "id": "rongga",
+   "prompt": "Keep ONLY the hollow INSIDE bore of the glass barrel along its whole length (from the inner left wall next to the nozzle to the open right end of the barrel), filled flat solid medium grey, exactly where it is, as if the plunger were removed. Remove the glass walls, outline, nozzle, ticks, highlights and the whole plunger.",
+   "register": "none"
+  },
+  {
+   "id": "piston",
+   "prompt": "Keep ONLY the plunger: the plunger head disk with its rubber ring, the full slim plunger rod and the round thumb cap at the right, exactly where they are (including the parts seen through the glass). Remove the glass barrel, nozzle, ticks and highlights.",
+   "register": "color"
+  },
+  {
+   "id": "barel",
+   "prompt": "Keep ONLY the glass barrel and its nozzle: the dark outline, the rims, the white glare highlights and the graduation tick marks, exactly where they are. Remove the plunger head, the plunger rod and the thumb cap completely; the hollow inside of the barrel becomes magenta too.",
+   "register": "color"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "set": "m2-organisme",
+ "sheet": true,
+ "items": {
+  "cacing_sehat": {
+   "file": "cacing_sehat.webp",
+   "w": 420,
+   "h": 318
+  },
+  "cacing_lemas": {
+   "file": "cacing_lemas.webp",
+   "w": 420,
+   "h": 190
+  },
+  "bakteri": {
+   "file": "bakteri.webp",
+   "w": 420,
+   "h": 409
+  },
+  "bakteri_mati": {
+   "file": "bakteri_mati.webp",
+   "w": 420,
+   "h": 419
+  },
+  "ikan_sehat": {
+   "file": "ikan_sehat.webp",
+   "w": 420,
+   "h": 250
+  },
+  "ikan_mati": {
+   "file": "ikan_mati.webp",
+   "w": 420,
+   "h": 226
+  },
+  "tanaman_sehat": {
+   "file": "tanaman_sehat.webp",
+   "w": 302,
+   "h": 420
+  },
+  "tanaman_layu": {
+   "file": "tanaman_layu.webp",
+   "w": 255,
+   "h": 420
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "set": "m1-bahan2",
+ "sheet": true,
+ "items": {
+  "kaki_tiga": {
+   "file": "kaki_tiga.webp",
+   "w": 512,
+   "h": 507
+  },
+  "uap": {
+   "file": "uap.webp",
+   "w": 301,
+   "h": 512
+  }
+ }
+}

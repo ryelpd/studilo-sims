@@ -1,0 +1,29 @@
+{
+ "sheet": true,
+ "grid": [
+  2,
+  2
+ ],
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 384,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. A neat 2 by 2 grid of separate glossy 3D-looking spheres used as atoms in a molecular model kit, one sphere centred in each cell, all spheres exactly the SAME size, each with a soft white specular highlight at the upper left and gentle shading, dark-navy outline. The background of the whole image is perfectly flat solid pure magenta #FF00FF (no shadows, no gradients, no grid lines). NO text, NO letters, NO numbers.",
+ "items": [
+  {
+   "id": "K",
+   "desc": "deep grape-violet sphere, dark bluish purple like a grape, clearly NOT pink and NOT magenta (potassium)"
+  },
+  {
+   "id": "Zn",
+   "desc": "light blue-grey sphere (zinc)"
+  },
+  {
+   "id": "Ag",
+   "desc": "bright pale silver sphere (silver)"
+  },
+  {
+   "id": "Br",
+   "desc": "dark red-brown sphere (bromine)"
+  }
+ ]
+}

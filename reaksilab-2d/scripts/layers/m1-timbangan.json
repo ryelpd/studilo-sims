@@ -1,0 +1,14 @@
+{
+ "sheet": true,
+ "grid": [2, 2],
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 640,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Four separate isolated PARTS of one classic brass-and-steel equal-arm laboratory balance scale, drawn in the same style, colours and scale, one part centred in each cell with generous empty space, nothing touching the cell borders. NO text, NO numbers, NO desk, NO table, NO hands.",
+ "items": [
+  { "id": "tiang", "desc": "the balance STAND only: a heavy rounded dark-navy steel base with a tall vertical polished brass pillar ending at the top in a small brass triangular knife-edge pivot block, with a short pointer scale arc plate near the top; NO beam and NO pans" },
+  { "id": "lengan", "desc": "the balance BEAM only: one long perfectly HORIZONTAL slim polished brass bar spanning almost the whole cell width, with a round brass hub with a pivot hole in the exact middle and a small round hook eye at each end, and a thin vertical steel pointer needle hanging straight down from the middle hub" },
+  { "id": "piring", "desc": "ONE hanging balance PAN only: a shallow round brass dish seen slightly from the side, hung from three thin straight brass rods that meet at a single small ring at the top centre" },
+  { "id": "lensa", "desc": "a large round magnifying glass seen straight on, thick dark-navy and violet rim with a short dark handle pointing down-right, the round lens area inside the rim is completely EMPTY and filled flat pure magenta #FF00FF like the background" }
+ ]
+}

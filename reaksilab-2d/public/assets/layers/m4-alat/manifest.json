@@ -1,0 +1,16 @@
+{
+ "set": "m4-alat",
+ "sheet": true,
+ "items": {
+  "stopwatch": {
+   "file": "stopwatch.webp",
+   "w": 391,
+   "h": 512
+  },
+  "termometer_digital": {
+   "file": "termometer_digital.webp",
+   "w": 106,
+   "h": 512
+  }
+ }
+}

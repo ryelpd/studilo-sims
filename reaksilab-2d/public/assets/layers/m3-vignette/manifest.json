@@ -1,0 +1,36 @@
+{
+ "set": "m3-vignette",
+ "sheet": true,
+ "items": {
+  "tanah_masam": {
+   "file": "tanah_masam.webp",
+   "w": 640,
+   "h": 637
+  },
+  "tanah_subur": {
+   "file": "tanah_subur.webp",
+   "w": 640,
+   "h": 637
+  },
+  "lambung_asam": {
+   "file": "lambung_asam.webp",
+   "w": 640,
+   "h": 636
+  },
+  "lambung_netral": {
+   "file": "lambung_netral.webp",
+   "w": 640,
+   "h": 637
+  },
+  "gigi_asam": {
+   "file": "gigi_asam.webp",
+   "w": 640,
+   "h": 637
+  },
+  "gigi_sehat": {
+   "file": "gigi_sehat.webp",
+   "w": 640,
+   "h": 637
+  }
+ }
+}

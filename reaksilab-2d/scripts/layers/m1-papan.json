@@ -1,0 +1,14 @@
+{
+ "sheet": true,
+ "grid": [2, 2],
+ "aspect": "16:9",
+ "size": "2K",
+ "outWidth": 1024,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Four separate isolated laboratory objects in a 2 by 2 grid, one object centred in each cell with generous empty space around it, straight front view. NO text, NO letters, NO numbers, NO writing, NO drawings on any board, NO desk, NO table, NO hands, NO people. Absolutely no purple, no pink, no magenta anywhere.",
+ "items": [
+  { "id": "papan_tulis", "desc": "a VERY WIDE, low wall-mounted classroom whiteboard, about four times wider than tall, seen straight from the front: a large completely blank clean white writing surface with only a very faint light-grey sheen, a thin silver aluminium frame with small dark-grey rounded corner caps, and a narrow aluminium marker ledge along the whole bottom edge holding one dark-blue marker, one black marker and one small grey felt eraser" },
+  { "id": "baki", "desc": "a VERY WIDE, long, shallow, empty rectangular white plastic laboratory tray, about five times wider than tall, seen from the front and slightly above so its flat light-grey inner floor is visible, rounded corners, a thin raised rim, completely empty" },
+  { "id": "papan_kecil", "desc": "a small landscape wall-mounted whiteboard, about four to three in proportion, completely blank clean white writing surface, thin silver aluminium frame with small dark-grey corner caps, a narrow aluminium marker ledge at the bottom holding one dark-green marker, hanging from a small silver wall hook at the top centre" },
+  { "id": "kacamata", "desc": "a pair of clear transparent laboratory safety goggles with a light sky-blue frame and a flat dark-grey elastic strap, lying folded, seen from the front" }
+ ]
+}

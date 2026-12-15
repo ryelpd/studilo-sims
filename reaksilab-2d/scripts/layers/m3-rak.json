@@ -1,0 +1,16 @@
+{
+ "sheet": true,
+ "grid": [3, 2],
+ "aspect": "3:2",
+ "size": "2K",
+ "outWidth": 520,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Six separate isolated school-laboratory reagent containers in a 3 by 2 grid, one object centred in each cell with generous empty space around it, each standing upright in straight front view, consistent scale feeling. Every label is a COMPLETELY BLANK plain white paper rectangle. NO text, NO letters, NO numbers, NO desk, NO table, NO shelf, NO hands, NO people. Absolutely no purple, no pink, no magenta anywhere.",
+ "items": [
+  { "id": "botol_semprot", "desc": "a white translucent plastic laboratory WASH BOTTLE with a thin bent nozzle tube on its screw cap, filled with clear water with a light-blue tint" },
+  { "id": "botol_reagen", "desc": "a clear glass laboratory REAGENT BOTTLE with a narrow neck and a round glass stopper, filled two-thirds with a colourless clear liquid, one blank white paper label on the front" },
+  { "id": "botol_tetes", "desc": "a small dark amber-brown glass DROPPER BOTTLE with a black rubber bulb pipette cap, filled with a deep blue-green liquid, a small blank white label" },
+  { "id": "toples", "desc": "a short wide-mouth white plastic chemical JAR with a dark-blue screw lid, a blank white label, a few small white round pellets visible through a clear window strip" },
+  { "id": "karung", "desc": "a small closed plastic fertiliser SACK bag, light sky-blue and white, slightly bulging, tied at the top, a blank white label patch on the front" },
+  { "id": "papan_klip", "desc": "a brown hardboard CLIPBOARD with a silver metal clip at the top holding one sheet of plain blank white paper" }
+ ]
+}

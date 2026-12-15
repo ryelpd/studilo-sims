@@ -1,0 +1,61 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  3
+ ],
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 512,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. A neat 4 by 3 grid of separate isolated objects, one object centred in each cell with generous empty space around it, nothing touching the cell borders, each object upright in straight front view, consistent scale feeling. The background of the whole image is perfectly flat solid pure magenta #FF00FF (no shadows, no gradients, no grid lines). NO text, NO letters, NO numbers, NO labels, NO desk, NO table, NO hands unless asked.",
+ "items": [
+  {
+   "id": "dolomit",
+   "desc": "a small open white woven sack of dolomite agricultural lime powder, filled with a heap of fine off-white powder, with a small metal scoop stuck in the powder, blank sack"
+  },
+  {
+   "id": "antasida",
+   "desc": "a silver blister pack strip holding six round white chewable antacid tablets, two tablets popped out lying in front"
+  },
+  {
+   "id": "pasta_gigi",
+   "desc": "a toothpaste tube (white with a mint-green cap and blue stripe, blank, no letters) lying diagonally with a small swirl of white-and-mint toothpaste squeezed out of its tip"
+  },
+  {
+   "id": "naoh",
+   "desc": "a shallow round glass watch glass dish holding a small heap of white shiny round sodium hydroxide pellets (small white lentil-shaped beads)"
+  },
+  {
+   "id": "nh4no3",
+   "desc": "a shallow round glass watch glass dish holding a small heap of colourless-white angular ammonium nitrate crystals (sugar-like grains)"
+  },
+  {
+   "id": "urea",
+   "desc": "a shallow round glass watch glass dish holding a small heap of white round fertiliser prills (tiny white balls)"
+  },
+  {
+   "id": "elektroda",
+   "desc": "a long thin vertical glass pH electrode probe: a dark-navy plastic cap on top with a short black cable stub, a long thin clear glass stem and a small round glass bulb at the bottom tip"
+  },
+  {
+   "id": "cacing",
+   "desc": "one wriggly EARTHWORM drawn in a horizontal S-curve, warm orange-brown with darker brown segment rings, clearly NOT pink and NOT magenta"
+  },
+  {
+   "id": "tablet",
+   "desc": "one single round white chewable antacid tablet seen slightly from above, with a score line across it"
+  },
+  {
+   "id": "pelet",
+   "desc": "one single white glossy sodium hydroxide pellet bead (lentil shape), large"
+  },
+  {
+   "id": "tangan_panas",
+   "desc": "a cartoon hand (light brown skin) gently touching the side of a glass beaker of water, with three wavy orange-red heat lines rising from the glass"
+  },
+  {
+   "id": "tangan_dingin",
+   "desc": "a cartoon hand (light brown skin) gently touching the side of a glass beaker of water that has tiny water droplets of condensation on its outside, with three small light-blue snowflake-like cold marks around it"
+  }
+ ]
+}

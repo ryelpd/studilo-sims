@@ -1,0 +1,26 @@
+{
+ "set": "m1-papan",
+ "sheet": true,
+ "items": {
+  "papan_tulis": {
+   "file": "papan_tulis.webp",
+   "w": 1024,
+   "h": 463
+  },
+  "baki": {
+   "file": "baki.webp",
+   "w": 1024,
+   "h": 313
+  },
+  "papan_kecil": {
+   "file": "papan_kecil.webp",
+   "w": 644,
+   "h": 538
+  },
+  "kacamata": {
+   "file": "kacamata.webp",
+   "w": 866,
+   "h": 409
+  }
+ }
+}

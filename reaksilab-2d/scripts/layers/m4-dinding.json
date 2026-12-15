@@ -1,0 +1,12 @@
+{
+ "sheet": true,
+ "grid": [1, 2],
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 1100,
+ "prompt": "Educational clean flat-vector illustration for an Indonesian junior-high chemistry app, bold clean dark-navy outlines, high-contrast soft flat colours with gentle cel shading, friendly modern textbook style. Two separate isolated wall-mounted objects stacked one above the other, each centred in its own half of the picture with generous empty space around it, straight front view. NO text, NO letters, NO numbers, NO labels, NO icons, NO wall, NO desk, NO hands, NO people. Absolutely no purple, no pink, no magenta anywhere.",
+ "items": [
+  { "id": "monitor", "desc": "a wide wall-mounted flat-screen computer monitor seen straight from the front, landscape shape about 2.3 times wider than tall, thin dark charcoal bezel with slightly rounded corners, the whole screen area one plain flat very pale grey-blue colour completely empty (no picture, no icons, no reflections), one tiny green power light on the bottom bezel, no stand, no cables" },
+  { "id": "papan_tulis", "desc": "a wide wall-mounted classroom whiteboard seen straight from the front, landscape shape about 1.8 times wider than tall, clean plain white writing surface completely empty, thin silver aluminium frame with rounded corners, a narrow aluminium marker tray along the bottom edge holding one blue, one red and one black whiteboard marker lying flat and a small grey board eraser" }
+ ]
+}
