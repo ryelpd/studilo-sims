@@ -93,6 +93,8 @@ export interface PbrMaterialProps {
   opacity?: number;
   side?: THREE.Side;
   depthWrite?: boolean;
+  vertexColors?: boolean;
+  flatShading?: boolean;
 }
 
 export function PbrMaterial({
@@ -109,6 +111,8 @@ export function PbrMaterial({
   opacity = 1,
   side,
   depthWrite = true,
+  vertexColors = false,
+  flatShading = false,
 }: PbrMaterialProps) {
   const maps = usePbrMaps(tex, repeat);
   const ns = useMemo(() => new THREE.Vector2(normalScale, normalScale), [normalScale]);
@@ -126,6 +130,8 @@ export function PbrMaterial({
       opacity={opacity}
       side={side}
       depthWrite={depthWrite}
+      vertexColors={vertexColors}
+      flatShading={flatShading}
     />
   );
 }

@@ -10,8 +10,12 @@ import { CameraPresetId, setUi, useUi } from '../../store/uiStore';
 import { useCycle } from '../../store/cycleStore';
 import { dropletPosition } from '../../science/hydrology';
 import { LabelProjector } from './Label3D';
+import { SHARED_UNIFORMS } from './materials';
+import { radialFadeTexture, skyBackdropTexture } from './proceduralTextures';
 
-export const BACKGROUND = '#dad7d2';
+export const BACKGROUND = '#e6eef2';
+/** Key light (sun) position — shared with water glints. */
+export const SUN_POSITION: [number, number, number] = [-7.5, 13, 8.5];
 export const GROUND_Y = 0;
 
 export interface CameraGoal {
@@ -141,38 +145,83 @@ function cyclePhaseSnapshot() {
   return cycleStore.get().phase;
 }
 
-const DaylightStudio: React.FC = () => (
-  <Environment resolution={256} frames={1} environmentIntensity={0.92}>
-    <mesh scale={60}>
-      <sphereGeometry args={[1, 32, 16]} />
-      <meshBasicMaterial color="#6d8196" side={THREE.BackSide} />
-    </mesh>
-    <Lightformer form="rect" intensity={4.2} color="#ffffff" position={[0, 10, -8]} rotation={[Math.PI / 2 + 0.6, 0, 0]} scale={[24, 8, 1]} />
-    <Lightformer form="rect" intensity={5.5} color="#e6f4ff" position={[-12, 5, 5]} rotation={[0, Math.PI / 2.5, 0]} scale={[3, 12, 1]} />
-    <Lightformer form="rect" intensity={4.8} color="#fff3dc" position={[12, 5, -3]} rotation={[0, -Math.PI / 1.6, 0]} scale={[3, 12, 1]} />
-    <Lightformer form="rect" intensity={1.8} color="#ffffff" position={[0, 3, 16]} scale={[20, 6, 1]} />
-    <Lightformer form="rect" intensity={1.1} color="#e3e8ed" position={[0, -8, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[40, 40, 1]} />
-  </Environment>
-);
+const SKY_TOP = '#8fbfe3';
+const SKY_HORIZON = '#f4efe4';
 
-const Ground: React.FC = () => (
-  <mesh position={[0, GROUND_Y - 0.004, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-    <circleGeometry args={[80, 64]} />
-    <meshStandardMaterial color="#e3e7ec" roughness={0.94} metalness={0} />
-  </mesh>
-);
+/** Generated studio-daylight environment: gradient sky dome + soft light cards. */
+const DaylightStudio: React.FC = () => {
+  const skyMat = React.useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        depthWrite: false,
+        uniforms: {
+          top: { value: new THREE.Color(SKY_TOP) },
+          horizon: { value: new THREE.Color(SKY_HORIZON) },
+          ground: { value: new THREE.Color('#b9ad98') },
+        },
+        vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+        fragmentShader: `uniform vec3 top; uniform vec3 horizon; uniform vec3 ground; varying vec3 vDir;
+          void main(){ float h = vDir.y; vec3 c = h > 0.0 ? mix(horizon, top, pow(h, 0.6)) : mix(horizon, ground, pow(-h, 0.45));
+          gl_FragColor = vec4(c * 0.85, 1.0); }`,
+      }),
+    []
+  );
+  return (
+    <Environment resolution={256} frames={1} environmentIntensity={0.85}>
+      <mesh scale={60} material={skyMat}>
+        <sphereGeometry args={[1, 32, 16]} />
+      </mesh>
+      {/* warm key "sun window" matching the directional light */}
+      <Lightformer form="circle" intensity={14} color="#fff1d6" position={[-22, 40, 24]} scale={9} target={[0, 0, 0]} />
+      {/* broad overhead softbox */}
+      <Lightformer form="rect" intensity={2.4} color="#ffffff" position={[0, 14, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[26, 14, 1]} />
+      {/* cool sky fill from the right, warm bounce from the front */}
+      <Lightformer form="rect" intensity={2.6} color="#dcecff" position={[16, 6, 4]} rotation={[0, -Math.PI / 2, 0]} scale={[4, 14, 1]} />
+      <Lightformer form="rect" intensity={1.4} color="#fff4e2" position={[0, 3, 18]} scale={[22, 5, 1]} />
+      {/* thin highlight strips for crisp water/glass reflections */}
+      <Lightformer form="rect" intensity={6} color="#ffffff" position={[-6, 9, -14]} rotation={[0.4, 0, 0]} scale={[14, 0.8, 1]} />
+      <Lightformer form="rect" intensity={4} color="#ffffff" position={[8, 7, -12]} rotation={[0.3, 0, 0]} scale={[0.8, 10, 1]} />
+    </Environment>
+  );
+};
 
-const DynamicFog: React.FC = () => {
-  const ref = useRef<THREE.Fog>(null);
-  useFrame(({ camera, controls }) => {
-    const t = (controls as unknown as { target?: THREE.Vector3 } | null)?.target;
-    const d = t ? camera.position.distanceTo(t) : 20;
-    if (ref.current) {
-      ref.current.near = d + 10;
-      ref.current.far = d + 44;
-    }
+/** Shadow-catcher floor: the diorama floats on the sky backdrop with a soft shadow + contact blob. */
+const Ground: React.FC = () => {
+  const blob = radialFadeTexture();
+  return (
+    <group>
+      <mesh position={[0, GROUND_Y - 0.002, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <circleGeometry args={[40, 48]} />
+        <shadowMaterial transparent opacity={0.2} color="#3d3424" depthWrite={false} />
+      </mesh>
+      <mesh position={[0, GROUND_Y - 0.001, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={-1}>
+        <planeGeometry args={[19, 12]} />
+        <meshBasicMaterial color="#4a3d2a" alphaMap={blob} transparent opacity={0.28} depthWrite={false} />
+      </mesh>
+    </group>
+  );
+};
+
+/** Drives the shared shader clock (water ripples, groundwater glints). */
+const SharedClock: React.FC = () => {
+  useFrame((_, dt) => {
+    SHARED_UNIFORMS.uTime.value += Math.min(0.05, dt);
   });
-  return <fog ref={ref} attach="fog" args={[BACKGROUND, 30, 72]} />;
+  return null;
+};
+
+/** Screen-space sky gradient background (cheap, looks right with the paper HUD). */
+const SkyBackdrop: React.FC = () => {
+  const scene = useThree((s) => s.scene);
+  useEffect(() => {
+    const prev = scene.background;
+    scene.background = skyBackdropTexture();
+    return () => {
+      scene.background = prev;
+    };
+  }, [scene]);
+  return null;
 };
 
 export const Viewport: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -182,44 +231,44 @@ export const Viewport: React.FC<{ children: React.ReactNode }> = ({ children }) 
   return (
     <div data-viewport className="fixed inset-0 h-screen w-screen" style={{ background: BACKGROUND }}>
       <Canvas
-        shadows="soft"
+        shadows="percentage"
         flat
         dpr={high ? [1, 2] : 1}
         camera={{ position: [7, 6.5, 13.5], fov: FOV, near: 0.1, far: 200 }}
         gl={{ antialias: false, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: true }}
       >
         <PerformanceMonitor onDecline={() => setUi({ quality: 'balanced' })} flipflops={2} />
-        <color attach="background" args={[BACKGROUND]} />
-        <DynamicFog />
+        <SkyBackdrop />
+        <SharedClock />
         <DaylightStudio />
-        <ambientLight intensity={0.14} />
-        <hemisphereLight args={['#f0f9ff', '#c9beab', 0.3]} />
+        <hemisphereLight args={['#dceefc', '#c8b89c', 0.55]} />
         <directionalLight
-          position={[8, 14, 9]}
-          intensity={2.4}
-          color="#fff9ef"
+          position={SUN_POSITION}
+          intensity={3.1}
+          color="#fff2dc"
           castShadow
           shadow-mapSize-width={high ? 2048 : 1024}
           shadow-mapSize-height={high ? 2048 : 1024}
-          shadow-camera-left={-12}
-          shadow-camera-right={12}
-          shadow-camera-top={12}
-          shadow-camera-bottom={-10}
-          shadow-camera-near={1}
-          shadow-camera-far={48}
-          shadow-bias={-0.0004}
-          shadow-normalBias={0.03}
-          shadow-radius={5}
+          shadow-camera-left={-11}
+          shadow-camera-right={11}
+          shadow-camera-top={10}
+          shadow-camera-bottom={-9}
+          shadow-camera-near={2}
+          shadow-camera-far={50}
+          shadow-bias={-0.0003}
+          shadow-normalBias={0.025}
+          shadow-radius={high ? 4 : 2.5}
         />
         <CameraRig />
         <LabelProjector />
         <Ground />
         <Suspense fallback={null}>{children}</Suspense>
         <EffectComposer multisampling={0} enableNormalPass={false}>
-          {high ? <N8AO aoRadius={0.55} distanceFalloff={0.6} intensity={1.6} quality="medium" halfRes /> : <></>}
-          <Bloom mipmapBlur luminanceThreshold={1.08} luminanceSmoothing={0.22} intensity={0.45} radius={0.55} />
+          {high ? <N8AO aoRadius={0.45} distanceFalloff={0.5} intensity={1.35} quality="medium" halfRes /> : <></>}
+          <Bloom mipmapBlur luminanceThreshold={1.45} luminanceSmoothing={0.2} intensity={high ? 0.7 : 0.5} radius={0.72} />
+          {/* Khronos PBR Neutral: filmic highlight roll-off while keeping the paper-white backdrop & HUD colours true */}
           <ToneMapping mode={ToneMappingMode.NEUTRAL} />
-          <Vignette offset={0.36} darkness={0.26} />
+          <Vignette offset={0.42} darkness={0.18} />
           <SMAA />
         </EffectComposer>
       </Canvas>
