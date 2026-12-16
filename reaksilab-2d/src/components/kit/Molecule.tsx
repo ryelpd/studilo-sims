@@ -17,7 +17,7 @@ export const ATOM_SIZE: Record<El, number> = { H: 0.62, O: 0.9, Cl: 1.08, Mg: 1.
 export function atomHref(el: El): string | null {
   for (const set of ['atom', 'atom2']) {
     const it = getSheet(set)?.items[el];
-    if (it) return `/assets/layers/${set}/${it.file}`;
+    if (it) return `${import.meta.env.BASE_URL}assets/layers/${set}/${it.file}`;
   }
   return null;
 }

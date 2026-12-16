@@ -20,7 +20,8 @@ const CAMERA_FOV = 30;
 const FIT_WIDTH = 19.5;
 const FIT_HEIGHT = 11.5;
 const LOOK_AT = new THREE.Vector3(0, 0.2, 0);
-const BACKGROUND = '#dfe4ea';
+/** neutral desk-grey backdrop (the HUD's white paper sits on it) */
+const BACKGROUND = '#dad7d2';
 
 function fitDistance(aspect: number) {
   const halfV = THREE.MathUtils.degToRad(CAMERA_FOV / 2);
@@ -78,7 +79,7 @@ const StudioEnvironment: React.FC = () => (
   <Environment resolution={512} frames={1} environmentIntensity={1}>
     <mesh scale={60}>
       <sphereGeometry args={[1, 32, 16]} />
-      <meshBasicMaterial color="#3a4048" side={THREE.BackSide} />
+      <meshBasicMaterial color="#3d3b38" side={THREE.BackSide} />
     </mesh>
     <Lightformer
       form="rect"
@@ -125,7 +126,7 @@ const TABLE_HEIGHT = 15;
 
 const LabTable: React.FC = () => {
   const topY = TABLE_TOP_Y;
-  const woodSrc = useTexture('/textures/wood-rough.webp');
+  const woodSrc = useTexture(`${import.meta.env.BASE_URL}textures/wood-rough.webp`);
 
   const wood = useMemo(() => {
     const t = woodSrc.clone();
@@ -198,7 +199,7 @@ const LabTable: React.FC = () => {
 
       <mesh position={[0, floorY, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[240, 240]} />
-        <meshStandardMaterial color="#c9ced4" roughness={0.95} metalness={0} />
+        <meshStandardMaterial color="#cdc9c3" roughness={0.95} metalness={0} />
       </mesh>
     </group>
   );
@@ -275,6 +276,8 @@ export const SceneViewport: React.FC<SceneViewportProps> = ({ children }) => {
           <SMAA />
         </EffectComposer>
       </Canvas>
+      {/* paper grain over the 3D view, under the HUD */}
+      <div className="paper-overlay" />
     </div>
   );
 };

@@ -116,10 +116,10 @@ export const IllustrationCard: React.FC<{ id: string; x: number; y: number; w: n
         </clipPath>
       </defs>
       <rect x={x} y={y} width={w} height={h} rx={r} fill="#fff" filter="url(#card-shadow)" />
-      <image href={`/assets/illustrations/${id}.jpg`} x={x} y={y} width={w} height={h} preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clip})`} />
+      <image href={`${import.meta.env.BASE_URL}assets/illustrations/${id}.jpg`} x={x} y={y} width={w} height={h} preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clip})`} />
       <rect x={x} y={y} width={w} height={h} rx={r} fill="none" stroke="#e2e8f0" strokeWidth={2} />
     </g>
   );
 };
 
-export const illustrationUrl = (id: string) => `/assets/illustrations/${id}.jpg`;
+export const illustrationUrl = (id: string) => `${import.meta.env.BASE_URL}assets/illustrations/${id}.jpg`;

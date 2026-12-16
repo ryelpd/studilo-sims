@@ -23,7 +23,7 @@ export const ItemArt: React.FC<{ layer: string; cx: number; bottom: number; maxW
   const s = Math.min(maxH / tallest, maxW / widest);
   const w = l.bbox[2] * s;
   const h = l.bbox[3] * s;
-  return <image href={`/assets/layers/${SET}/${l.file}`} x={cx - w / 2} y={bottom - h} width={w} height={h} preserveAspectRatio="none" opacity={opacity} pointerEvents="none" />;
+  return <image href={`${import.meta.env.BASE_URL}assets/layers/${SET}/${l.file}`} x={cx - w / 2} y={bottom - h} width={w} height={h} preserveAspectRatio="none" opacity={opacity} pointerEvents="none" />;
 };
 
 export const Shelf: React.FC<{ sel: CompoundId; x: number; y: number; w: number; h: number }> = ({ sel, x, y, w, h }) => {

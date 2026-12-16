@@ -31,8 +31,8 @@ export const EyeLabScene: React.FC = () => {
     eyePatient,
   } = useOptics();
 
-  const irisTex = useLoader(THREE.TextureLoader, '/textures/eye-iris.webp');
-  const scleraTex = useLoader(THREE.TextureLoader, '/textures/eye-sclera.webp');
+  const irisTex = useLoader(THREE.TextureLoader, `${import.meta.env.BASE_URL}textures/eye-iris.webp`);
+  const scleraTex = useLoader(THREE.TextureLoader, `${import.meta.env.BASE_URL}textures/eye-sclera.webp`);
 
   const optics = useMemo(
     () =>

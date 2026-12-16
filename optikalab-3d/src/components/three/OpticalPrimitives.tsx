@@ -510,7 +510,7 @@ export const OpticalRail3D: React.FC<OpticalRail3DProps> = ({
                   <meshStandardMaterial color="#0f172a" metalness={0.3} roughness={0.4} />
                 </mesh>
                 <Billboard position={[0, -0.35, 0.1]}>
-                  <Text fontSize={0.28} color="#0f172a" anchorX="center" anchorY="middle" outlineWidth={0.012} outlineColor="#ffffff">
+                  <Text fontSize={0.28} color="#222120" anchorX="center" anchorY="middle" outlineWidth={0.012} outlineColor="#ffffff">
                     {m.label}
                   </Text>
                 </Billboard>

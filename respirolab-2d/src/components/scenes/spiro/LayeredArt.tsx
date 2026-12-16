@@ -11,7 +11,7 @@ import React, { useEffect, useState } from 'react';
  * the base image. Files are resolved relative to the manifest folder.
  * ========================================================================== */
 
-export const LAYERS_ROOT = '/assets/layers';
+export const LAYERS_ROOT = `${import.meta.env.BASE_URL}assets/layers`;
 
 export interface ArtLayer {
   id: string;

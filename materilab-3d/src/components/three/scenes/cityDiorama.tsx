@@ -718,7 +718,7 @@ export const CityAirDiorama: React.FC<{
   const pollution = 1 - quality;
   const gable = useGableGeometry();
   const blinkRef = useRef<THREE.MeshBasicMaterial>(null);
-  const woodSrc = useTexture('/textures/wood-rough.webp');
+  const woodSrc = useTexture(`${import.meta.env.BASE_URL}textures/wood-rough.webp`);
   const wood = useMemo(() => {
     const t = woodSrc.clone();
     t.wrapS = t.wrapT = THREE.RepeatWrapping;

@@ -31,7 +31,7 @@ import { downloadStagePng } from '../../../store/exportData';
 const Icon: React.FC<{ set: string; id: string; className?: string }> = ({ set, id, className = 'h-8 w-8' }) => {
   const it = getSheet(set)?.items[id];
   if (!it) return null;
-  return <img src={`/assets/layers/${set}/${it.file}`} alt="" className={`${className} shrink-0 object-contain`} draggable={false} />;
+  return <img src={`${import.meta.env.BASE_URL}assets/layers/${set}/${it.file}`} alt="" className={`${className} shrink-0 object-contain`} draggable={false} />;
 };
 
 const planData = () => {

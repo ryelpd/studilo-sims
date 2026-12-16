@@ -18,7 +18,7 @@ export interface AssetEntry {
 
 export const ASSET_MANIFEST: Record<string, AssetEntry> = {
   "cells/animal/empty-shell": {
-    "url": "/assets/cells/animal/empty-shell.webp",
+    "url": `${import.meta.env.BASE_URL}assets/cells/animal/empty-shell.webp`,
     "width": 1200,
     "height": 1200,
     "bbox": {
@@ -31,7 +31,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "cells/animal/layers/0-shell": {
-    "url": "/assets/cells/animal/layers/0-shell.webp",
+    "url": `${import.meta.env.BASE_URL}assets/cells/animal/layers/0-shell.webp`,
     "width": 1200,
     "height": 1200,
     "bbox": {
@@ -44,7 +44,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "cells/animal/layers/1-nucleus-er": {
-    "url": "/assets/cells/animal/layers/1-nucleus-er.webp",
+    "url": `${import.meta.env.BASE_URL}assets/cells/animal/layers/1-nucleus-er.webp`,
     "width": 1200,
     "height": 1200,
     "bbox": {
@@ -57,7 +57,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "cells/animal/layers/2-mito-golgi": {
-    "url": "/assets/cells/animal/layers/2-mito-golgi.webp",
+    "url": `${import.meta.env.BASE_URL}assets/cells/animal/layers/2-mito-golgi.webp`,
     "width": 1200,
     "height": 1200,
     "bbox": {
@@ -70,7 +70,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "cells/animal/layers/3-vesicles-centrioles": {
-    "url": "/assets/cells/animal/layers/3-vesicles-centrioles.webp",
+    "url": `${import.meta.env.BASE_URL}assets/cells/animal/layers/3-vesicles-centrioles.webp`,
     "width": 1200,
     "height": 1200,
     "bbox": {
@@ -83,7 +83,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "cells/animal/master": {
-    "url": "/assets/cells/animal/master.webp",
+    "url": `${import.meta.env.BASE_URL}assets/cells/animal/master.webp`,
     "width": 1200,
     "height": 1200,
     "bbox": {
@@ -96,7 +96,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "cells/plant/empty-shell": {
-    "url": "/assets/cells/plant/empty-shell.webp",
+    "url": `${import.meta.env.BASE_URL}assets/cells/plant/empty-shell.webp`,
     "width": 1200,
     "height": 1200,
     "bbox": {
@@ -109,7 +109,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "cells/plant/layers/0-wall-membrane": {
-    "url": "/assets/cells/plant/layers/0-wall-membrane.webp",
+    "url": `${import.meta.env.BASE_URL}assets/cells/plant/layers/0-wall-membrane.webp`,
     "width": 1200,
     "height": 1200,
     "bbox": {
@@ -122,7 +122,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "cells/plant/layers/1-vacuole": {
-    "url": "/assets/cells/plant/layers/1-vacuole.webp",
+    "url": `${import.meta.env.BASE_URL}assets/cells/plant/layers/1-vacuole.webp`,
     "width": 1200,
     "height": 1200,
     "bbox": {
@@ -135,7 +135,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "cells/plant/layers/2-nucleus-er-golgi": {
-    "url": "/assets/cells/plant/layers/2-nucleus-er-golgi.webp",
+    "url": `${import.meta.env.BASE_URL}assets/cells/plant/layers/2-nucleus-er-golgi.webp`,
     "width": 1200,
     "height": 1200,
     "bbox": {
@@ -148,7 +148,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "cells/plant/layers/3-chloro-mito": {
-    "url": "/assets/cells/plant/layers/3-chloro-mito.webp",
+    "url": `${import.meta.env.BASE_URL}assets/cells/plant/layers/3-chloro-mito.webp`,
     "width": 1200,
     "height": 1200,
     "bbox": {
@@ -161,7 +161,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "cells/plant/master": {
-    "url": "/assets/cells/plant/master.webp",
+    "url": `${import.meta.env.BASE_URL}assets/cells/plant/master.webp`,
     "width": 1200,
     "height": 1200,
     "bbox": {
@@ -174,7 +174,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "cross-sections/leaf/layers/0-epidermis": {
-    "url": "/assets/cross-sections/leaf/layers/0-epidermis.webp",
+    "url": `${import.meta.env.BASE_URL}assets/cross-sections/leaf/layers/0-epidermis.webp`,
     "width": 1200,
     "height": 900,
     "bbox": {
@@ -187,7 +187,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "cross-sections/leaf/layers/1-palisade": {
-    "url": "/assets/cross-sections/leaf/layers/1-palisade.webp",
+    "url": `${import.meta.env.BASE_URL}assets/cross-sections/leaf/layers/1-palisade.webp`,
     "width": 1200,
     "height": 900,
     "bbox": {
@@ -200,7 +200,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "cross-sections/leaf/layers/2-spongy": {
-    "url": "/assets/cross-sections/leaf/layers/2-spongy.webp",
+    "url": `${import.meta.env.BASE_URL}assets/cross-sections/leaf/layers/2-spongy.webp`,
     "width": 1200,
     "height": 900,
     "bbox": {
@@ -213,7 +213,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "cross-sections/leaf/layers/3-vascular": {
-    "url": "/assets/cross-sections/leaf/layers/3-vascular.webp",
+    "url": `${import.meta.env.BASE_URL}assets/cross-sections/leaf/layers/3-vascular.webp`,
     "width": 1200,
     "height": 900,
     "bbox": {
@@ -226,7 +226,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "cross-sections/leaf/master": {
-    "url": "/assets/cross-sections/leaf/master.webp",
+    "url": `${import.meta.env.BASE_URL}assets/cross-sections/leaf/master.webp`,
     "width": 1200,
     "height": 900,
     "bbox": {
@@ -239,7 +239,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "cross-sections/stomach/layers/0-epitel": {
-    "url": "/assets/cross-sections/stomach/layers/0-epitel.webp",
+    "url": `${import.meta.env.BASE_URL}assets/cross-sections/stomach/layers/0-epitel.webp`,
     "width": 1200,
     "height": 900,
     "bbox": {
@@ -252,7 +252,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "cross-sections/stomach/layers/1-ikat": {
-    "url": "/assets/cross-sections/stomach/layers/1-ikat.webp",
+    "url": `${import.meta.env.BASE_URL}assets/cross-sections/stomach/layers/1-ikat.webp`,
     "width": 1200,
     "height": 900,
     "bbox": {
@@ -265,7 +265,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "cross-sections/stomach/layers/2-otot": {
-    "url": "/assets/cross-sections/stomach/layers/2-otot.webp",
+    "url": `${import.meta.env.BASE_URL}assets/cross-sections/stomach/layers/2-otot.webp`,
     "width": 1200,
     "height": 900,
     "bbox": {
@@ -278,7 +278,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "cross-sections/stomach/layers/3-saraf": {
-    "url": "/assets/cross-sections/stomach/layers/3-saraf.webp",
+    "url": `${import.meta.env.BASE_URL}assets/cross-sections/stomach/layers/3-saraf.webp`,
     "width": 1200,
     "height": 900,
     "bbox": {
@@ -291,7 +291,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "cross-sections/stomach/master": {
-    "url": "/assets/cross-sections/stomach/master.webp",
+    "url": `${import.meta.env.BASE_URL}assets/cross-sections/stomach/master.webp`,
     "width": 1200,
     "height": 900,
     "bbox": {
@@ -304,7 +304,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "hierarchy/cardiac-muscle-cell": {
-    "url": "/assets/hierarchy/cardiac-muscle-cell.webp",
+    "url": `${import.meta.env.BASE_URL}assets/hierarchy/cardiac-muscle-cell.webp`,
     "width": 512,
     "height": 512,
     "bbox": {
@@ -317,7 +317,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "hierarchy/palisade-cell": {
-    "url": "/assets/hierarchy/palisade-cell.webp",
+    "url": `${import.meta.env.BASE_URL}assets/hierarchy/palisade-cell.webp`,
     "width": 512,
     "height": 512,
     "bbox": {
@@ -330,7 +330,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "hierarchy/smooth-muscle-cell": {
-    "url": "/assets/hierarchy/smooth-muscle-cell.webp",
+    "url": `${import.meta.env.BASE_URL}assets/hierarchy/smooth-muscle-cell.webp`,
     "width": 512,
     "height": 512,
     "bbox": {
@@ -343,7 +343,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "histology/epidermis": {
-    "url": "/assets/histology/epidermis.webp",
+    "url": `${import.meta.env.BASE_URL}assets/histology/epidermis.webp`,
     "width": 640,
     "height": 640,
     "bbox": {
@@ -356,7 +356,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "histology/epitel": {
-    "url": "/assets/histology/epitel.webp",
+    "url": `${import.meta.env.BASE_URL}assets/histology/epitel.webp`,
     "width": 640,
     "height": 640,
     "bbox": {
@@ -369,7 +369,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "histology/floem": {
-    "url": "/assets/histology/floem.webp",
+    "url": `${import.meta.env.BASE_URL}assets/histology/floem.webp`,
     "width": 640,
     "height": 640,
     "bbox": {
@@ -382,7 +382,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "histology/ikat": {
-    "url": "/assets/histology/ikat.webp",
+    "url": `${import.meta.env.BASE_URL}assets/histology/ikat.webp`,
     "width": 640,
     "height": 640,
     "bbox": {
@@ -395,7 +395,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "histology/meristem": {
-    "url": "/assets/histology/meristem.webp",
+    "url": `${import.meta.env.BASE_URL}assets/histology/meristem.webp`,
     "width": 640,
     "height": 640,
     "bbox": {
@@ -408,7 +408,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "histology/otot": {
-    "url": "/assets/histology/otot.webp",
+    "url": `${import.meta.env.BASE_URL}assets/histology/otot.webp`,
     "width": 640,
     "height": 640,
     "bbox": {
@@ -421,7 +421,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "histology/parenkim": {
-    "url": "/assets/histology/parenkim.webp",
+    "url": `${import.meta.env.BASE_URL}assets/histology/parenkim.webp`,
     "width": 640,
     "height": 640,
     "bbox": {
@@ -434,7 +434,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "histology/penyokong": {
-    "url": "/assets/histology/penyokong.webp",
+    "url": `${import.meta.env.BASE_URL}assets/histology/penyokong.webp`,
     "width": 640,
     "height": 640,
     "bbox": {
@@ -447,7 +447,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "histology/saraf": {
-    "url": "/assets/histology/saraf.webp",
+    "url": `${import.meta.env.BASE_URL}assets/histology/saraf.webp`,
     "width": 640,
     "height": 640,
     "bbox": {
@@ -460,7 +460,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "histology/xilem": {
-    "url": "/assets/histology/xilem.webp",
+    "url": `${import.meta.env.BASE_URL}assets/histology/xilem.webp`,
     "width": 640,
     "height": 640,
     "bbox": {
@@ -473,7 +473,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "organelles/badan_golgi": {
-    "url": "/assets/organelles/badan_golgi.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organelles/badan_golgi.webp`,
     "width": 512,
     "height": 512,
     "bbox": {
@@ -486,7 +486,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "organelles/dinding_sel": {
-    "url": "/assets/organelles/dinding_sel.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organelles/dinding_sel.webp`,
     "width": 512,
     "height": 512,
     "bbox": {
@@ -499,7 +499,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "organelles/kloroplas": {
-    "url": "/assets/organelles/kloroplas.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organelles/kloroplas.webp`,
     "width": 512,
     "height": 512,
     "bbox": {
@@ -512,7 +512,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "organelles/lisosom": {
-    "url": "/assets/organelles/lisosom.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organelles/lisosom.webp`,
     "width": 512,
     "height": 512,
     "bbox": {
@@ -525,7 +525,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "organelles/membran_sel": {
-    "url": "/assets/organelles/membran_sel.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organelles/membran_sel.webp`,
     "width": 512,
     "height": 512,
     "bbox": {
@@ -538,7 +538,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "organelles/mitokondria": {
-    "url": "/assets/organelles/mitokondria.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organelles/mitokondria.webp`,
     "width": 512,
     "height": 512,
     "bbox": {
@@ -551,7 +551,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "organelles/nukleus": {
-    "url": "/assets/organelles/nukleus.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organelles/nukleus.webp`,
     "width": 512,
     "height": 512,
     "bbox": {
@@ -564,7 +564,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "organelles/retikulum_endoplasma": {
-    "url": "/assets/organelles/retikulum_endoplasma.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organelles/retikulum_endoplasma.webp`,
     "width": 512,
     "height": 512,
     "bbox": {
@@ -577,7 +577,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "organelles/ribosom": {
-    "url": "/assets/organelles/ribosom.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organelles/ribosom.webp`,
     "width": 512,
     "height": 512,
     "bbox": {
@@ -590,7 +590,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "organelles/sentriol": {
-    "url": "/assets/organelles/sentriol.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organelles/sentriol.webp`,
     "width": 512,
     "height": 512,
     "bbox": {
@@ -603,7 +603,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "organelles/sitoplasma": {
-    "url": "/assets/organelles/sitoplasma.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organelles/sitoplasma.webp`,
     "width": 512,
     "height": 512,
     "bbox": {
@@ -616,7 +616,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "organelles/vakuola": {
-    "url": "/assets/organelles/vakuola.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organelles/vakuola.webp`,
     "width": 512,
     "height": 512,
     "bbox": {
@@ -629,7 +629,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "organs/human/body-base": {
-    "url": "/assets/organs/human/body-base.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/human/body-base.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -642,7 +642,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "organs/human/circulatory/jantung": {
-    "url": "/assets/organs/human/circulatory/jantung.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/human/circulatory/jantung.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -653,10 +653,10 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
       "cx": 513.3,
       "cy": 457.9
     },
-    "thumbUrl": "/assets/thumbs/organs/human/circulatory/jantung.webp"
+    "thumbUrl": `${import.meta.env.BASE_URL}assets/thumbs/organs/human/circulatory/jantung.webp`
   },
   "organs/human/circulatory/pembuluh_darah": {
-    "url": "/assets/organs/human/circulatory/pembuluh_darah.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/human/circulatory/pembuluh_darah.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -667,10 +667,10 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
       "cx": 500.0,
       "cy": 530.8
     },
-    "thumbUrl": "/assets/thumbs/organs/human/circulatory/pembuluh_darah.webp"
+    "thumbUrl": `${import.meta.env.BASE_URL}assets/thumbs/organs/human/circulatory/pembuluh_darah.webp`
   },
   "organs/human/circulatory-master": {
-    "url": "/assets/organs/human/circulatory-master.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/human/circulatory-master.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -683,7 +683,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "organs/human/digestive/kerongkongan": {
-    "url": "/assets/organs/human/digestive/kerongkongan.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/human/digestive/kerongkongan.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -694,10 +694,10 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
       "cx": 515.6,
       "cy": 422.1
     },
-    "thumbUrl": "/assets/thumbs/organs/human/digestive/kerongkongan.webp"
+    "thumbUrl": `${import.meta.env.BASE_URL}assets/thumbs/organs/human/digestive/kerongkongan.webp`
   },
   "organs/human/digestive/lambung": {
-    "url": "/assets/organs/human/digestive/lambung.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/human/digestive/lambung.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -708,10 +708,10 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
       "cx": 518.9,
       "cy": 573.8
     },
-    "thumbUrl": "/assets/thumbs/organs/human/digestive/lambung.webp"
+    "thumbUrl": `${import.meta.env.BASE_URL}assets/thumbs/organs/human/digestive/lambung.webp`
   },
   "organs/human/digestive/mulut": {
-    "url": "/assets/organs/human/digestive/mulut.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/human/digestive/mulut.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -722,10 +722,10 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
       "cx": 500.0,
       "cy": 245.8
     },
-    "thumbUrl": "/assets/thumbs/organs/human/digestive/mulut.webp"
+    "thumbUrl": `${import.meta.env.BASE_URL}assets/thumbs/organs/human/digestive/mulut.webp`
   },
   "organs/human/digestive/usus_besar": {
-    "url": "/assets/organs/human/digestive/usus_besar.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/human/digestive/usus_besar.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -736,10 +736,10 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
       "cx": 500.0,
       "cy": 745.8
     },
-    "thumbUrl": "/assets/thumbs/organs/human/digestive/usus_besar.webp"
+    "thumbUrl": `${import.meta.env.BASE_URL}assets/thumbs/organs/human/digestive/usus_besar.webp`
   },
   "organs/human/digestive/usus_halus": {
-    "url": "/assets/organs/human/digestive/usus_halus.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/human/digestive/usus_halus.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -750,10 +750,10 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
       "cx": 503.9,
       "cy": 734.2
     },
-    "thumbUrl": "/assets/thumbs/organs/human/digestive/usus_halus.webp"
+    "thumbUrl": `${import.meta.env.BASE_URL}assets/thumbs/organs/human/digestive/usus_halus.webp`
   },
   "organs/human/digestive-master": {
-    "url": "/assets/organs/human/digestive-master.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/human/digestive-master.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -766,7 +766,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "organs/human/excretory/ginjal": {
-    "url": "/assets/organs/human/excretory/ginjal.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/human/excretory/ginjal.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -777,10 +777,10 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
       "cx": 500.0,
       "cy": 625.4
     },
-    "thumbUrl": "/assets/thumbs/organs/human/excretory/ginjal.webp"
+    "thumbUrl": `${import.meta.env.BASE_URL}assets/thumbs/organs/human/excretory/ginjal.webp`
   },
   "organs/human/excretory/kandung_kemih": {
-    "url": "/assets/organs/human/excretory/kandung_kemih.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/human/excretory/kandung_kemih.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -791,10 +791,10 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
       "cx": 500.0,
       "cy": 847.5
     },
-    "thumbUrl": "/assets/thumbs/organs/human/excretory/kandung_kemih.webp"
+    "thumbUrl": `${import.meta.env.BASE_URL}assets/thumbs/organs/human/excretory/kandung_kemih.webp`
   },
   "organs/human/excretory/kulit_paru": {
-    "url": "/assets/organs/human/excretory/kulit_paru.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/human/excretory/kulit_paru.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -805,10 +805,10 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
       "cx": 500.0,
       "cy": 525.0
     },
-    "thumbUrl": "/assets/thumbs/organs/human/excretory/kulit_paru.webp"
+    "thumbUrl": `${import.meta.env.BASE_URL}assets/thumbs/organs/human/excretory/kulit_paru.webp`
   },
   "organs/human/excretory/ureter": {
-    "url": "/assets/organs/human/excretory/ureter.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/human/excretory/ureter.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -819,10 +819,10 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
       "cx": 500.6,
       "cy": 716.7
     },
-    "thumbUrl": "/assets/thumbs/organs/human/excretory/ureter.webp"
+    "thumbUrl": `${import.meta.env.BASE_URL}assets/thumbs/organs/human/excretory/ureter.webp`
   },
   "organs/human/excretory-master": {
-    "url": "/assets/organs/human/excretory-master.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/human/excretory-master.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -835,7 +835,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "organs/human/respiratory/bronkus": {
-    "url": "/assets/organs/human/respiratory/bronkus.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/human/respiratory/bronkus.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -846,10 +846,10 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
       "cx": 502.2,
       "cy": 448.8
     },
-    "thumbUrl": "/assets/thumbs/organs/human/respiratory/bronkus.webp"
+    "thumbUrl": `${import.meta.env.BASE_URL}assets/thumbs/organs/human/respiratory/bronkus.webp`
   },
   "organs/human/respiratory/hidung": {
-    "url": "/assets/organs/human/respiratory/hidung.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/human/respiratory/hidung.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -860,10 +860,10 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
       "cx": 500.0,
       "cy": 227.9
     },
-    "thumbUrl": "/assets/thumbs/organs/human/respiratory/hidung.webp"
+    "thumbUrl": `${import.meta.env.BASE_URL}assets/thumbs/organs/human/respiratory/hidung.webp`
   },
   "organs/human/respiratory/paru_paru": {
-    "url": "/assets/organs/human/respiratory/paru_paru.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/human/respiratory/paru_paru.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -874,10 +874,10 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
       "cx": 500.0,
       "cy": 466.7
     },
-    "thumbUrl": "/assets/thumbs/organs/human/respiratory/paru_paru.webp"
+    "thumbUrl": `${import.meta.env.BASE_URL}assets/thumbs/organs/human/respiratory/paru_paru.webp`
   },
   "organs/human/respiratory/trakea": {
-    "url": "/assets/organs/human/respiratory/trakea.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/human/respiratory/trakea.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -888,10 +888,10 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
       "cx": 500.0,
       "cy": 362.1
     },
-    "thumbUrl": "/assets/thumbs/organs/human/respiratory/trakea.webp"
+    "thumbUrl": `${import.meta.env.BASE_URL}assets/thumbs/organs/human/respiratory/trakea.webp`
   },
   "organs/human/respiratory-master": {
-    "url": "/assets/organs/human/respiratory-master.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/human/respiratory-master.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -904,7 +904,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "organs/plant/layers/akar": {
-    "url": "/assets/organs/plant/layers/akar.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/plant/layers/akar.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -915,10 +915,10 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
       "cx": 498.3,
       "cy": 836.7
     },
-    "thumbUrl": "/assets/thumbs/organs/plant/layers/akar.webp"
+    "thumbUrl": `${import.meta.env.BASE_URL}assets/thumbs/organs/plant/layers/akar.webp`
   },
   "organs/plant/layers/batang": {
-    "url": "/assets/organs/plant/layers/batang.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/plant/layers/batang.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -929,10 +929,10 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
       "cx": 495.6,
       "cy": 434.2
     },
-    "thumbUrl": "/assets/thumbs/organs/plant/layers/batang.webp"
+    "thumbUrl": `${import.meta.env.BASE_URL}assets/thumbs/organs/plant/layers/batang.webp`
   },
   "organs/plant/layers/bunga_buah": {
-    "url": "/assets/organs/plant/layers/bunga_buah.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/plant/layers/bunga_buah.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -943,10 +943,10 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
       "cx": 459.4,
       "cy": 233.3
     },
-    "thumbUrl": "/assets/thumbs/organs/plant/layers/bunga_buah.webp"
+    "thumbUrl": `${import.meta.env.BASE_URL}assets/thumbs/organs/plant/layers/bunga_buah.webp`
   },
   "organs/plant/layers/daun": {
-    "url": "/assets/organs/plant/layers/daun.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/plant/layers/daun.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -957,10 +957,10 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
       "cx": 508.3,
       "cy": 305.8
     },
-    "thumbUrl": "/assets/thumbs/organs/plant/layers/daun.webp"
+    "thumbUrl": `${import.meta.env.BASE_URL}assets/thumbs/organs/plant/layers/daun.webp`
   },
   "organs/plant/master": {
-    "url": "/assets/organs/plant/master.webp",
+    "url": `${import.meta.env.BASE_URL}assets/organs/plant/master.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -976,7 +976,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
 
 export function getAsset(key: string): AssetEntry {
   return ASSET_MANIFEST[key] ?? {
-    url: `/assets/${key}.webp`,
+    url: `${import.meta.env.BASE_URL}assets/${key}.webp`,
     width: 1000,
     height: 1000,
     bbox: { x: 0, y: 0, w: 1000, h: 1000, cx: 500, cy: 500 },

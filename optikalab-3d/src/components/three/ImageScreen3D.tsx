@@ -69,7 +69,7 @@ export const ImageScreen3D: React.FC<Props> = ({ x, shape, picture, label, highl
       <PostMount3D topY={bottomU - 0.06} />
       {label && (
         <Billboard position={[0, frame.centerYU + hU / 2 + 0.35, 0]}>
-          <Text fontSize={0.24} color="#0f172a" anchorX="center" outlineWidth={0.014} outlineColor="#ffffff">
+          <Text fontSize={0.24} color="#222120" anchorX="center" outlineWidth={0.014} outlineColor="#ffffff">
             {label}
           </Text>
         </Billboard>

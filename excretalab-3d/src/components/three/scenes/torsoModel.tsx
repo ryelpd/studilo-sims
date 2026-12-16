@@ -19,7 +19,7 @@ import {
  * Converted (selected parts, decimated, Y-up metres, anterior = +z) into /assets/torso/bp3d_torso.glb.
  * The BodyParts3D release used has no lung parenchyma, so the lungs are procedural, fitted inside its ribcage.
  */
-export const BP3D_URL = '/assets/torso/bp3d_torso.glb';
+export const BP3D_URL = `${import.meta.env.BASE_URL}assets/torso/bp3d_torso.glb`;
 
 /** metres (BodyParts3D space) -> scene units */
 const S = 6.7;

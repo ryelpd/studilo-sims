@@ -13,7 +13,8 @@ const PRESET_POSITIONS: Record<CameraPreset, [number, number, number]> = {
 };
 
 const LOOK_AT = new THREE.Vector3(0, 1.15, 0);
-const BACKGROUND = '#f8fafc';
+/** neutral desk-grey backdrop (the HUD's white paper sits on it) */
+const BACKGROUND = '#dad7d2';
 
 const CameraRig: React.FC = () => {
   const { cameraPreset, cameraNonce } = useRuang();
@@ -88,10 +89,10 @@ export const Viewport3D: React.FC<{ children: React.ReactNode }> = ({ children }
             args={[40, 40]}
             cellSize={0.64}
             cellThickness={0.7}
-            cellColor="#cbd5e1"
+            cellColor="#d2d6dc"
             sectionSize={3.2}
             sectionThickness={1.2}
-            sectionColor="#94a3b8"
+            sectionColor="#a9b1bb"
             fadeDistance={36}
             fadeStrength={1.2}
             infiniteGrid
@@ -101,6 +102,8 @@ export const Viewport3D: React.FC<{ children: React.ReactNode }> = ({ children }
         <CameraRig />
         <Suspense fallback={null}>{children}</Suspense>
       </Canvas>
+      {/* paper grain over the 3D view, under the HUD */}
+      <div className="paper-overlay" />
     </div>
   );
 };

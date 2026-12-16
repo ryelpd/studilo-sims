@@ -45,7 +45,7 @@ export function artMap(m: LayerManifest, x0: number, y0: number, w: number): Art
     p: (pt) => [x(pt[0]), y(pt[1])],
     box: (l) => ({ x: x(l.bbox[0]), y: y(l.bbox[1]), width: l.bbox[2] * s, height: l.bbox[3] * s }),
     layer,
-    href: (f) => `/assets/layers/${m.set}/${typeof f === 'string' ? f : f.file}`,
+    href: (f) => `${import.meta.env.BASE_URL}assets/layers/${m.set}/${typeof f === 'string' ? f : f.file}`,
   };
 }
 

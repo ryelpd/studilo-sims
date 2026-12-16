@@ -62,7 +62,7 @@ const SETS = new Map<string, ArtSet>();
 for (const [path, m] of Object.entries(RAW)) {
   const name = path.split('/').pop()!.replace(/\.json$/, '');
   if (!m || !Array.isArray(m.layers) || !m.width || !m.height) continue;
-  const dir = `/assets/layers/${name}`;
+  const dir = `${import.meta.env.BASE_URL}assets/layers/${name}`;
   const url = (f: string) => (f.startsWith('/') ? f : `${dir}/${f}`);
   SETS.set(name, {
     name,

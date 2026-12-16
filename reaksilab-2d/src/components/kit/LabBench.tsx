@@ -37,7 +37,7 @@ const TILE = { y: 3 * K, h: 134 * K };
  * above, and a plinth + floor below the cabinets.
  */
 export const LabBackdrop: React.FC<{ shelf?: boolean }> = () => {
-  const href = '/assets/layers/lab-meja/base.webp';
+  const href = `${import.meta.env.BASE_URL}assets/layers/lab-meja/base.webp`;
   const W = BG.w;
   // copy k covers [BG.x + kW, BG.x + (k+1)W]; odd copies are mirrored so the edges meet seamlessly
   const copies = [-3, -2, -1, 0, 1, 2, 3].map((k) => {

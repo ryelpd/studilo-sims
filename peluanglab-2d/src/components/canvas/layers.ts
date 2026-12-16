@@ -24,7 +24,7 @@ export interface LayerManifest {
   anchors: Record<string, number[]>;
 }
 
-export const layerHref = (m: LayerManifest, l: LayerInfo) => `/assets/layers/${m.set}/${l.file}`;
+export const layerHref = (m: LayerManifest, l: LayerInfo) => `${import.meta.env.BASE_URL}assets/layers/${m.set}/${l.file}`;
 
 export function layerById(m: LayerManifest, id: string): LayerInfo {
   const l = m.layers.find((x) => x.id === id);

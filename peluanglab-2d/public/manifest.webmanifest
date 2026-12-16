@@ -2,7 +2,7 @@
     "name":  "Simulasi Percobaan Acak \u0026 Peluang Empiris",
     "short_name":  "Simulasi Percobaan Acak \u0026 Peluang Empiris",
     "description":  "Simulasi interaktif Matematika SMP Fase D: ruang sampel, kejadian pasti \u0026 mustahil, peluang teoretis, frekuensi harapan, frekuensi relatif, dan peluang dari data statistika.",
-    "start_url":  "/",
+    "start_url":  "./",
     "display":  "standalone",
     "background_color":  "#f8fafc",
     "theme_color":  "#4f46e5",

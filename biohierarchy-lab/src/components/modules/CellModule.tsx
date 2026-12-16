@@ -861,10 +861,10 @@ export const CellModule: React.FC = () => {
             <>
               <div
                 data-no-pan="true"
-                className="pointer-events-auto hidden lg:flex fixed left-5 top-1/2 -translate-y-1/2 w-[240px] max-h-[60vh] frosted-hud rounded-2xl p-3.5 flex-col gap-2"
+                className="pointer-events-auto hidden lg:flex fixed left-5 top-1/2 -translate-y-1/2 w-[240px] max-h-[60vh] frosted-hud paper-taped rounded-2xl p-3.5 pt-4 flex-col gap-2"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-900">
+                  <span className="font-hand text-[16px] font-bold text-slate-900 leading-none">
                     {activeCell === 'animal' ? 'Organel Sel Hewan' : 'Organel Sel Tumbuhan'}
                   </span>
                   <span className="text-[11px] font-mono-tech text-slate-500">
@@ -1044,7 +1044,7 @@ export const CellModule: React.FC = () => {
 
               <div
                 data-no-pan="true"
-                className="pointer-events-auto fixed left-4 right-4 bottom-4 lg:left-auto lg:right-5 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 lg:w-[300px] frosted-hud rounded-2xl p-3 space-y-2"
+                className="pointer-events-auto fixed left-4 right-4 bottom-4 lg:left-auto lg:right-5 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 lg:w-[300px] frosted-hud paper-taped rounded-2xl p-3 pt-4 space-y-2"
               >
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs font-bold text-slate-900">Baki Organel (Seret / Ketuk)</h3>

@@ -177,7 +177,7 @@ export const OpticalMetalMaterial: React.FC<{
   color?: string;
   roughness?: number;
 }> = ({ repeat = [3, 1], color = '#ffffff', roughness = 0.38 }) => {
-  const src = useTexture('/textures/optical-metal.webp');
+  const src = useTexture(`${import.meta.env.BASE_URL}textures/optical-metal.webp`);
   const tex = useMemo(() => {
     const t = src.clone();
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
@@ -207,7 +207,7 @@ export const OakWoodMaterial: React.FC<{
   color?: string;
   roughness?: number;
 }> = ({ repeat = [1.5, 1], color = '#ffffff', roughness = 0.72 }) => {
-  const src = useTexture('/textures/wood-rough.webp');
+  const src = useTexture(`${import.meta.env.BASE_URL}textures/wood-rough.webp`);
   const tex = useMemo(() => {
     const t = src.clone();
     t.wrapS = t.wrapT = THREE.RepeatWrapping;

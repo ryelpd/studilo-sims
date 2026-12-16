@@ -12,21 +12,28 @@ export default defineConfig(() => {
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
-      {
+      (() => {
+        let outDir = path.resolve(__dirname, 'dist');
+        return {
         name: 'copy-unbundled-src-assets',
-        apply: 'build',
+        apply: 'build' as const,
+        configResolved(cfg: {root: string; build: {outDir: string}}): void {
+          // follow --outDir (the root build writes every sim into ../dist/<sim>)
+          outDir = path.resolve(cfg.root, cfg.build.outDir);
+        },
         closeBundle(error?: Error): void {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
+          const distDir = outDir;
           const srcAssets = path.resolve(__dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
         },
-      },
+        };
+      })(),
     ],
     resolve: {
       alias: {

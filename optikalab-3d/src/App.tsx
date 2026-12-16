@@ -21,6 +21,8 @@ const OptikaStage: React.FC = () => {
           {activeModule === 'instruments' && <InstrumentsScene />}
         </SceneViewport>
 
+        {/* paper grain over the 3D view, under the HUD */}
+        <div className="paper-overlay" />
         <OpticsHud />
       </div>
 

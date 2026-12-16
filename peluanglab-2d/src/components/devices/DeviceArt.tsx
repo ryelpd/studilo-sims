@@ -25,7 +25,7 @@ export const IconLayer: React.FC<
   const s = Math.min(w / bw, h / bh);
   return (
     <image
-      href={`/assets/layers/${set}/${hit.l.file}`}
+      href={`${import.meta.env.BASE_URL}assets/layers/${set}/${hit.l.file}`}
       x={cx - (bw * s) / 2}
       y={cy - (bh * s) / 2}
       width={bw * s}
@@ -145,7 +145,7 @@ export const SpinnerWheel: React.FC<{
     const a1 = (acc / total) * 360;
     return { sec, i, a0, a1 };
   });
-  const href = (id: string) => `/assets/layers/alat-spinner/${g.m.layers.find((l) => l.id === id)!.file}`;
+  const href = (id: string) => `${import.meta.env.BASE_URL}assets/layers/alat-spinner/${g.m.layers.find((l) => l.id === id)!.file}`;
   const box = (id: string) => {
     const l = g.m.layers.find((q) => q.id === id)!;
     return { x: ox + l.bbox[0] * s, y: oy + l.bbox[1] * s, width: l.bbox[2] * s, height: l.bbox[3] * s };

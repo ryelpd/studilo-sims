@@ -43,7 +43,7 @@ const Shelf: React.FC = () => {
           const k = Math.min(hMax / l.bbox[3], wMax / l.bbox[2]);
           const w = l.bbox[2] * k;
           const h = l.bbox[3] * k;
-          img = <image href={`/assets/layers/${m.set}/${l.file}`} x={cx - w / 2} y={SHELF.y + 158 - h} width={w} height={h} preserveAspectRatio="none" />;
+          img = <image href={`${import.meta.env.BASE_URL}assets/layers/${m.set}/${l.file}`} x={cx - w / 2} y={SHELF.y + 158 - h} width={w} height={h} preserveAspectRatio="none" />;
         }
         return (
           <g key={c.mixture_id} style={{ cursor: 'pointer' }} onPointerDown={(e) => e.stopPropagation()} onClick={() => selectCase(c.mixture_id)}>

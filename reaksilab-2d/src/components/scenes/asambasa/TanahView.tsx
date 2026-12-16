@@ -53,7 +53,7 @@ const JAR_ART: Record<SoilId, string> = { tanah_masam: 'toples_masam', tanah_net
 const vignette = (s: SoilSample) => (s.kind === 'sungai' ? { set: 'm2-sungai', file: 'base.webp' } : { set: 'm2-tanah', file: s.id === 'tanah_masam' ? 'masam.webp' : 'base.webp' });
 const href = (s: SoilSample) => {
   const v = vignette(s);
-  return getManifest(v.set) ? `/assets/layers/${v.set}/${v.file}` : '';
+  return getManifest(v.set) ? `${import.meta.env.BASE_URL}assets/layers/${v.set}/${v.file}` : '';
 };
 /** canvas px (1400 × 788) of the vignette → world (screen of the TV) */
 const px = (x: number, y: number) => ({ x: IMG.x + (x / 1400) * IMG.w, y: IMG.y + (y / 788) * IMG.h });

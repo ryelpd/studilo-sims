@@ -47,7 +47,7 @@ export function parseManifest(name: string, raw: unknown): LayerSet | null {
   const width = num(m.width);
   const height = num(m.height);
   if (!width || !height || !Array.isArray(m.layers)) return null;
-  const dir = `/assets/layers/${name}/`;
+  const dir = `${import.meta.env.BASE_URL}assets/layers/${name}/`;
   const layers: Record<string, Layer> = {};
   for (const l of m.layers as Array<{ id?: unknown; file?: unknown; bbox?: unknown }>) {
     if (typeof l?.id !== 'string' || typeof l.file !== 'string' || !Array.isArray(l.bbox) || l.bbox.length !== 4) continue;

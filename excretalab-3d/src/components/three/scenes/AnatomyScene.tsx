@@ -3,7 +3,7 @@ import { useExcreta } from '../../../store/ExcretaContext';
 import { NanoReliefPlane } from '../NanoReliefPlane';
 import { TorsoModel } from './torsoModel';
 
-const asset = (path: string) => `/assets/${path}.webp`;
+const asset = (path: string) => `${import.meta.env.BASE_URL}assets/${path}.webp`;
 
 export const AnatomyScene: React.FC = () => {
   const { activeOrgan, layerPeel, xrayMode, wasteFilter, setSelectedStructureId } = useExcreta();

@@ -192,7 +192,7 @@ export const capGeometry = (halfAngle: number) =>
   new THREE.SphereGeometry(1, 40, 10, 0, Math.PI * 2, 0, halfAngle).rotateZ(-Math.PI / 2);
 
 export function useWood() {
-  const tex = useTexture('/textures/wood-rough.webp');
+  const tex = useTexture(`${import.meta.env.BASE_URL}textures/wood-rough.webp`);
   useMemo(() => {
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping;

@@ -26,7 +26,7 @@ import { FLASK_W, SYR_PX_PER_ML, SYR_ZERO_PX, mirrorX, rigGeom, type RigGeom } f
 
 export function sheetHref(set: string, id: string): string | null {
   const it = getSheet(set)?.items[id];
-  return it ? `/assets/layers/${set}/${it.file}` : null;
+  return it ? `${import.meta.env.BASE_URL}assets/layers/${set}/${it.file}` : null;
 }
 
 function sheetSize(set: string, id: string, size: number): { w: number; h: number } {

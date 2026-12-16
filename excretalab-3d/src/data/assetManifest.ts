@@ -8,7 +8,7 @@ export interface AssetEntry {
 
 export const ASSET_MANIFEST: Record<string, AssetEntry> = {
   "kidney/depth": {
-    "url": "/assets/kidney/depth.webp",
+    "url": `${import.meta.env.BASE_URL}assets/kidney/depth.webp`,
     "width": 512,
     "height": 512,
     "bbox": {
@@ -21,7 +21,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "kidney/layer_capsule": {
-    "url": "/assets/kidney/layer_capsule.webp",
+    "url": `${import.meta.env.BASE_URL}assets/kidney/layer_capsule.webp`,
     "width": 1024,
     "height": 1024,
     "bbox": {
@@ -34,7 +34,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "kidney/layer_medulla": {
-    "url": "/assets/kidney/layer_medulla.webp",
+    "url": `${import.meta.env.BASE_URL}assets/kidney/layer_medulla.webp`,
     "width": 1024,
     "height": 1024,
     "bbox": {
@@ -47,7 +47,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "kidney/layer_pelvis": {
-    "url": "/assets/kidney/layer_pelvis.webp",
+    "url": `${import.meta.env.BASE_URL}assets/kidney/layer_pelvis.webp`,
     "width": 1024,
     "height": 1024,
     "bbox": {
@@ -60,7 +60,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "kidney/master": {
-    "url": "/assets/kidney/master.webp",
+    "url": `${import.meta.env.BASE_URL}assets/kidney/master.webp`,
     "width": 1024,
     "height": 1024,
     "bbox": {
@@ -73,7 +73,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "kidney/normal": {
-    "url": "/assets/kidney/normal.webp",
+    "url": `${import.meta.env.BASE_URL}assets/kidney/normal.webp`,
     "width": 1024,
     "height": 1024,
     "bbox": {
@@ -86,7 +86,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "kidney/pathology_nefritis": {
-    "url": "/assets/kidney/pathology_nefritis.webp",
+    "url": `${import.meta.env.BASE_URL}assets/kidney/pathology_nefritis.webp`,
     "width": 1024,
     "height": 1024,
     "bbox": {
@@ -99,7 +99,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "kidney/pathology_stone": {
-    "url": "/assets/kidney/pathology_stone.webp",
+    "url": `${import.meta.env.BASE_URL}assets/kidney/pathology_stone.webp`,
     "width": 1024,
     "height": 1024,
     "bbox": {
@@ -112,7 +112,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "liver/depth": {
-    "url": "/assets/liver/depth.webp",
+    "url": `${import.meta.env.BASE_URL}assets/liver/depth.webp`,
     "width": 512,
     "height": 512,
     "bbox": {
@@ -125,7 +125,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "liver/master": {
-    "url": "/assets/liver/master.webp",
+    "url": `${import.meta.env.BASE_URL}assets/liver/master.webp`,
     "width": 1024,
     "height": 1024,
     "bbox": {
@@ -138,7 +138,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "liver/normal": {
-    "url": "/assets/liver/normal.webp",
+    "url": `${import.meta.env.BASE_URL}assets/liver/normal.webp`,
     "width": 1024,
     "height": 1024,
     "bbox": {
@@ -151,7 +151,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "liver/pathology_cirrhosis": {
-    "url": "/assets/liver/pathology_cirrhosis.webp",
+    "url": `${import.meta.env.BASE_URL}assets/liver/pathology_cirrhosis.webp`,
     "width": 1024,
     "height": 1024,
     "bbox": {
@@ -164,7 +164,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "lungs/depth": {
-    "url": "/assets/lungs/depth.webp",
+    "url": `${import.meta.env.BASE_URL}assets/lungs/depth.webp`,
     "width": 512,
     "height": 512,
     "bbox": {
@@ -177,7 +177,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "lungs/master": {
-    "url": "/assets/lungs/master.webp",
+    "url": `${import.meta.env.BASE_URL}assets/lungs/master.webp`,
     "width": 1024,
     "height": 1024,
     "bbox": {
@@ -190,7 +190,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "lungs/normal": {
-    "url": "/assets/lungs/normal.webp",
+    "url": `${import.meta.env.BASE_URL}assets/lungs/normal.webp`,
     "width": 1024,
     "height": 1024,
     "bbox": {
@@ -203,7 +203,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "lungs/pathology_emphysema": {
-    "url": "/assets/lungs/pathology_emphysema.webp",
+    "url": `${import.meta.env.BASE_URL}assets/lungs/pathology_emphysema.webp`,
     "width": 1024,
     "height": 1024,
     "bbox": {
@@ -216,7 +216,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "nephron/depth": {
-    "url": "/assets/nephron/depth.webp",
+    "url": `${import.meta.env.BASE_URL}assets/nephron/depth.webp`,
     "width": 600,
     "height": 450,
     "bbox": {
@@ -229,7 +229,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "nephron/master": {
-    "url": "/assets/nephron/master.webp",
+    "url": `${import.meta.env.BASE_URL}assets/nephron/master.webp`,
     "width": 1200,
     "height": 900,
     "bbox": {
@@ -242,7 +242,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "nephron/normal": {
-    "url": "/assets/nephron/normal.webp",
+    "url": `${import.meta.env.BASE_URL}assets/nephron/normal.webp`,
     "width": 1200,
     "height": 900,
     "bbox": {
@@ -255,7 +255,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "skin/depth": {
-    "url": "/assets/skin/depth.webp",
+    "url": `${import.meta.env.BASE_URL}assets/skin/depth.webp`,
     "width": 512,
     "height": 512,
     "bbox": {
@@ -268,7 +268,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "skin/layer_dermis": {
-    "url": "/assets/skin/layer_dermis.webp",
+    "url": `${import.meta.env.BASE_URL}assets/skin/layer_dermis.webp`,
     "width": 1024,
     "height": 1024,
     "bbox": {
@@ -281,7 +281,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "skin/layer_epidermis": {
-    "url": "/assets/skin/layer_epidermis.webp",
+    "url": `${import.meta.env.BASE_URL}assets/skin/layer_epidermis.webp`,
     "width": 1024,
     "height": 1024,
     "bbox": {
@@ -294,7 +294,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "skin/layer_hypodermis": {
-    "url": "/assets/skin/layer_hypodermis.webp",
+    "url": `${import.meta.env.BASE_URL}assets/skin/layer_hypodermis.webp`,
     "width": 1024,
     "height": 1024,
     "bbox": {
@@ -307,7 +307,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "skin/master": {
-    "url": "/assets/skin/master.webp",
+    "url": `${import.meta.env.BASE_URL}assets/skin/master.webp`,
     "width": 1024,
     "height": 1024,
     "bbox": {
@@ -320,7 +320,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "skin/normal": {
-    "url": "/assets/skin/normal.webp",
+    "url": `${import.meta.env.BASE_URL}assets/skin/normal.webp`,
     "width": 1024,
     "height": 1024,
     "bbox": {
@@ -333,7 +333,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "skin/pathology_miliaria": {
-    "url": "/assets/skin/pathology_miliaria.webp",
+    "url": `${import.meta.env.BASE_URL}assets/skin/pathology_miliaria.webp`,
     "width": 1024,
     "height": 1024,
     "bbox": {
@@ -346,7 +346,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "torso/depth": {
-    "url": "/assets/torso/depth.webp",
+    "url": `${import.meta.env.BASE_URL}assets/torso/depth.webp`,
     "width": 450,
     "height": 600,
     "bbox": {
@@ -359,7 +359,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "torso/layer_liver": {
-    "url": "/assets/torso/layer_liver.webp",
+    "url": `${import.meta.env.BASE_URL}assets/torso/layer_liver.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -372,7 +372,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "torso/layer_lungs": {
-    "url": "/assets/torso/layer_lungs.webp",
+    "url": `${import.meta.env.BASE_URL}assets/torso/layer_lungs.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -385,7 +385,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "torso/layer_shell": {
-    "url": "/assets/torso/layer_shell.webp",
+    "url": `${import.meta.env.BASE_URL}assets/torso/layer_shell.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -398,7 +398,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "torso/layer_urinary": {
-    "url": "/assets/torso/layer_urinary.webp",
+    "url": `${import.meta.env.BASE_URL}assets/torso/layer_urinary.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -411,7 +411,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "torso/master": {
-    "url": "/assets/torso/master.webp",
+    "url": `${import.meta.env.BASE_URL}assets/torso/master.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {
@@ -424,7 +424,7 @@ export const ASSET_MANIFEST: Record<string, AssetEntry> = {
     }
   },
   "torso/normal": {
-    "url": "/assets/torso/normal.webp",
+    "url": `${import.meta.env.BASE_URL}assets/torso/normal.webp`,
     "width": 900,
     "height": 1200,
     "bbox": {

@@ -52,7 +52,7 @@ export const DataLogModal: React.FC = () => {
               <Table2 className="w-5 h-5" />
             </span>
             <div>
-              <h2 className="text-base font-extrabold text-slate-900">
+              <h2 className="font-hand text-xl font-bold text-slate-900 leading-tight">
                 Tabel Pengamatan Laboratorium OptikaLab 3D
               </h2>
               <p className="text-xs text-slate-500">

@@ -24,7 +24,7 @@ const IRIS_FRACTION = 0.5;
  * bulges over it, so the iris is seen through the cornea as on a real eye.
  */
 export const ObserverEye3D: React.FC<Props> = ({ position, radius = 0.36, standBaseY, label, seesLight = false }) => {
-  const irisTex = useLoader(THREE.TextureLoader, '/textures/eye-iris.webp');
+  const irisTex = useLoader(THREE.TextureLoader, `${import.meta.env.BASE_URL}textures/eye-iris.webp`);
   useMemo(() => {
     irisTex.colorSpace = THREE.SRGBColorSpace;
     irisTex.anisotropy = 8;

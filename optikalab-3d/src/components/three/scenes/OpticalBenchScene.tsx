@@ -79,7 +79,7 @@ const PerforatedCardboard: React.FC<{ position: [number, number, number]; label:
         <meshStandardMaterial color="#b08457" roughness={0.95} metalness={0} />
       </mesh>
       <PostMount3D topY={-1.35} />
-      <Text position={[0, 1.65, 0]} fontSize={0.26} color="#0f172a" anchorX="center">
+      <Text position={[0, 1.65, 0]} fontSize={0.26} color="#222120" anchorX="center">
         {label}
       </Text>
     </group>
@@ -100,7 +100,7 @@ export const OpticalBenchScene: React.FC = () => {
     showTools,
   } = useOptics();
 
-  const woodTex = useLoader(THREE.TextureLoader, '/textures/wood-rough.webp');
+  const woodTex = useLoader(THREE.TextureLoader, `${import.meta.env.BASE_URL}textures/wood-rough.webp`);
   woodTex.wrapS = woodTex.wrapT = THREE.RepeatWrapping;
 
   const prismGeo = useMemo(() => {
@@ -182,7 +182,7 @@ export const OpticalBenchScene: React.FC = () => {
                 <meshStandardMaterial map={woodTex} roughness={0.85} metalness={0} />
               )}
             </mesh>
-            <Text position={[0, 1.85, 0]} fontSize={0.28} color="#0f172a" anchorX="center">
+            <Text position={[0, 1.85, 0]} fontSize={0.28} color="#222120" anchorX="center">
               {barrierType === 'kaca_bening'
                 ? 'Kaca Bening (Transparan)'
                 : barrierType === 'kertas_buram'
@@ -278,7 +278,7 @@ export const OpticalBenchScene: React.FC = () => {
               <meshStandardMaterial color="#1d2025" metalness={0.72} roughness={0.42} />
             </mesh>
             <PostMount3D topY={-1.04} />
-            <Text position={[0, 1.85, 0]} fontSize={0.28} color="#0f172a" anchorX="center">
+            <Text position={[0, 1.85, 0]} fontSize={0.28} color="#222120" anchorX="center">
               Prisma Kaca (Dispersi Spektrum)
             </Text>
 
@@ -374,7 +374,7 @@ export const OpticalBenchScene: React.FC = () => {
           color="#475569"
         />
         <Billboard position={[0, hitY + 4.55, 0]}>
-          <Text fontSize={0.26} color="#334155" anchorX="center">
+          <Text fontSize={0.26} color="#45433f" anchorX="center">
             Garis Normal
           </Text>
         </Billboard>
@@ -473,12 +473,12 @@ export const OpticalBenchScene: React.FC = () => {
       </mesh>
 
       <Billboard position={[-4.5, 2.8, 1.2]}>
-        <Text fontSize={0.28} color="#0f172a" anchorX="center">
+        <Text fontSize={0.28} color="#222120" anchorX="center">
           {`${medTop.name} (n1 = ${medTop.n.toFixed(2)})`}
         </Text>
       </Billboard>
       <Billboard position={[-4.5, -1.4, 2.4]}>
-        <Text fontSize={0.28} color="#0f172a" anchorX="center">
+        <Text fontSize={0.28} color="#222120" anchorX="center">
           {`${medBot.name} (n2 = ${medBot.n.toFixed(2)})`}
         </Text>
       </Billboard>

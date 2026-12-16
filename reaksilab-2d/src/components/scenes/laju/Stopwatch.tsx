@@ -34,7 +34,7 @@ export const Stopwatch: React.FC = () => {
   return (
     <g onClick={() => select({ kind: 'stopwatch' })} style={{ cursor: 'pointer' }}>
       <BenchShadow cx={WATCH.cx} y={WATCH.bottom} w={w * 0.9} />
-      <image href={`/assets/layers/m4-alat/${it.file}`} x={x} y={y} width={w} height={h} preserveAspectRatio="none" />
+      <image href={`${import.meta.env.BASE_URL}assets/layers/m4-alat/${it.file}`} x={x} y={y} width={w} height={h} preserveAspectRatio="none" />
       {[0, 15, 30, 45].map((n) => {
         const a = ((n / 60) * 360 - 90) * (Math.PI / 180);
         return (

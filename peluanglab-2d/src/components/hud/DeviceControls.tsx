@@ -47,12 +47,14 @@ export const DevicePicker: React.FC = () => {
           key={k}
           type="button"
           onClick={() => setKind(k)}
+          title={DEVICE_LABEL[k]}
           className={`flex shrink-0 items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold transition ${
             kind === k ? 'bg-indigo-600 text-white shadow' : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
           {KIND_ICON[k]}
-          {DEVICE_LABEL[k]}
+          {/* only the chosen device is named; the others show their icon (name on hover) so the row stays clear of the inspector */}
+          <span className={kind === k ? '' : 'hidden 2xl:inline'}>{DEVICE_LABEL[k]}</span>
         </button>
       ))}
     </div>

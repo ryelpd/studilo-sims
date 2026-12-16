@@ -2,7 +2,7 @@
     "name":  "Simulasi Translasi, Refleksi, Rotasi \u0026 Dilatasi",
     "short_name":  "Simulasi Translasi, Refleksi, Rotasi \u0026 Dilatasi",
     "description":  "Simulasi interaktif transformasi geometri SMP Kelas IX: translasi, refleksi, rotasi, dilatasi, sifat bayangan dan masalah nyata.",
-    "start_url":  "/",
+    "start_url":  "./",
     "display":  "standalone",
     "background_color":  "#f8fafc",
     "theme_color":  "#2563eb",

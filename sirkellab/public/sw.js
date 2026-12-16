@@ -1,5 +1,5 @@
 const CACHE_NAME = 'sirkellab-v1';
-const CORE_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/textures/wood-rough.webp', '/textures/optical-metal.webp'];
+const CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './textures/wood-rough.webp', './textures/optical-metal.webp'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

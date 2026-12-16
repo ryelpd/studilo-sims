@@ -72,7 +72,7 @@ export const ReflectionJournalModal: React.FC<ReflectionJournalModalProps> = ({
       aria-label="Jurnal Observasi dan Refleksi Pengamatan"
       className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4"
     >
-      <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div className="frosted-hud rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden">
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-slate-200 bg-slate-50/70">
           <div>

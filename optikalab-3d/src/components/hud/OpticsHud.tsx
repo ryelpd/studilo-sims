@@ -514,10 +514,11 @@ export const OpticsHud: React.FC = () => {
 
       {/* RIGHT FLOATING INSPECTOR CARD (Collapsible, max 320px) */}
       <aside className="pointer-events-auto fixed bottom-16 right-4 sm:bottom-auto sm:top-20 sm:right-5 w-[calc(100vw-32px)] sm:w-[320px] z-30">
+        <div className="paper-tape" />
         <div className="frosted-hud rounded-2xl overflow-hidden flex flex-col max-h-[62vh] sm:max-h-[calc(100vh-175px)]">
-          <div className="px-4 py-2.5 border-b border-slate-900/8 flex items-center justify-between">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-800">
-              Panel Variabel & Data 3D
+          <div className="px-4 pt-3 pb-2 border-b border-dashed border-slate-900/20 flex items-center justify-between">
+            <span className="font-hand text-[17px] font-bold text-slate-800 leading-none">
+              Panel Variabel & Data
             </span>
             <button
               type="button"
@@ -868,14 +869,14 @@ export const OpticsHud: React.FC = () => {
                     </div>
                     <div className="relative h-28 overflow-hidden bg-slate-800">
                       <img
-                        src="/textures/eye-view-scene.webp"
+                        src={`${import.meta.env.BASE_URL}textures/eye-view-scene.webp`}
                         alt="Preview penglihatan mata"
                         style={{ filter: `blur(${eyeRes.blurPx}px)` }}
                         className="w-full h-full object-cover transition-all duration-150"
                       />
                       {eyeRes.ghostOffsetPx > 1 && (
                         <img
-                          src="/textures/eye-view-scene.webp"
+                          src={`${import.meta.env.BASE_URL}textures/eye-view-scene.webp`}
                           alt=""
                           style={{
                             filter: `blur(${eyeRes.blurPx * 0.8}px)`,
@@ -1191,7 +1192,7 @@ export const OpticsHud: React.FC = () => {
         <button
           type="button"
           onClick={handleLogCurrentObservation}
-          className="px-3.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
+          className="px-3.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-[1px_2px_0_rgba(39,34,28,0.35)] active:translate-y-px active:shadow-none"
         >
           <ClipboardPlus className="w-3.5 h-3.5" />
           <span>Catat ke Tabel</span>

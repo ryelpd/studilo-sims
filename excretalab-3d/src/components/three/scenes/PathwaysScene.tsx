@@ -7,7 +7,7 @@ import { LabLabel } from '../LabLabel';
 import { UrinePathway3D } from './urinePathway';
 import { computeAlveolarGasExchange, computeSweatThermoregulation } from '../../../biology/excretionEngine';
 
-const asset = (p: string) => `/assets/${p}.webp`;
+const asset = (p: string) => `${import.meta.env.BASE_URL}assets/${p}.webp`;
 
 export const PathwaysScene: React.FC = () => {
   const {

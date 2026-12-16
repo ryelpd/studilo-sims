@@ -120,7 +120,7 @@ export const FreeBenchScene: React.FC = () => {
                     <meshStandardMaterial color="#0f172a" />
                   </mesh>
                   <Billboard position={[0, -0.3, 0.1]}>
-                    <Text fontSize={0.2} color="#334155" anchorX="center" outlineWidth={0.01} outlineColor="#ffffff">
+                    <Text fontSize={0.2} color="#45433f" anchorX="center" outlineWidth={0.01} outlineColor="#ffffff">
                       {`F${i + 1}`}
                     </Text>
                   </Billboard>

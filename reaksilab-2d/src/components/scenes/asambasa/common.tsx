@@ -57,7 +57,7 @@ export function boardGeom(id: BoardId, x: number, y: number, h: number, w?: numb
 export const Board: React.FC<{ id: BoardId; g: BoardGeom; split?: [number, number]; onClick?: () => void; className?: string }> = ({ id, g, split = [0.84, 0.9], onClick, className }) => {
   const it = getSheet('m2-meja')?.items[id];
   if (!it) return null;
-  const href = `/assets/layers/m2-meja/${it.file}`;
+  const href = `${import.meta.env.BASE_URL}assets/layers/m2-meja/${it.file}`;
   const body =
     g.w - g.natW < 0.5 ? (
       <image href={href} x={g.x} y={g.y} width={g.w} height={g.h} preserveAspectRatio="none" />
@@ -218,7 +218,7 @@ export const ToolArt: React.FC<{ kind: ToolKind; cx: number; cy: number; h: numb
   const { w } = toolSize(kind, h);
   const x = cx - w / 2;
   const y = cy - h / 2;
-  const href = `/assets/layers/alat/${it.file}`;
+  const href = `${import.meta.env.BASE_URL}assets/layers/alat/${it.file}`;
   const [f0, f1] = WET[kind];
   return (
     <g transform={rotate ? `rotate(${rotate} ${cx} ${cy})` : undefined}>

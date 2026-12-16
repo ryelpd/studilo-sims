@@ -202,7 +202,7 @@ export interface Rect {
 export const PropRect: React.FC<{ set?: string; id: string; r: Rect; opacity?: number }> = ({ set = 'm3-meja', id, r, opacity }) => {
   const it = getSheet(set)?.items[id];
   if (!it) return null;
-  return <image href={`/assets/layers/${set}/${it.file}`} x={r.x} y={r.y} width={r.w} height={r.h} preserveAspectRatio="none" opacity={opacity} pointerEvents="none" />;
+  return <image href={`${import.meta.env.BASE_URL}assets/layers/${set}/${it.file}`} x={r.x} y={r.y} width={r.w} height={r.h} preserveAspectRatio="none" opacity={opacity} pointerEvents="none" />;
 };
 
 /** Natural rectangle of a sheet prop standing with its bottom at `bottom`. */

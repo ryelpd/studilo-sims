@@ -471,7 +471,7 @@ export const HistologyModule: React.FC = () => {
             <>
               <div
                 data-no-pan="true"
-                className="pointer-events-auto hidden lg:flex fixed left-5 top-1/2 -translate-y-1/2 w-[275px] max-h-[64vh] frosted-hud rounded-2xl p-3.5 flex-col gap-3"
+                className="pointer-events-auto hidden lg:flex fixed left-5 top-1/2 -translate-y-1/2 w-[275px] max-h-[64vh] frosted-hud paper-taped rounded-2xl p-3.5 pt-4 flex-col gap-3"
               >
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">

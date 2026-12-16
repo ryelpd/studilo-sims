@@ -65,7 +65,7 @@ export const InstrumentsScene: React.FC = () => {
             depthWrite={false}
             side={THREE.DoubleSide}
           />
-          <Edges threshold={20} color="#334155" />
+          <Edges threshold={20} color="#45433f" />
         </mesh>
 
         {/* Movable Convex Lens */}
@@ -89,7 +89,7 @@ export const InstrumentsScene: React.FC = () => {
             emissiveIntensity={0.45}
           />
         </mesh>
-        <Text position={[sensorX, 1.55, 0]} fontSize={0.24} color="#0f172a" anchorX="center">
+        <Text position={[sensorX, 1.55, 0]} fontSize={0.24} color="#222120" anchorX="center">
           Sensor / Film
         </Text>
 
@@ -159,7 +159,7 @@ export const InstrumentsScene: React.FC = () => {
           <sphereGeometry args={[0.42, 20, 20]} />
           <meshStandardMaterial color="#e0f2fe" />
         </mesh>
-        <Text position={[4.5, 0.75, 0]} fontSize={0.24} color="#0f172a" anchorX="center">
+        <Text position={[4.5, 0.75, 0]} fontSize={0.24} color="#222120" anchorX="center">
           Mata Pengamat
         </Text>
 
@@ -213,7 +213,7 @@ export const InstrumentsScene: React.FC = () => {
             depthWrite={false}
             side={THREE.DoubleSide}
           />
-          <Edges threshold={20} color="#334155" />
+          <Edges threshold={20} color="#45433f" />
         </mesh>
 
         <GlassLens3D variant="convex" height={2.2} thickness={0.38} position={[obLensX, 0, 0]} mounted />
@@ -268,7 +268,7 @@ export const InstrumentsScene: React.FC = () => {
             depthWrite={false}
             side={THREE.DoubleSide}
           />
-          <Edges threshold={20} color="#334155" />
+          <Edges threshold={20} color="#45433f" />
         </mesh>
 
         <GlassLens3D variant="convex" height={3.5} thickness={0.36} position={[obX, 0, 0]} mounted />
@@ -347,7 +347,7 @@ export const InstrumentsScene: React.FC = () => {
           depthWrite={false}
           side={THREE.DoubleSide}
         />
-        <Edges threshold={20} color="#334155" />
+        <Edges threshold={20} color="#45433f" />
       </mesh>
       <mesh position={[P.tubeX, (P.tubeBottom + tableTop) / 2, 0]} castShadow receiveShadow>
         <boxGeometry args={[P.tubeHalfW * 2 + 0.3, P.tubeBottom - tableTop, P.tubeHalfW * 2 + 0.3]} />
@@ -372,12 +372,12 @@ export const InstrumentsScene: React.FC = () => {
         <CurvedMirror3D variant="plane" height={P.mirrorLen} />
       </group>
       <Billboard position={[P.tubeX - P.tubeHalfW - 0.15, P.yTop + 0.55, P.tubeHalfW + 0.3]}>
-        <Text fontSize={0.22} color="#0f172a" anchorX="right" outlineWidth={0.012} outlineColor="#ffffff">
+        <Text fontSize={0.22} color="#222120" anchorX="right" outlineWidth={0.012} outlineColor="#ffffff">
           {`Cermin 1 (${periscopeAngle1}°)`}
         </Text>
       </Billboard>
       <Billboard position={[P.tubeX - P.tubeHalfW - 0.15, P.yBot - 0.6, P.tubeHalfW + 0.3]}>
-        <Text fontSize={0.22} color="#0f172a" anchorX="right" outlineWidth={0.012} outlineColor="#ffffff">
+        <Text fontSize={0.22} color="#222120" anchorX="right" outlineWidth={0.012} outlineColor="#ffffff">
           {`Cermin 2 (${periscopeAngle2}°)`}
         </Text>
       </Billboard>

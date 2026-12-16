@@ -1652,7 +1652,7 @@ const BejanaSatu: React.FC = () => {
   const levelY = BJ.y + level;
   const heightCm = (levelY - BJ.baseTop) / CM;
 
-  const woodSrc = useTexture('/textures/wood-rough.webp');
+  const woodSrc = useTexture(`${import.meta.env.BASE_URL}textures/wood-rough.webp`);
   const wood = useMemo(() => {
     const t = woodSrc.clone();
     t.wrapS = t.wrapT = THREE.RepeatWrapping;

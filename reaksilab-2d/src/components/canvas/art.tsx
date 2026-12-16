@@ -45,7 +45,7 @@ export function artMap(m: LayerManifest, x0: number, y0: number, w: number): Art
     p: (pt) => [x(pt[0]), y(pt[1])],
     box: (l) => ({ x: x(l.bbox[0]), y: y(l.bbox[1]), width: l.bbox[2] * s, height: l.bbox[3] * s }),
     layer,
-    href: (f) => `/assets/layers/${m.set}/${typeof f === 'string' ? f : f.file}`,
+    href: (f) => `${import.meta.env.BASE_URL}assets/layers/${m.set}/${typeof f === 'string' ? f : f.file}`,
   };
 }
 
@@ -106,7 +106,7 @@ export const SheetItem: React.FC<{ set: string; id: string; cx: number; cy: numb
   const k = size / Math.max(it.w, it.h);
   const w = it.w * k;
   const h = it.h * k;
-  return <image href={`/assets/layers/${set}/${it.file}`} x={cx - w / 2} y={cy - h / 2} width={w} height={h} preserveAspectRatio="none" {...rest} />;
+  return <image href={`${import.meta.env.BASE_URL}assets/layers/${set}/${it.file}`} x={cx - w / 2} y={cy - h / 2} width={w} height={h} preserveAspectRatio="none" {...rest} />;
 };
 
 /** One separate piece of a layer ("components" option) at its place, e.g. a single receptor. */

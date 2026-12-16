@@ -468,7 +468,7 @@ function windingSignTexture() {
 /* Shared material helpers                                             */
 /* ------------------------------------------------------------------ */
 
-const WOOD_URL = '/textures/wood-rough.webp';
+const WOOD_URL = `${import.meta.env.BASE_URL}textures/wood-rough.webp`;
 
 /** Wood material from the shared photo texture; `along: 'v'` turns the grain 90° (lathe handles, posts). */
 function useWood({

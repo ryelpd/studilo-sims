@@ -175,7 +175,7 @@ export const WoodMaterial: React.FC<{ repeat?: [number, number]; color?: string;
   color = '#ffffff',
   rotate = false,
 }) => {
-  const src = useTexture('/textures/wood-rough.webp');
+  const src = useTexture(`${import.meta.env.BASE_URL}textures/wood-rough.webp`);
   const tex = useMemo(() => {
     const t = src.clone();
     t.wrapS = t.wrapT = THREE.RepeatWrapping;

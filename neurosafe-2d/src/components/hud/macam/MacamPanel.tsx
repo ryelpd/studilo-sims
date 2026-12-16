@@ -223,7 +223,7 @@ const EmptyDetail: React.FC<{ mode: MacamMode }> = ({ mode }) => (
 const sprite = (id: string) => {
   const ex = EXAMPLE_BY_ID[id];
   const it = ex && getSheet(ex.set)?.items[id];
-  return it ? `/assets/layers/${ex.set}/${it.file}` : null;
+  return it ? `${import.meta.env.BASE_URL}assets/layers/${ex.set}/${it.file}` : null;
 };
 
 const Row: React.FC<{ k: string; children: React.ReactNode }> = ({ k, children }) => (

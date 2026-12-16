@@ -165,7 +165,7 @@ export const MicroLens: React.FC<{
       <clipPath id={`${clip}-ring`}>
         <circle cx={cx} cy={cy} r={r * 1.275} />
       </clipPath>
-      {lensIt ? <image href={`/assets/layers/m1-timbangan/${lensIt.file}`} x={fx} y={fy} width={fw} height={fh} clipPath={`url(#${clip}-ring)`} /> : <circle cx={cx} cy={cy} r={r} fill="none" stroke="#312e81" strokeWidth={10} />}
+      {lensIt ? <image href={`${import.meta.env.BASE_URL}assets/layers/m1-timbangan/${lensIt.file}`} x={fx} y={fy} width={fw} height={fh} clipPath={`url(#${clip}-ring)`} /> : <circle cx={cx} cy={cy} r={r} fill="none" stroke="#312e81" strokeWidth={10} />}
       <g>
         <rect x={cx - r - 50} y={cy - r * 1.275 - 46} width={2 * r + 100} height={40} rx={20} fill={kind === 'kimia' ? '#6d28d9' : '#0369a1'} />
         <text x={cx} y={cy - r * 1.275 - 19} textAnchor="middle" fontSize={19} fontWeight={800} fill="#fff">

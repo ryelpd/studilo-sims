@@ -1098,7 +1098,7 @@ const VarnishedWood: React.FC<{
   clearcoat?: number;
   roughness?: number;
 }> = ({ repeat = [1, 1], vertical = false, color = '#d9b58c', clearcoat = 0.55, roughness = 0.55 }) => {
-  const src = useTexture('/textures/wood-rough.webp');
+  const src = useTexture(`${import.meta.env.BASE_URL}textures/wood-rough.webp`);
   const tex = useMemo(() => {
     const t = src.clone();
     t.wrapS = t.wrapT = THREE.RepeatWrapping;

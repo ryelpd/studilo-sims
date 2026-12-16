@@ -1173,7 +1173,7 @@ const DoMeter: React.FC<{ quality: number }> = ({ quality }) => {
 
 const TankShell: React.FC<{ murk: number }> = ({ murk }) => {
   const backdrop = useMemo(() => makeBackdrop(), []);
-  const woodSrc = useTexture('/textures/wood-rough.webp');
+  const woodSrc = useTexture(`${import.meta.env.BASE_URL}textures/wood-rough.webp`);
   const wood = useMemo(() => {
     const t = woodSrc.clone();
     t.wrapS = t.wrapT = THREE.RepeatWrapping;

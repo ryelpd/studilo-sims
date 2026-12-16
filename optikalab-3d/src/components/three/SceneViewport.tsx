@@ -21,7 +21,8 @@ const FIT_WIDTH = 19.5;
 const FIT_HEIGHT = 11.5;
 const LOOK_AT = new THREE.Vector3(0, 0.25, 0);
 
-const BACKGROUND = '#dfe4ea';
+/** neutral desk-grey backdrop (the HUD's white paper sits on it) */
+const BACKGROUND = '#dad7d2';
 
 function fitDistance(aspect: number) {
   const halfV = THREE.MathUtils.degToRad(CAMERA_FOV / 2);
@@ -84,7 +85,7 @@ const StudioEnvironment: React.FC = () => (
     {/* Dim room so glass and polished metal get contrasty light/dark edges */}
     <mesh scale={60}>
       <sphereGeometry args={[1, 32, 16]} />
-      <meshBasicMaterial color="#3a4048" side={THREE.BackSide} />
+      <meshBasicMaterial color="#3d3b38" side={THREE.BackSide} />
     </mesh>
     {/* Large overhead softbox, set back and tilted towards the bench so a camera looking
         straight down (Atas view) doesn't see its mirror reflection in the steel table */}
@@ -116,7 +117,7 @@ const TABLE_HEIGHT = 15;
 const LabTable: React.FC = () => {
   const { activeModule } = useOptics();
   const topY = TABLE_TOP_BY_MODULE[activeModule];
-  const woodSrc = useTexture('/textures/wood-rough.webp');
+  const woodSrc = useTexture(`${import.meta.env.BASE_URL}textures/wood-rough.webp`);
 
   // Own copy: the same cached texture is used elsewhere with different tiling.
   const wood = useMemo(() => {
@@ -193,7 +194,7 @@ const LabTable: React.FC = () => {
       {/* Floor */}
       <mesh position={[0, floorY, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[240, 240]} />
-        <meshStandardMaterial color="#c9ced4" roughness={0.95} metalness={0} />
+        <meshStandardMaterial color="#cdc9c3" roughness={0.95} metalness={0} />
       </mesh>
     </group>
   );

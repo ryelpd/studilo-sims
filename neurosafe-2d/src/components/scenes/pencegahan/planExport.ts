@@ -20,7 +20,7 @@ const FONT = 'Arial, Helvetica, sans-serif';
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const iconUrl = (set: string, id: string) => {
   const it = getSheet(set)?.items[id];
-  return it ? `/assets/layers/${set}/${it.file}` : '';
+  return it ? `${import.meta.env.BASE_URL}assets/layers/${set}/${it.file}` : '';
 };
 const today = () => new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
 

@@ -18,7 +18,7 @@ import { RECEPTORS_MAX } from '../../../science/mekanisme';
  * Canvas coordinates below are pixels of the 1600 × 900 art.
  * ========================================================================== */
 
-const SPR = (id: string) => `/assets/layers/partikel/${id}.webp`;
+const SPR = (id: string) => `${import.meta.env.BASE_URL}assets/layers/partikel/${id}.webp`;
 
 /** order in which receptors are removed by down-regulation */
 const REMOVE_ORDER = [0, 7, 3, 5, 1];

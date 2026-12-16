@@ -47,7 +47,7 @@ const clamp01 = (u: number) => Math.min(1, Math.max(0, u));
 
 /* 1 — nasal cavity: hairs trap dust, mucus catches the fine dust, capillaries warm the air.
  * Nano Banana 3 layer set "anim-hidung" (1600 × 686); channel bounds measured from its masks. */
-const NOSE = '/assets/layers/anim-hidung/';
+const NOSE = `${import.meta.env.BASE_URL}assets/layers/anim-hidung/`;
 const NS = W / 1600; // art → box scale
 const NY0 = 34; // box y of art row 60
 const nx = (px: number) => px * NS;
@@ -176,7 +176,7 @@ const layerBox = (l: LayerRec) => ({ x: nx(l.bbox[0]), y: ny(l.bbox[1]), width: 
 /* 2 — pharynx: epiglottis upright while breathing, folded over the larynx while swallowing.
  * Nano Banana 3 set "anim-faring" (900 × 1200): plate without epiglottis/bolus + the two
  * isolated parts; the epiglottis turns about its hinge, the bolus slides down the oesophagus. */
-const THROAT = '/assets/layers/anim-faring/';
+const THROAT = `${import.meta.env.BASE_URL}assets/layers/anim-faring/`;
 const TS = 300 / 920; // art crop y 230…1150
 const tx = (px: number) => (px - 60) * TS + 4;
 const ty = (py: number) => (py - 230) * TS;
@@ -362,7 +362,7 @@ const Trakea: React.FC<{ t: number }> = ({ t }) => {
 /* 5 — bronchial tree and lobes.
  * Nano Banana 3 set "anim-bronkus" (1200 × 900): colour-coded lobes cut out of the base by
  * scripts/segment_lobes.py; air routes traced on the bronchial tree of that picture. */
-const BRONK = '/assets/layers/anim-bronkus/';
+const BRONK = `${import.meta.env.BASE_URL}assets/layers/anim-bronkus/`;
 const BS = 300 / 790; // art crop y 60…850, x 170…1030
 const BX0 = (W - 860 * BS) / 2;
 const bxp = (px: number) => (px - 170) * BS + BX0;
@@ -555,8 +555,8 @@ const Pleura: React.FC<{ t: number }> = ({ t }) => {
  * Background and red blood cells are the Nano Banana 3 layer art
  * (difusi-alveolus base, klinik-darah eritrosit); the routes below are traced
  * on that picture in its own pixel space (1600 × 686). */
-const ALV_ART = '/assets/layers/difusi-alveolus/base.webp';
-const RBC_ART = '/assets/layers/klinik-darah/eritrosit.webp';
+const ALV_ART = `${import.meta.env.BASE_URL}assets/layers/difusi-alveolus/base.webp`;
+const RBC_ART = `${import.meta.env.BASE_URL}assets/layers/klinik-darah/eritrosit.webp`;
 const AS = W / 1520; // crop x 40…1560, y 30…650 of the art → 680 × 277
 const ax = (px: number) => (px - 40) * AS;
 const ay = (py: number) => (py - 30) * AS + 1;

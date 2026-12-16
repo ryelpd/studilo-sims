@@ -42,7 +42,7 @@ export interface SoilMaps {
   roughnessMap: THREE.Texture;
 }
 
-const urls = (id: TexId) => [`/textures/${id}_albedo.webp`, `/textures/${id}_normal.webp`, `/textures/${id}_rough.webp`];
+const urls = (id: TexId) => [`${import.meta.env.BASE_URL}textures/${id}_albedo.webp`, `${import.meta.env.BASE_URL}textures/${id}_normal.webp`, `${import.meta.env.BASE_URL}textures/${id}_rough.webp`];
 
 const clones = new Map<string, SoilMaps>();
 

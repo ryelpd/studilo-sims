@@ -2,7 +2,7 @@
     "name":  "Eksplorasi Unsur, Keliling \u0026 Luas Lingkaran",
     "short_name":  "Eksplorasi Unsur, Keliling \u0026 Luas Lingkaran",
     "description":  "Simulasi interaktif geometri lingkaran SMP Kelas VIII dengan tampilan 3D PBR \u0026 2D vektor presisi.",
-    "start_url":  "/",
+    "start_url":  "./",
     "display":  "standalone",
     "background_color":  "#dfe4ea",
     "theme_color":  "#0284c7",

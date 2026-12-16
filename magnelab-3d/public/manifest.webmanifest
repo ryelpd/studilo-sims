@@ -2,7 +2,7 @@
   "name": "MagneLab 3D \u2014 Laboratorium Kemagnetan & Induksi Elektromagnetik",
   "short_name": "MagneLab 3D",
   "description": "Simulasi 3D PBR IPA SMP Kelas IX: kutub magnet, kemagnetan Bumi, elektromagnet, gaya Lorentz, induksi, generator, dan transformator.",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#f8fafc",
   "theme_color": "#1d4ed8",

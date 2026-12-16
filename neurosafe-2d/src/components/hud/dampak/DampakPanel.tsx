@@ -37,7 +37,7 @@ import { downloadCsv, downloadStagePng } from '../../../store/exportData';
  * Modul 3 HUD: Nav (sub-mode + pilihan zat), Panel (inspektor), Dock (waktu).
  * ========================================================================== */
 
-const art = (set: string, id: string) => `/assets/layers/${set}/${id}.webp`;
+const art = (set: string, id: string) => `${import.meta.env.BASE_URL}assets/layers/${set}/${id}.webp`;
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 
 function barColor(v: number) {

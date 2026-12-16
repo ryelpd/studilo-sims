@@ -107,8 +107,8 @@ const Grid: React.FC<{ map: PlaneMap; showGrid: boolean }> = ({ map, showGrid })
     <g className="select-none" style={{ fontVariantNumeric: 'tabular-nums' }}>
       {showGrid && (
         <>
-          <path d={minorD.join('')} stroke="#dbe3ec" strokeWidth={1} shapeRendering="crispEdges" />
-          <path d={majorD.join('')} stroke="#b6c3d1" strokeWidth={1.25} shapeRendering="crispEdges" />
+          <path d={minorD.join('')} stroke="#e3e8ee" strokeWidth={1} shapeRendering="crispEdges" />
+          <path d={majorD.join('')} stroke="#c2ccd7" strokeWidth={1.25} shapeRendering="crispEdges" />
         </>
       )}
       {/* axes */}
@@ -298,12 +298,12 @@ export const PlaneCanvas: React.FC<PlaneCanvasProps> = ({ children, overlay, bla
   }, [canPan]);
 
   return (
-    <div ref={ref} className="fixed inset-0 h-screen w-screen touch-none overflow-hidden" style={{ background: '#f8fafc' }}>
+    <div ref={ref} className="fixed inset-0 h-screen w-screen touch-none overflow-hidden" style={{ background: '#ffffff' }}>
       <svg width={plane.w} height={plane.h} className="absolute inset-0 block" style={{ fontFamily: 'var(--font-sans)' }}>
         <rect
           width={plane.w}
           height={plane.h}
-          fill={blank ? 'url(#dot-paper)' : '#f8fafc'}
+          fill={blank ? 'url(#dot-paper)' : '#ffffff'}
           style={{ cursor: canPan ? 'grab' : 'default' }}
           onPointerDown={onDown}
           onPointerMove={onMove}
@@ -312,8 +312,8 @@ export const PlaneCanvas: React.FC<PlaneCanvasProps> = ({ children, overlay, bla
         />
         <defs>
           <pattern id="dot-paper" width={24} height={24} patternUnits="userSpaceOnUse">
-            <rect width={24} height={24} fill="#f8fafc" />
-            <circle cx={12} cy={12} r={1.1} fill="#cbd5e1" />
+            <rect width={24} height={24} fill="#ffffff" />
+            <circle cx={12} cy={12} r={1.1} fill="#cfd7e0" />
           </pattern>
           <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="160%">
             <feDropShadow dx={0} dy={1.5} stdDeviation={1.6} floodColor="#0f172a" floodOpacity={0.18} />

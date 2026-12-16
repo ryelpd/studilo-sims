@@ -2,7 +2,7 @@
     "name":  "Simulasi Grafik \u0026 Penyelesaian SPLDV",
     "short_name":  "Simulasi Grafik \u0026 Penyelesaian SPLDV",
     "description":  "Simulasi interaktif Sistem Persamaan Linear Dua Variabel SMP Kelas IX: grafik, substitusi, eliminasi dan pemodelan masalah nyata.",
-    "start_url":  "/",
+    "start_url":  "./",
     "display":  "standalone",
     "background_color":  "#dfe4ea",
     "theme_color":  "#2563eb",

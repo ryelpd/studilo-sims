@@ -1,5 +1,5 @@
 const CACHE_NAME = 'respirolab-v1';
-const CORE_ASSETS = ['/', '/index.html', '/manifest.webmanifest'];
+const CORE_ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

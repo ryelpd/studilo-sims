@@ -37,7 +37,7 @@ export const InspectorPanel: React.FC = () => {
         className={
           inspectorMinimized
             ? 'pointer-events-auto fixed bottom-24 right-4 sm:right-6 md:top-20 md:bottom-auto z-30'
-            : 'pointer-events-auto fixed bottom-0 left-0 right-0 md:left-auto md:bottom-auto md:top-20 md:right-5 md:w-[320px] z-30'
+            : 'pointer-events-auto fixed bottom-0 left-0 right-0 md:left-auto md:bottom-auto md:top-20 md:right-5 md:w-[320px] z-30 paper-taped'
         }
       >
         {inspectorMinimized ? (

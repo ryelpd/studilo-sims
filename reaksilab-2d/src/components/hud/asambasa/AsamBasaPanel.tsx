@@ -193,7 +193,7 @@ const ghsBadge = (ph: number) => {
     <StatusBadge tone="good">Tanpa piktogram</StatusBadge>
   ) : (
     <span className="inline-flex items-center gap-1.5">
-      {it && <img src={`/assets/layers/m2-benda/${it.file}`} alt="" className="h-7 w-7" />}
+      {it && <img src={`${import.meta.env.BASE_URL}assets/layers/m2-benda/${it.file}`} alt="" className="h-7 w-7" />}
       <StatusBadge tone={g === 'korosif' ? 'bad' : 'warn'}>{g === 'korosif' ? 'Korosif' : 'Iritan'}</StatusBadge>
     </span>
   );

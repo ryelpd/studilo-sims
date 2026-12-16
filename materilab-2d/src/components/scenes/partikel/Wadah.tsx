@@ -18,7 +18,7 @@ const BAHAN = [getManifest('bahan-m1')!, getManifest('bahan-m1b')!];
 export const KIT = getManifest('alat-kit')!;
 
 export const lay = (m: LayerManifest, id: string) => m.layers.find((l) => l.id === id)!;
-export const href = (m: LayerManifest, l: LayerInfo) => `/assets/layers/${m.set}/${l.file}`;
+export const href = (m: LayerManifest, l: LayerInfo) => `${import.meta.env.BASE_URL}assets/layers/${m.set}/${l.file}`;
 
 export interface WadahGeom {
   type: WadahType;

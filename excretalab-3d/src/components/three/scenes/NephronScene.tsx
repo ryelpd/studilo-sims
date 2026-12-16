@@ -5,7 +5,7 @@ import { ParticleStream } from '../ParticleStream';
 import { LabLabel } from '../LabLabel';
 import { computeUrineProduction } from '../../../biology/excretionEngine';
 
-const asset = (p: string) => `/assets/${p}.webp`;
+const asset = (p: string) => `${import.meta.env.BASE_URL}assets/${p}.webp`;
 
 // 1. Red blood cells & plasma proteins: afferent arteriole -> glomerulus -> efferent arteriole
 const GLOMERULUS_RBC_PATH: [number, number, number][] = [

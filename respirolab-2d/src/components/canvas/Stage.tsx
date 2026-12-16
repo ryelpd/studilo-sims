@@ -35,9 +35,12 @@ export function useStage(): StageMap {
 function makeMap(world: { w: number; h: number }, w: number, h: number, freeW: number, zoom: number, pan: { x: number; y: number }): StageMap {
   const fitW = Math.max(100, freeW - 32);
   const fitH = Math.max(100, h - TOP_PX - DOCK_PX);
-  const s = Math.min(fitW / world.w, fitH / world.h) * zoom;
-  const cx = 16 + fitW / 2 + pan.x;
-  const cy = TOP_PX + fitH / 2 + pan.y;
+  // locked view: never smaller than the fitted size and never panned, so the scene can't be
+  // dragged away; the HUD zoom buttons still magnify around the centre
+  const s = Math.min(fitW / world.w, fitH / world.h) * Math.max(1, zoom);
+  void pan;
+  const cx = 16 + fitW / 2;
+  const cy = TOP_PX + fitH / 2;
   return {
     w,
     h,
@@ -56,11 +59,11 @@ export interface StageProps {
   overlay?: React.ReactNode;
   /** draw the dotted lab paper behind (default true) */
   paper?: boolean;
-  /** allow pan & zoom (default true) */
+  /** allow wheel / pinch / drag gestures (default false: the view is locked full-screen) */
   interactive?: boolean;
 }
 
-export const Stage: React.FC<StageProps> = ({ world, children, overlay, paper = true, interactive = true }) => {
+export const Stage: React.FC<StageProps> = ({ world, children, overlay, paper = true, interactive = false }) => {
   const ref = useRef<HTMLDivElement>(null);
   const plane = useUi((s) => s.plane);
   const zoom = useUi((s) => s.zoom);
@@ -160,24 +163,42 @@ export const Stage: React.FC<StageProps> = ({ world, children, overlay, paper = 
   const [ox, oy] = map.toScreen(0, 0);
 
   return (
-    <div ref={ref} className="fixed inset-0 h-screen w-screen touch-none overflow-hidden" style={{ background: '#f8fafc' }}>
+    <div ref={ref} className="fixed inset-0 h-screen w-screen touch-none overflow-hidden" style={{ background: '#d8d5d0', backgroundImage: 'var(--paper-grain)' }}>
       <svg width={plane.w} height={plane.h} className="absolute inset-0 block select-none" style={{ fontFamily: 'var(--font-sans)' }}>
         <defs>
           <pattern id="lab-paper" width={28} height={28} patternUnits="userSpaceOnUse">
-            <rect width={28} height={28} fill="#f8fafc" />
-            <circle cx={14} cy={14} r={1.1} fill="#d6dee8" />
+            <rect width={28} height={28} fill="#d8d5d0" />
+            <circle cx={14} cy={14} r={1.1} fill="#c3bfb9" />
           </pattern>
           <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="160%">
             <feDropShadow dx={0} dy={1.5} stdDeviation={1.8} floodColor="#0f172a" floodOpacity={0.16} />
           </filter>
-          <filter id="card-shadow" x="-10%" y="-10%" width="120%" height="130%">
-            <feDropShadow dx={0} dy={6} stdDeviation={10} floodColor="#0f172a" floodOpacity={0.1} />
+          {/* a sheet of white paper (used by every stage card): a faint fibre texture, a crisp
+              contact shadow and a soft lift off the grey desk */}
+          <filter id="card-shadow" x="-6%" y="-6%" width="114%" height="122%" colorInterpolationFilters="sRGB">
+            <feGaussianBlur in="SourceAlpha" stdDeviation={10} result="blur" />
+            <feOffset in="blur" dx={0} dy={12} result="blurO" />
+            <feFlood floodColor="#141413" floodOpacity={0.2} result="shC" />
+            <feComposite in="shC" in2="blurO" operator="in" result="shadow" />
+            <feGaussianBlur in="SourceAlpha" stdDeviation={1.5} result="cblur" />
+            <feOffset in="cblur" dx={0} dy={2} result="cblurO" />
+            <feFlood floodColor="#141413" floodOpacity={0.16} result="cC" />
+            <feComposite in="cC" in2="cblurO" operator="in" result="contact" />
+            <feTurbulence type="fractalNoise" baseFrequency={0.75} numOctaves={3} seed={7} result="noise" />
+            <feColorMatrix in="noise" values="0 0 0 0 0.3  0 0 0 0 0.3  0 0 0 0 0.3  0 0 0 0.035 0" result="grainC" />
+            <feComposite in="grainC" in2="SourceAlpha" operator="in" result="grain" />
+            <feMerge>
+              <feMergeNode in="shadow" />
+              <feMergeNode in="contact" />
+              <feMergeNode in="SourceGraphic" />
+              <feMergeNode in="grain" />
+            </feMerge>
           </filter>
         </defs>
         <rect
           width={plane.w}
           height={plane.h}
-          fill={paper ? 'url(#lab-paper)' : '#f8fafc'}
+          fill={paper ? 'url(#lab-paper)' : '#d8d5d0'}
           style={{ cursor: interactive ? (grabbing ? 'grabbing' : 'grab') : 'default' }}
           onPointerDown={onDown}
           onPointerMove={onMove}

@@ -342,7 +342,7 @@ export const Sliced: React.FC<{ set: string; id: string; x: number; y: number; w
   const strSrc = segs.filter((s) => !s.fixed).reduce((t, s) => t + (s.b - s.a), 0);
   const ks = strSrc > 0 ? Math.max(0, w - fixedW) / strSrc : k;
   let cx = x;
-  const href = `/assets/layers/${set}/${it.file}`;
+  const href = `${import.meta.env.BASE_URL}assets/layers/${set}/${it.file}`;
   return (
     <g pointerEvents="none" opacity={opacity}>
       {segs.map((s, i) => {

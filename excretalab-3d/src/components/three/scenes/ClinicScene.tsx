@@ -5,7 +5,7 @@ import { ParticleStream } from '../ParticleStream';
 import { LabLabel } from '../LabLabel';
 import { computeLifestyleImpact, PATHOLOGY_PRESETS } from '../../../biology/excretionEngine';
 
-const asset = (p: string) => `/assets/${p}.webp`;
+const asset = (p: string) => `${import.meta.env.BASE_URL}assets/${p}.webp`;
 
 // Renal artery carrying blood/protein from left hilum up to inflamed cortical glomeruli
 const KIDNEY_RENAL_ARTERY_PATH: [number, number, number][] = [

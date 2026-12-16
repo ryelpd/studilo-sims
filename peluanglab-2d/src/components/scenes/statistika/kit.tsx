@@ -47,7 +47,7 @@ export const IconLayer: React.FC<{ set: string; id: string; x: number; y: number
   const ih = bh * s;
   return (
     <image
-      href={`/assets/layers/${m.set}/${l.file}`}
+      href={`${import.meta.env.BASE_URL}assets/layers/${m.set}/${l.file}`}
       x={x + (w - iw) / 2}
       y={y + (h - ih) / 2}
       width={iw}

@@ -731,9 +731,9 @@ const AtomScale: React.FC<{ rx: Reaction; coefs: number[] }> = ({ rx, coefs }) =
   return (
     <g pointerEvents="none">
 <Shadow cx={SC.cx} y={SC.base} w={standW * 1.1} />
-      <image href={`/assets/layers/m1-timbangan/${ti.file}`} x={SC.cx - standW * 0.497} y={standTop} width={standW} height={SC.standH} />
+      <image href={`${import.meta.env.BASE_URL}assets/layers/m1-timbangan/${ti.file}`} x={SC.cx - standW * 0.497} y={standTop} width={standW} height={SC.standH} />
       <g transform={`rotate(${ang.current} ${pivot[0]} ${pivot[1]})`}>
-        <image href={`/assets/layers/m1-timbangan/${le.file}`} x={pivot[0] - hub[0]} y={pivot[1] - hub[1]} width={beamW} height={beamH} />
+        <image href={`${import.meta.env.BASE_URL}assets/layers/m1-timbangan/${le.file}`} x={pivot[0] - hub[0]} y={pivot[1] - hub[1]} width={beamW} height={beamH} />
       </g>
       {pans.map((p, i) => {
         const tally = tallies[i];
@@ -747,7 +747,7 @@ const AtomScale: React.FC<{ rx: Reaction; coefs: number[] }> = ({ rx, coefs }) =
         const dishY = p[1] + panH * 0.74;
         return (
           <g key={i}>
-            <image href={`/assets/layers/m1-timbangan/${pi.file}`} x={p[0] - panW / 2} y={p[1] - panH * 0.04} width={panW} height={panH} />
+            <image href={`${import.meta.env.BASE_URL}assets/layers/m1-timbangan/${pi.file}`} x={p[0] - panW / 2} y={p[1] - panH * 0.04} width={panW} height={panH} />
             {shown.map((el, k) => {
               const row = Math.floor(k / perRow);
               const col = k % perRow;

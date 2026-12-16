@@ -15,7 +15,8 @@ const PRESET_DIRECTIONS: Record<CameraPreset, [number, number, number]> = {
 
 const CAMERA_FOV = 32;
 const LOOK_AT = new THREE.Vector3(0.95, 0.58, 0);
-const BACKGROUND = '#eef3f8';
+/** neutral desk-grey backdrop (the HUD's white paper sits on it) */
+const BACKGROUND = '#dad7d2';
 
 function presetPosition(preset: CameraPreset) {
   return new THREE.Vector3(...PRESET_DIRECTIONS[preset]).normalize().multiplyScalar(13.6).add(LOOK_AT);
@@ -110,6 +111,8 @@ export const SceneViewport: React.FC<{ children: React.ReactNode }> = ({ childre
           <SMAA />
         </EffectComposer>
       </Canvas>
+      {/* paper grain over the 3D view, under the HUD */}
+      <div className="paper-overlay" />
     </div>
   );
 };

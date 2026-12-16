@@ -141,11 +141,11 @@ export interface ReflectionPrompt {
 }
 
 export const GENERATED_ASSETS = {
-  anatomyBase: "/src/assets/images/anatomy_digestive_base_1796974575781.jpg",
-  microVilli: "/src/assets/images/micro_villi_cross_section_1796974569713.jpg",
-  microStomach: "/src/assets/images/micro_stomach_wall_1796974571652.jpg",
-  clinicGastritis: "/src/assets/images/clinic_gastritis_ulcer_1796974569081.jpg",
-  plateHero: "/src/assets/images/plate_isi_piringku_hero_1796974572782.jpg",
+  anatomyBase: `${import.meta.env.BASE_URL}src/assets/images/anatomy_digestive_base_1796974575781.jpg`,
+  microVilli: `${import.meta.env.BASE_URL}src/assets/images/micro_villi_cross_section_1796974569713.jpg`,
+  microStomach: `${import.meta.env.BASE_URL}src/assets/images/micro_stomach_wall_1796974571652.jpg`,
+  clinicGastritis: `${import.meta.env.BASE_URL}src/assets/images/clinic_gastritis_ulcer_1796974569081.jpg`,
+  plateHero: `${import.meta.env.BASE_URL}src/assets/images/plate_isi_piringku_hero_1796974572782.jpg`,
 } as const;
 
 export const NUTRIENT_GROUPS: Record<NutrientGroupId, NutrientGroupInfo> = {

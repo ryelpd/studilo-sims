@@ -17,7 +17,8 @@ import { LabelProjector } from './Label3D';
  * the subject never hides behind it.
  * ========================================================================== */
 
-export const BACKGROUND = '#eef1f4';
+export /** neutral desk-grey backdrop (the HUD's white paper sits on it) */
+const BACKGROUND = '#dad7d2';
 export const GROUND_Y = 0;
 
 export interface CameraGoal {
@@ -194,6 +195,8 @@ export const Viewport: React.FC<{ children: React.ReactNode }> = ({ children }) 
           <SMAA />
         </EffectComposer>
       </Canvas>
+      {/* paper grain over the 3D view, under the HUD */}
+      <div className="paper-overlay" />
     </div>
   );
 };
