@@ -2,7 +2,7 @@ import React from 'react';
 import { CloudRain, CheckCircle2, AlertTriangle, Trees, Layers, Waves, Gauge } from 'lucide-react';
 import { CLARIFICATION_CARDS, computeHumanImpact } from '../../science/hydrology';
 import { impactStore, previewClarificationCard, useImpact } from '../../store/impactStore';
-import { Chip, DockButton, Section, StatusBadge } from './ui';
+import { Chip, DockButton, Section, StatusBadge, WhatHappens } from './ui';
 
 export const ImpactNav: React.FC = () => {
   const subLab = useImpact((s) => s.subLab);
@@ -44,18 +44,22 @@ export const ImpactPanel: React.FC = () => {
 
     return (
       <>
+        {activeCard ? (
+          <WhatHappens title={activeCard.kind === 'membantu' ? 'Kegiatan ini membantu!' : 'Kegiatan ini merusak!'}>
+            {activeCard.explanation}
+          </WhatHappens>
+        ) : (
+          <WhatHappens>Pilih sebuah kegiatan, lalu tentukan apakah kegiatan itu membantu atau merusak keseimbangan air. Amati perubahannya di diorama!</WhatHappens>
+        )}
         <Section
           title="Papan Klarifikasi (Eksplorasi)"
-          accent="#2e5797"
+         
           right={
             <span className="text-[10.5px] font-bold text-slate-500">
               {membantuCount} Bantu · {merusakCount} Rusak
             </span>
           }
         >
-          <p className="mb-2 text-[11px] leading-relaxed text-slate-600">
-            Pilih kegiatan di bawah untuk mengelompokkan ke <strong>Membantu</strong> atau <strong>Merusak</strong> keseimbangan air, lalu amati dampaknya langsung di diorama 3D!
-          </p>
           <div className="space-y-1.5">
             {CLARIFICATION_CARDS.map((card) => {
               const chosen = sortedCards[card.id];
@@ -64,13 +68,13 @@ export const ImpactPanel: React.FC = () => {
                 <div
                   key={card.id}
                   className={`rounded-xl border p-2 text-xs transition ${
-                    isSelected ? 'border-sky-400 bg-sky-50/70' : 'border-slate-200 bg-white'
+                    isSelected ? 'border-[var(--mod)] bg-[var(--mod-tint)]' : 'border-slate-200 bg-white'
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => previewClarificationCard(card.id)}
-                    className="mb-1.5 block w-full text-left font-bold text-slate-800 hover:text-sky-800"
+                    className="mb-1.5 block w-full text-left font-bold text-slate-800 hover:text-[var(--mod)]"
                   >
                     {card.title}
                   </button>
@@ -122,7 +126,6 @@ export const ImpactPanel: React.FC = () => {
                 )}
               </StatusBadge>
               <div className="text-[11px] font-bold text-slate-700">Tahap terdampak: {activeCard.stageAffected}</div>
-              <p className="leading-relaxed text-slate-600">{activeCard.explanation}</p>
             </div>
           </Section>
         )}
@@ -132,7 +135,8 @@ export const ImpactPanel: React.FC = () => {
 
   return (
     <>
-      <Section title="Ubah 4 Kondisi Lahan (Klik 3D / Tombol)" accent="#2e5797">
+      <WhatHappens>{metrics.explanation}</WhatHappens>
+      <Section title="Ubah 4 Kondisi Lahan (Klik 3D / Tombol)">
         <div className="space-y-2 text-xs">
           <div className="space-y-1">
             <div className="flex items-center gap-1.5 font-bold text-slate-700">
@@ -150,7 +154,7 @@ export const ImpactPanel: React.FC = () => {
 
           <div className="space-y-1">
             <div className="flex items-center gap-1.5 font-bold text-slate-700">
-              <Layers className="h-3.5 w-3.5 text-sky-700" /> 2. Halaman &amp; Jalan
+              <Layers className="h-3.5 w-3.5 text-slate-600" /> 2. Halaman &amp; Jalan
             </div>
             <div className="grid grid-cols-2 gap-1">
               <Chip active={surfaceType === 'berpori'} color="#0f766e" onClick={() => impactStore.set({ surfaceType: 'berpori' })}>
@@ -230,15 +234,14 @@ export const ImpactPanel: React.FC = () => {
 
           <div>
             <div className="mb-1 flex justify-between text-[11px] font-bold">
-              <span className="text-sky-800">Cadangan Air Tanah (Akuifer)</span>
-              <span className="font-mono-tech text-sky-900">{metrics.aquiferLevelPct}%</span>
+              <span className="text-sky-700">Cadangan Air Tanah (Akuifer)</span>
+              <span className="font-mono-tech text-slate-900">{metrics.aquiferLevelPct}%</span>
             </div>
             <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
-              <div className="h-full bg-sky-600 transition-all" style={{ width: `${metrics.aquiferLevelPct}%` }} />
+              <div className="h-full bg-sky-500 transition-all" style={{ width: `${metrics.aquiferLevelPct}%` }} />
             </div>
           </div>
 
-          <p className="rounded-xl bg-slate-50 p-2 text-[11px] leading-relaxed text-slate-600">{metrics.explanation}</p>
         </div>
       </Section>
     </>

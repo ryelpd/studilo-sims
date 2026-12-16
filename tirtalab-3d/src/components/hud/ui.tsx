@@ -1,4 +1,7 @@
 import React from 'react';
+import { useModuleColor } from './theme';
+
+/* Shared HUD building blocks: colourful notebook paper with big touch targets for SD. */
 
 export const Section: React.FC<{ title: string; accent?: string; right?: React.ReactNode; children: React.ReactNode }> = ({
   title,
@@ -6,11 +9,11 @@ export const Section: React.FC<{ title: string; accent?: string; right?: React.R
   right,
   children,
 }) => (
-  <section className="rounded-2xl border border-slate-200/90 bg-white/80 p-3">
+  <section className="rounded-xl border border-slate-200/90 bg-white p-3 shadow-[0_1px_2px_rgba(20,20,19,0.08)]">
     <header className="mb-2 flex items-center justify-between gap-2">
-      <h3 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-        {accent && <span className="h-2.5 w-2.5 rounded-full" style={{ background: accent }} />}
-        {title}
+      <h3 className="flex items-center gap-2 font-hand text-[15px] font-bold leading-tight text-slate-800">
+        <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: accent ?? 'var(--mod)' }} />
+        <span className="hl">{title}</span>
       </h3>
       {right}
     </header>
@@ -26,20 +29,23 @@ export const Chip: React.FC<{
   color?: string;
   disabled?: boolean;
   className?: string;
-}> = ({ active, onClick, children, title, color = '#2e5797', disabled, className = '' }) => (
+}> = ({ active, onClick, children, title, color, disabled, className = '' }) => {
+  const mod = useModuleColor();
+  return (
   <button
     type="button"
     title={title}
     disabled={disabled}
     onClick={onClick}
     className={`inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-40 ${
-      active ? 'text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+      active ? 'text-white shadow-[0_2px_0_rgba(20,20,19,0.22)]' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
     } ${className}`}
-    style={active ? { background: color } : undefined}
+    style={active ? { background: color ?? mod.color } : undefined}
   >
     {children}
   </button>
-);
+  );
+};
 
 export const IconButton: React.FC<{
   onClick?: () => void;
@@ -67,23 +73,23 @@ export const DockButton: React.FC<{
   active?: boolean;
   disabled?: boolean;
   title?: string;
-}> = ({ onClick, children, primary, active, disabled, title }) => (
-  <button
-    type="button"
-    title={title}
-    disabled={disabled}
-    onClick={onClick}
-    className={`inline-flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-40 ${
-      primary
-        ? 'bg-sky-700 text-white hover:bg-sky-800'
-        : active
-          ? 'bg-sky-100 text-sky-900'
-          : 'text-slate-700 hover:bg-slate-100'
-    }`}
-  >
-    {children}
-  </button>
-);
+}> = ({ onClick, children, primary, active, disabled, title }) => {
+  const mod = useModuleColor();
+  return (
+    <button
+      type="button"
+      title={title}
+      disabled={disabled}
+      onClick={onClick}
+      className={`inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl px-4 py-2 text-sm font-bold transition active:translate-y-[1px] disabled:cursor-not-allowed disabled:opacity-40 ${
+        primary ? 'text-white shadow-[0_3px_0_rgba(20,20,19,0.28)] hover:brightness-105' : active ? 'text-slate-900' : 'text-slate-700 hover:bg-slate-100'
+      }`}
+      style={primary ? { background: mod.color } : active ? { background: mod.tint, boxShadow: `inset 0 0 0 2px ${mod.color}` } : undefined}
+    >
+      {children}
+    </button>
+  );
+};
 
 export const FactorSlider: React.FC<{
   label: string;
@@ -96,7 +102,10 @@ export const FactorSlider: React.FC<{
   unit?: string;
   color?: string;
   onChange: (v: number) => void;
-}> = ({ label, leftTag, rightTag, value, min, max, step = 1, unit = '', color = '#2e5797', onChange }) => (
+}> = ({ label, leftTag, rightTag, value, min, max, step = 1, unit = '', color: colorProp, onChange }) => {
+  const mod = useModuleColor();
+  const color = colorProp ?? mod.color;
+  return (
   <label className="block space-y-1">
     <span className="flex items-baseline justify-between gap-2">
       <span className="text-xs font-bold text-slate-800">{label}</span>
@@ -113,6 +122,7 @@ export const FactorSlider: React.FC<{
       value={value}
       onChange={(e) => onChange(Number(e.target.value))}
       className="w-full cursor-pointer"
+      style={{ accentColor: color }}
     />
     {(leftTag || rightTag) && (
       <span className="flex justify-between text-[10px] font-medium text-slate-500">
@@ -121,7 +131,8 @@ export const FactorSlider: React.FC<{
       </span>
     )}
   </label>
-);
+  );
+};
 
 export const StatusBadge: React.FC<{ tone: 'good' | 'bad' | 'warn' | 'info'; children: React.ReactNode }> = ({
   tone,
@@ -134,4 +145,17 @@ export const StatusBadge: React.FC<{ tone: 'good' | 'bad' | 'warn' | 'info'; chi
     info: 'bg-sky-50 text-sky-800 ring-sky-200',
   }[tone];
   return <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ring-1 ${cls}`}>{children}</span>;
+};
+
+/** Sticky note with a hand-written title: the live "what is happening" observation. */
+export const WhatHappens: React.FC<{ title?: string; children: React.ReactNode }> = ({ title = 'Apa yang Terjadi?', children }) => {
+  const mod = useModuleColor();
+  return (
+    <div className="sticky-note px-3.5 pb-3 pt-2.5" style={{ ['--note' as string]: mod.tint }}>
+      <h3 className="font-hand text-lg leading-tight text-slate-900">
+        <span className="hl">{title}</span>
+      </h3>
+      <div className="mt-1 text-[13px] leading-snug text-slate-800">{children}</div>
+    </div>
+  );
 };

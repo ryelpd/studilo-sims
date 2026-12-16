@@ -25,7 +25,7 @@ function downloadActionCardPng(
   ctx.strokeRect(36, 36, W - 72, H - 72);
 
   // Top header band
-  ctx.fillStyle = '#2e5797';
+  ctx.fillStyle = 'var(--mod)';
   ctx.fillRect(36, 36, W - 72, 148);
   ctx.fillStyle = '#ffffff';
   ctx.font = 'bold 40px "Google Sans", sans-serif';
@@ -60,7 +60,7 @@ function downloadActionCardPng(
   // Action lists
   let y = 425;
   const drawGroup = (heading: string, items: typeof summary.selectedActions) => {
-    ctx.fillStyle = '#2e5797';
+    ctx.fillStyle = 'var(--mod)';
     ctx.font = 'bold 26px "Google Sans", sans-serif';
     ctx.fillText(heading, 76, y);
     y += 16;
@@ -153,7 +153,7 @@ export const ActionCardModal: React.FC = () => {
                 placeholder="Tulis namamu di sini..."
                 value={studentName}
                 onChange={(e) => actionStore.set({ studentName: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 outline-none focus:border-sky-500"
+                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 outline-none focus:border-[var(--mod)]"
               />
             </label>
             <label className="text-xs font-bold text-slate-700">
@@ -162,7 +162,7 @@ export const ActionCardModal: React.FC = () => {
                 type="text"
                 value={studentClass}
                 onChange={(e) => actionStore.set({ studentClass: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 outline-none focus:border-sky-500"
+                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 outline-none focus:border-[var(--mod)]"
               />
             </label>
           </div>
@@ -172,9 +172,9 @@ export const ActionCardModal: React.FC = () => {
               <div className="text-[11px] font-semibold text-emerald-700">Total Hemat / Hari</div>
               <div className="font-mono-tech text-lg font-bold text-emerald-900">{summary.dailyLiters} L</div>
             </div>
-            <div className="rounded-xl bg-sky-50 p-2.5">
-              <div className="text-[11px] font-semibold text-sky-700">Setara / Minggu</div>
-              <div className="font-mono-tech text-lg font-bold text-sky-900">{summary.weeklyGallons} Galon</div>
+            <div className="rounded-xl bg-[var(--mod-tint)] p-2.5">
+              <div className="text-[11px] font-semibold text-[var(--mod)]">Setara / Minggu</div>
+              <div className="font-mono-tech text-lg font-bold text-slate-900">{summary.weeklyGallons} Galon</div>
             </div>
             <div className="rounded-xl bg-amber-50 p-2.5">
               <div className="text-[11px] font-semibold text-amber-700">Setara / Bulan</div>
@@ -228,7 +228,7 @@ export const ActionCardModal: React.FC = () => {
           <button
             type="button"
             onClick={() => downloadActionCardPng(studentName, studentClass, summary)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-sky-700 px-4 py-2 text-xs font-bold text-white hover:bg-sky-800"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--mod)] px-4 py-2 text-xs font-bold text-white hover:brightness-105"
           >
             <Download className="h-4 w-4" /> Unduh Kartu PNG
           </button>

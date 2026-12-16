@@ -26,6 +26,7 @@ import { impactStore } from '../../store/impactStore';
 import { scarcityStore } from '../../store/scarcityStore';
 import { actionStore } from '../../store/actionStore';
 import { IconButton } from './ui';
+import { MODULE_THEME } from './theme';
 import { CycleDock, CyclePanel } from './CyclePanel';
 import { ImpactDock, ImpactNav, ImpactPanel } from './ImpactPanel';
 import { ScarcityDock, ScarcityNav, ScarcityPanel } from './ScarcityPanel';
@@ -61,6 +62,16 @@ export const TirtaHud: React.FC = () => {
   const cameraPreset = useUi((s) => s.cameraPreset);
   const actionCardOpen = useUi((s) => s.actionCardOpen);
   const [fullscreen, setFullscreen] = useState(false);
+  const theme = MODULE_THEME[activeModule];
+  const moduleLabel = MODULES.find((m) => m.id === activeModule)!.label;
+
+  // module colour drives washi tape, highlighter strokes and sticky notes (index.css)
+  useEffect(() => {
+    const b = document.body.style;
+    b.setProperty('--mod', theme.color);
+    b.setProperty('--mod-tint', theme.tint);
+    b.setProperty('--tape', theme.tape);
+  }, [theme]);
 
   useEffect(() => {
     const on = () => setFullscreen(!!document.fullscreenElement);
@@ -102,24 +113,34 @@ export const TirtaHud: React.FC = () => {
       <div className="pointer-events-none fixed left-4 top-4 z-30 flex max-w-[calc(100vw-2rem)] flex-col items-start gap-2 sm:left-6 sm:top-5">
         <nav className="frosted-hud pointer-events-auto flex max-w-[calc(100vw-26rem)] items-center gap-1 overflow-x-auto rounded-2xl p-1.5 max-xl:max-w-[calc(100vw-2rem)]">
           <div className="mr-1 flex shrink-0 items-center gap-2 pl-2 pr-1">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500 via-blue-600 to-teal-600">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 via-sky-600 to-teal-500 shadow-[0_2px_0_rgba(20,20,19,0.2)]">
               <WaterMark />
             </span>
-            <span className="hidden text-sm font-bold text-slate-900 2xl:inline">Siklus &amp; Penghematan Air</span>
+            <span className="hidden font-hand text-lg font-bold leading-none text-slate-900 xl:inline">TirtaLab 3D</span>
           </div>
-          {MODULES.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              onClick={() => setModule(m.id)}
-              className={`min-h-[38px] shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
-                activeModule === m.id ? 'bg-slate-900 text-white shadow' : 'text-slate-600 hover:bg-slate-100'
-              }`}
-            >
-              <span className="mr-1 opacity-60">{m.no}</span>
-              {m.label}
-            </button>
-          ))}
+          {MODULES.map((m) => {
+            const t = MODULE_THEME[m.id];
+            const on = activeModule === m.id;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => setModule(m.id)}
+                className={`inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-[13px] font-bold transition ${
+                  on ? 'text-white shadow-[0_2px_0_rgba(20,20,19,0.25)]' : 'text-slate-600 hover:bg-slate-100'
+                }`}
+                style={on ? { background: t.color } : undefined}
+              >
+                <span
+                  className="flex h-5 w-5 items-center justify-center rounded-full text-[11px]"
+                  style={on ? { background: 'rgba(255,255,255,0.28)' } : { background: t.tint, color: t.color }}
+                >
+                  {m.no}
+                </span>
+                {m.label}
+              </button>
+            );
+          })}
         </nav>
 
         <div className="pointer-events-auto empty:hidden">
@@ -138,7 +159,7 @@ export const TirtaHud: React.FC = () => {
             onClick={() => setUi({ labelMode: labelInfo.next })}
             className="inline-flex h-9 items-center gap-1.5 rounded-xl px-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
           >
-            <Tag className="h-3.5 w-3.5 text-sky-700" />
+            <Tag className="h-3.5 w-3.5" style={{ color: theme.color }} />
             <span className="hidden xl:inline">{labelInfo.text}</span>
           </button>
 
@@ -147,8 +168,9 @@ export const TirtaHud: React.FC = () => {
             title="Ubah kualitas grafis PBR"
             onClick={() => setUi({ quality: quality === 'high' ? 'balanced' : 'high' })}
             className={`inline-flex h-9 items-center gap-1 rounded-xl px-2.5 text-xs font-semibold transition ${
-              quality === 'high' ? 'bg-sky-50 text-sky-800' : 'bg-slate-100 text-slate-600'
+              quality === 'high' ? 'text-slate-900' : 'bg-slate-100 text-slate-600'
             }`}
+            style={quality === 'high' ? { background: theme.tint } : undefined}
           >
             <Sparkles className="h-3.5 w-3.5" />
             <span className="hidden lg:inline">{quality === 'high' ? 'High PBR' : 'Balanced'}</span>
@@ -169,15 +191,17 @@ export const TirtaHud: React.FC = () => {
       </div>
 
       {/* Right Floating Paper Notebook Inspector (<= 330px, collapsible, adaptive bottom sheet) */}
-      <aside className="inspector-adaptive frosted-hud fixed right-4 top-[76px] z-20 flex max-h-[calc(100vh-174px)] w-[326px] max-w-[calc(100vw-2rem)] flex-col rounded-3xl sm:right-6">
+      <aside className="inspector-adaptive frosted-hud paper-taped fixed right-4 top-[80px] z-20 flex max-h-[calc(100vh-178px)] w-[330px] max-w-[calc(100vw-2rem)] flex-col rounded-3xl sm:right-6">
         <button
           type="button"
           onClick={() => setUi({ inspectorOpen: !inspectorOpen })}
           className="flex items-center justify-between gap-2 rounded-3xl px-4 py-2.5 text-left"
         >
-          <span className="flex items-center gap-2 text-sm font-bold text-slate-900">
-            <SlidersHorizontal className="h-4 w-4 text-sky-700" />
-            Panel Eksplorasi
+          <span className="flex items-center gap-2 text-slate-900">
+            <SlidersHorizontal className="h-4 w-4 shrink-0" style={{ color: theme.color }} />
+            <span className="font-hand text-xl font-bold leading-none">
+              <span className="hl">{moduleLabel}</span>
+            </span>
           </span>
           {inspectorOpen ? <ChevronDown className="h-4 w-4 text-slate-500" /> : <ChevronRight className="h-4 w-4 text-slate-500" />}
         </button>
@@ -185,16 +209,17 @@ export const TirtaHud: React.FC = () => {
         {inspectorOpen && (
           <div className="lab-scroll min-h-0 flex-1 space-y-3 overflow-y-auto px-3 pb-3">
             {/* Quick Camera Presets for Kids */}
-            <div className="flex items-center gap-1 rounded-xl border border-slate-200/80 bg-slate-50/90 p-1">
-              <Camera className="ml-1.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+            <div className="flex items-center gap-1 rounded-xl border border-dashed border-slate-300 bg-white p-1">
+              <Camera className="ml-1.5 h-3.5 w-3.5 shrink-0" style={{ color: theme.color }} />
               {CAMERA_PRESETS.map((cp) => (
                 <button
                   key={cp.id}
                   type="button"
                   onClick={() => triggerCameraPreset(cp.id)}
-                  className={`flex-1 rounded-lg px-1.5 py-1 text-[10.5px] font-bold transition ${
-                    cameraPreset === cp.id ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-white'
+                  className={`min-h-8 flex-1 rounded-lg px-1.5 py-1 text-[11.5px] font-bold transition ${
+                    cameraPreset === cp.id ? 'text-white' : 'text-slate-600 hover:bg-slate-100'
                   }`}
+                  style={cameraPreset === cp.id ? { background: theme.color } : undefined}
                 >
                   {cp.label}
                 </button>

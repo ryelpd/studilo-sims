@@ -7,7 +7,7 @@ import {
 } from '../../science/hydrology';
 import { actionStore, setHotspotSchedule, toggleHotspot, useActionPlan } from '../../store/actionStore';
 import { setUi } from '../../store/uiStore';
-import { Chip, DockButton, Section } from './ui';
+import { Chip, DockButton, Section, WhatHappens } from './ui';
 
 export const ConservationNav: React.FC = () => {
   const location = useActionPlan((s) => s.location);
@@ -34,17 +34,27 @@ export const ConservationPanel: React.FC = () => {
   const scheduleChoices: ActionSchedule[] =
     location === 'rumah' ? ['Setiap Hari', 'Mingguan'] : ['Setiap Hari Sekolah', 'Mingguan'];
 
+  const picked = summary.homeFixedCount + summary.schoolFixedCount;
   return (
     <>
+      <WhatHappens title="Rencana Hemat Airku">
+        {picked === 0 ? (
+          <>Klik titik merah di {location === 'rumah' ? 'rumah' : 'sekolah'} 3D untuk memilih kebiasaan hemat air.</>
+        ) : (
+          <>
+            Kamu sudah memilih <b>{picked} aksi</b>. Air yang bisa dihemat sekitar <span className="hl">{summary.dailyLiters} liter setiap hari</span>!
+          </>
+        )}
+      </WhatHappens>
       <Section title="Meteran Penghematan Air" accent="#15803d">
         <div className="grid grid-cols-3 gap-1.5 text-center">
           <div className="rounded-xl bg-emerald-50 p-2">
             <div className="text-[10px] font-semibold text-emerald-700">Harian</div>
             <div className="font-mono-tech text-sm font-bold text-emerald-900">{summary.dailyLiters} L</div>
           </div>
-          <div className="rounded-xl bg-sky-50 p-2">
-            <div className="text-[10px] font-semibold text-sky-700">Mingguan</div>
-            <div className="font-mono-tech text-sm font-bold text-sky-900">{summary.weeklyGallons} gln</div>
+          <div className="rounded-xl bg-[var(--mod-tint)] p-2">
+            <div className="text-[10px] font-semibold text-[var(--mod)]">Mingguan</div>
+            <div className="font-mono-tech text-sm font-bold text-slate-900">{summary.weeklyGallons} gln</div>
           </div>
           <div className="rounded-xl bg-amber-50 p-2">
             <div className="text-[10px] font-semibold text-amber-700">Bulanan</div>
@@ -59,7 +69,7 @@ export const ConservationPanel: React.FC = () => {
 
       <Section
         title={location === 'rumah' ? 'Titik Aksi di Rumah 3D' : 'Titik Aksi di Sekolah 3D'}
-        accent="#2e5797"
+       
       >
         <div className="space-y-2">
           {siteHotspots.map((h) => {

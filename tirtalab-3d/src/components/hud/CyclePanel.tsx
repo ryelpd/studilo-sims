@@ -1,8 +1,8 @@
 import React from 'react';
-import { ChevronLeft, ChevronRight, Droplets, Pause, Play, Sun, Wind } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Droplets, Pause, Play, Sun } from 'lucide-react';
 import { CYCLE_STAGES, computeCycleRates } from '../../science/hydrology';
 import { cycleStore, jumpToStage, stepCycleStage, useCycle } from '../../store/cycleStore';
-import { DockButton, FactorSlider, Section } from './ui';
+import { DockButton, FactorSlider, Section, WhatHappens } from './ui';
 
 export const CyclePanel: React.FC = () => {
   const sunPct = useCycle((s) => s.sunPct);
@@ -13,7 +13,11 @@ export const CyclePanel: React.FC = () => {
 
   return (
     <>
-      <Section title="Urutan 5 Tahap Siklus Air" accent="#2e5797">
+      <WhatHappens title={`Tahap ${current.order}: ${current.everydayTitle}`}>
+        {current.shortStory}
+        <span className="mt-1 block text-[11px] italic text-slate-600">Istilah IPA: {current.ipaTitle}</span>
+      </WhatHappens>
+      <Section title="Urutan 5 Tahap Siklus Air">
         <div className="space-y-1.5">
           {CYCLE_STAGES.map((st) => {
             const active = st.id === activeStage;
@@ -22,15 +26,14 @@ export const CyclePanel: React.FC = () => {
                 key={st.id}
                 type="button"
                 onClick={() => jumpToStage(st.id)}
-                className={`flex w-full items-center justify-between rounded-xl border px-2.5 py-2 text-left text-xs transition ${
-                  active
-                    ? 'border-sky-400 bg-sky-50 font-bold text-sky-900 shadow-xs'
-                    : 'border-slate-200/80 bg-white text-slate-700 hover:bg-slate-50'
+                className={`flex min-h-11 w-full items-center justify-between rounded-xl border-2 px-2.5 py-2 text-left text-[13px] transition active:scale-[0.99] ${
+                  active ? 'font-bold text-slate-900' : 'border-transparent bg-slate-50 text-slate-700 hover:bg-slate-100'
                 }`}
+                style={active ? { borderColor: st.color, background: `color-mix(in srgb, ${st.color} 12%, white)` } : undefined}
               >
                 <span className="flex items-center gap-2">
                   <span
-                    className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white"
+                    className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[12px] font-bold text-white shadow-[0_1.5px_0_rgba(20,20,19,0.25)]"
                     style={{ background: st.color }}
                   >
                     {st.order}
@@ -40,14 +43,14 @@ export const CyclePanel: React.FC = () => {
                     <span className="block text-[10px] font-medium italic text-slate-500">{st.ipaTitle}</span>
                   </span>
                 </span>
-                {active && <span className="text-[10px] font-bold text-sky-700">Aktif</span>}
+                {active && (
+                  <span className="rounded-full px-2 py-0.5 text-[10px] font-bold text-white" style={{ background: st.color }}>
+                    Sekarang
+                  </span>
+                )}
               </button>
             );
           })}
-        </div>
-        <div className="mt-2.5 rounded-xl bg-sky-50/90 p-2.5 text-xs leading-relaxed text-slate-700">
-          <span className="font-bold text-sky-900">Tahap {current.order}: </span>
-          {current.shortStory}
         </div>
       </Section>
 
@@ -76,17 +79,17 @@ export const CyclePanel: React.FC = () => {
             onChange={(v) => cycleStore.set({ windPct: v })}
           />
           <div className="grid grid-cols-2 gap-2 pt-1 text-center text-[11px]">
-            <div className="rounded-xl bg-amber-50 p-2">
-              <div className="flex items-center justify-center gap-1 text-amber-700">
+            <div className="rounded-xl border-2 border-dashed border-amber-300 bg-amber-50 p-2">
+              <div className="flex items-center justify-center gap-1 font-bold text-amber-700">
                 <Sun className="h-3.5 w-3.5" /> Penguapan
               </div>
-              <div className="font-mono-tech text-sm font-bold text-amber-900">{Math.round(rates.evapRate * 100)}%</div>
+              <div className="font-mono-tech text-lg font-bold text-amber-900">{Math.round(rates.evapRate * 100)}%</div>
             </div>
-            <div className="rounded-xl bg-sky-50 p-2">
-              <div className="flex items-center justify-center gap-1 text-sky-700">
-                <Wind className="h-3.5 w-3.5" /> Air Tanah
+            <div className="rounded-xl border-2 border-dashed border-sky-300 bg-sky-50 p-2">
+              <div className="flex items-center justify-center gap-1 font-bold text-sky-700">
+                <Droplets className="h-3.5 w-3.5" /> Air Tanah
               </div>
-              <div className="font-mono-tech text-sm font-bold text-sky-900">{rates.aquiferTargetPct}%</div>
+              <div className="font-mono-tech text-lg font-bold text-sky-900">{rates.aquiferTargetPct}%</div>
             </div>
           </div>
         </div>

@@ -239,3 +239,43 @@ input[type='checkbox'] {
     background: #ffffff !important;
   }
 }
+
+/* ---- TirtaLab: colourful paper for SD -------------------------------------
+   White notebook paper on a desk with crayon colours: each module has its own
+   colour (--mod / --mod-tint / --tape, set on <body> by the HUD) used by washi
+   tape, highlighter strokes, chips, big buttons and sticky notes. */
+:root {
+  --mod: #0284c7;
+  --mod-tint: #e0f2fe;
+  --tape: rgba(56, 189, 248, 0.72);
+}
+body {
+  background-color: #dbe8f1;
+  background-image:
+    radial-gradient(rgba(14, 165, 233, 0.32) 1.3px, transparent 1.7px),
+    radial-gradient(rgba(34, 197, 94, 0.3) 1.3px, transparent 1.7px);
+  background-size: 34px 34px, 34px 34px;
+  background-position: 0 0, 17px 17px;
+}
+.paper-taped::before {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0 6px, transparent 6px 12px),
+    var(--tape);
+}
+.hl {
+  background: linear-gradient(transparent 52%, color-mix(in srgb, var(--mod) 38%, transparent) 52% 92%, transparent 92%);
+  padding: 0 3px;
+  margin: 0 -3px;
+}
+.sticky-note {
+  position: relative;
+  background-color: var(--note, #fef08a);
+  background-image: var(--paper-grain);
+  border-radius: 2px;
+  box-shadow: 0 1px 1px rgba(20, 20, 19, 0.1), 0 8px 12px -8px rgba(20, 20, 19, 0.35);
+  transform: rotate(-0.5deg);
+}
+input[type='range']:active::-webkit-slider-thumb {
+  background: var(--mod-tint);
+  border-color: var(--mod);
+}

@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { ChevronRight, Pause, Play, RotateCcw } from 'lucide-react';
 import { WATER_PORTION_STEPS, computeDroughtTimeline } from '../../science/hydrology';
 import { scarcityStore, useScarcity } from '../../store/scarcityStore';
-import { Chip, DockButton, FactorSlider, Section, StatusBadge } from './ui';
+import { Chip, DockButton, FactorSlider, Section, StatusBadge, WhatHappens } from './ui';
 
 export const ScarcityNav: React.FC = () => {
   const subLab = useScarcity((s) => s.subLab);
@@ -31,6 +31,8 @@ export const ScarcityPanel: React.FC = () => {
   if (subLab === '3a') {
     const info = WATER_PORTION_STEPS[portionStep];
     return (
+      <>
+      <WhatHappens>{info.caption}</WhatHappens>
       <Section title="Bedah Tabung 1.000 mL Air Bumi" accent="#1d4ed8">
         <div className="space-y-2">
           {WATER_PORTION_STEPS.map((st) => (
@@ -40,14 +42,13 @@ export const ScarcityPanel: React.FC = () => {
               onClick={() => scarcityStore.set({ portionStep: st.step })}
               className={`w-full rounded-xl border px-2.5 py-2 text-left text-xs transition ${
                 portionStep === st.step
-                  ? 'border-sky-400 bg-sky-50 font-bold text-sky-900'
+                  ? 'border-[var(--mod)] bg-[var(--mod-tint)] font-bold text-slate-900'
                   : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
               }`}
             >
               {st.step + 1}. {st.title}
             </button>
           ))}
-          <div className="rounded-xl bg-sky-50 p-2.5 text-xs leading-relaxed text-slate-700">{info.caption}</div>
           <div className="grid grid-cols-3 gap-1.5 pt-1 text-center text-[11px]">
             <div className="rounded-xl bg-blue-950/5 p-2">
               <div className="text-slate-500">Air Asin</div>
@@ -55,7 +56,7 @@ export const ScarcityPanel: React.FC = () => {
             </div>
             <div className="rounded-xl bg-sky-50 p-2">
               <div className="text-slate-500">Es &amp; Dalam</div>
-              <div className="font-mono-tech font-bold text-sky-800">~2,2%</div>
+              <div className="font-mono-tech font-bold text-sky-700">~2,2%</div>
             </div>
             <div className="rounded-xl bg-teal-50 p-2">
               <div className="text-teal-700">Siap Pakai</div>
@@ -64,12 +65,14 @@ export const ScarcityPanel: React.FC = () => {
           </div>
         </div>
       </Section>
+      </>
     );
   }
 
   return (
     <>
-      <Section title="Pola Pemakaian Air Warga" accent="#2e5797">
+      <WhatHappens title={`Bulan ke-${monthIdx + 1}: ${cur.monthName}`}>{cur.narrative}</WhatHappens>
+      <Section title="Pola Pemakaian Air Warga">
         <div className="grid grid-cols-2 gap-1.5">
           <Chip active={mode === 'boros'} color="#dc2626" onClick={() => scarcityStore.set({ mode: 'boros' })}>
             Pola Boros Air
@@ -114,7 +117,6 @@ export const ScarcityPanel: React.FC = () => {
             </div>
           ))}
 
-          <p className="rounded-xl bg-slate-50 p-2 text-[11px] leading-relaxed text-slate-700">{cur.narrative}</p>
         </div>
       </Section>
     </>
