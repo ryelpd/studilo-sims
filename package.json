@@ -1,0 +1,13 @@
+{
+  "name": "studilo-sims",
+  "private": true,
+  "description": "Builds every Studilo simulation into one static site (portal at /, each sim at /<sim-id>/) for a single Cloud Run service.",
+  "type": "module",
+  "engines": { "node": ">=20.11" },
+  "scripts": {
+    "build": "node scripts/build-all.mjs",
+    "build:install": "node scripts/build-all.mjs --install",
+    "build:portal": "node scripts/build-all.mjs --portal-only",
+    "serve": "node scripts/serve.mjs"
+  }
+}

@@ -1,0 +1,14 @@
+# keep the build context small and secret-free
+**/node_modules
+**/dist
+**/.wrangler
+**/assets-raw
+.git
+.claude
+.env
+.env.*
+**/.env
+**/.env.*
+**/.dev.vars*
+**/*.pem
+**/*.local

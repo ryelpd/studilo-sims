@@ -1,0 +1,26 @@
+{
+  "$comment": "Every simulation served by the single Studilo site. Each one is built into dist/<id>/ and listed on the portal at /. Add a new sim here to deploy it.",
+  "sims": [
+    { "id": "barofluid-3d", "name": "BaroFluid 3D", "title": "Tekanan Zat, Fluida & Hukum Pascal", "subject": "IPA", "kind": "3D" },
+    { "id": "biohierarchy-lab", "name": "Hierarki Kehidupan", "title": "Sel hingga Organisme", "subject": "IPA", "kind": "2D" },
+    { "id": "cahayalab-3d", "name": "CahayaLab 3D", "title": "Sifat Cahaya, Bayangan, Warna & Pemanfaatannya", "subject": "IPA", "kind": "3D", "grade": "Kelas V SD" },
+    { "id": "digest-lab", "name": "DigestiLab", "title": "Nutrisi & Sistem Pencernaan Manusia", "subject": "IPA", "kind": "2D" },
+    { "id": "excretalab-3d", "name": "ExcretaLab 3D", "title": "Organ Ekskresi & Filtrasi Nefron", "subject": "IPA", "kind": "3D" },
+    { "id": "magnelab-3d", "name": "MagneLab 3D", "title": "Kemagnetan & Induksi Elektromagnetik", "subject": "IPA", "kind": "3D", "grade": "Kelas IX" },
+    { "id": "materilab-2d", "name": "MateriLab 2D", "title": "Klasifikasi Unsur, Senyawa & Campuran", "subject": "IPA", "kind": "2D", "grade": "Kelas VIII" },
+    { "id": "materilab-3d", "name": "MateriLab 3D", "title": "Klasifikasi Unsur, Senyawa & Campuran", "subject": "IPA", "kind": "3D" },
+    { "id": "mekanolab-3d", "name": "MekanoLab 3D", "title": "Usaha, Energi & Pesawat Sederhana", "subject": "IPA", "kind": "3D" },
+    { "id": "neurosafe-2d", "name": "NeuroSafe 2D", "title": "Zat Adiktif & Psikotropika", "subject": "IPA", "kind": "2D", "grade": "Kelas VIII" },
+    { "id": "optikalab-3d", "name": "OptikaLab 3D", "title": "Pemantulan, Pembiasan Cahaya & Alat Optik", "subject": "IPA", "kind": "3D" },
+    { "id": "reaksilab-2d", "name": "ReaksiLab 2D", "title": "Reaksi Kimia, Asam-Basa & Laju Reaksi", "subject": "IPA", "kind": "2D", "grade": "Kelas IX" },
+    { "id": "respirolab-2d", "name": "RespiroLab 2D", "title": "Mekanisme Pernapasan & Kapasitas Paru", "subject": "IPA", "kind": "2D", "grade": "Kelas VIII" },
+    { "id": "terralab-3d", "name": "TerraLab 3D", "title": "Tanah & Keberlangsungan Kehidupan", "subject": "IPA", "kind": "3D", "grade": "Kelas IX" },
+    { "id": "vibrawave-lab-3d", "name": "VibraWave Lab 3D", "title": "Getaran, Gelombang & Resonansi Bunyi", "subject": "IPA", "kind": "3D" },
+    { "id": "kongrulab-2d", "name": "KongruLab 2D", "title": "Kekongruenan Segitiga & Segi Empat", "subject": "Matematika", "kind": "2D", "grade": "Kelas IX" },
+    { "id": "linearlab-2d", "name": "LinearLab 2D", "title": "Grafik & Penyelesaian SPLDV", "subject": "Matematika", "kind": "2D", "grade": "Kelas IX" },
+    { "id": "peluanglab-2d", "name": "PeluangLab 2D", "title": "Percobaan Acak & Peluang Empiris", "subject": "Matematika", "kind": "2D", "grade": "Fase D" },
+    { "id": "ruanglab-3d", "name": "RuangLab 3D", "title": "Jaring-Jaring, Volume & Faktor Skala Bangun Ruang", "subject": "Matematika", "kind": "3D", "grade": "Kelas IX" },
+    { "id": "sirkellab", "name": "SirkelLab", "title": "Unsur, Keliling & Luas Lingkaran", "subject": "Matematika", "kind": "3D", "grade": "Kelas VIII" },
+    { "id": "transgeolab-2d", "name": "TransGeoLab 2D", "title": "Translasi, Refleksi, Rotasi & Dilatasi", "subject": "Matematika", "kind": "2D", "grade": "Kelas IX" }
+  ]
+}
