@@ -15,6 +15,7 @@
     { "id": "reaksilab-2d", "name": "ReaksiLab 2D", "title": "Reaksi Kimia, Asam-Basa & Laju Reaksi", "subject": "IPA", "kind": "2D", "grade": "Kelas IX" },
     { "id": "respirolab-2d", "name": "RespiroLab 2D", "title": "Mekanisme Pernapasan & Kapasitas Paru", "subject": "IPA", "kind": "2D", "grade": "Kelas VIII" },
     { "id": "terralab-3d", "name": "TerraLab 3D", "title": "Tanah & Keberlangsungan Kehidupan", "subject": "IPA", "kind": "3D", "grade": "Kelas IX" },
+    { "id": "tirtalab-3d", "name": "TirtaLab 3D", "title": "Siklus & Penghematan Air", "subject": "IPA", "kind": "3D", "grade": "Kelas V SD" },
     { "id": "vibrawave-lab-3d", "name": "VibraWave Lab 3D", "title": "Getaran, Gelombang & Resonansi Bunyi", "subject": "IPA", "kind": "3D" },
     { "id": "kongrulab-2d", "name": "KongruLab 2D", "title": "Kekongruenan Segitiga & Segi Empat", "subject": "Matematika", "kind": "2D", "grade": "Kelas IX" },
     { "id": "linearlab-2d", "name": "LinearLab 2D", "title": "Grafik & Penyelesaian SPLDV", "subject": "Matematika", "kind": "2D", "grade": "Kelas IX" },

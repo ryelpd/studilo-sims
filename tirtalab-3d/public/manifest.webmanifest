@@ -1,0 +1,9 @@
+{
+  "name": "Simulasi Siklus & Penghematan Air",
+  "short_name": "Siklus & Penghematan Air",
+  "description": "Diorama Interaktif 3D PBR Siklus Air, Dampak Manusia, Kemarau & Penghematan Air untuk IPAS SD Kelas V",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#2e5797"
+}
