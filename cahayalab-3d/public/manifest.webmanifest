@@ -1,0 +1,16 @@
+{
+  "name": "CahayaLab 3D — Studio Eksperimen Cahaya & Warna",
+  "short_name": "CahayaLab 3D",
+  "description": "Simulasi 3D PBR IPAS SD Kelas V: sifat cahaya & penglihatan, bayangan & cermin, prisma pelangi & warna benda, serta pemanfaatan cahaya.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff7e6",
+  "theme_color": "#f59e0b",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-hand: "Kalam", "Google Sans", cursive;
+
+  /* ---- Paper theme ---------------------------------------------------------
+     The HUD is written with Tailwind's slate / sky / white utilities; remapping
+     those tokens turns every panel into ink on warm paper in one place:
+     slate → graphite / ink (warm), sky → fountain-pen blue, white → paper. */
+  --color-white: #ffffff;
+  --color-slate-50: #f7f7f6;
+  --color-slate-100: #efeeec;
+  --color-slate-200: #e2e0dd;
+  --color-slate-300: #cbc8c3;
+  --color-slate-400: #a3a09a;
+  --color-slate-500: #78756f;
+  --color-slate-600: #5b5854;
+  --color-slate-700: #45433f;
+  --color-slate-800: #31302d;
+  --color-slate-900: #222120;
+  --color-slate-950: #141413;
+  --color-sky-50: #eef3fa;
+  --color-sky-100: #dce6f4;
+  --color-sky-200: #bacde9;
+  --color-sky-300: #8fadd9;
+  --color-sky-400: #6188c4;
+  --color-sky-500: #3f6aae;
+  --color-sky-600: #2e5797;
+  --color-sky-700: #26477d;
+  --color-sky-800: #213c66;
+  --color-sky-900: #1c3152;
+  --color-sky-950: #121f36;
+
+  /* paper cards are cut, not pill-moulded: smaller corner radii */
+  --radius-lg: 0.4rem;
+  --radius-xl: 0.55rem;
+  --radius-2xl: 0.7rem;
+  --radius-3xl: 0.85rem;
+}
+
+@layer base {
+  :root {
+    --font-sans: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: #d8d5d0;
+    color: #222120;
+  }
+}
+
+.font-mono-tech {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Paper theme: surfaces ------------------------------------------------ */
+:root {
+  --paper: #ffffff;
+  --ink: #222120;
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.3 0 0 0 0 0.3 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer base {
+  /* headings are handwritten, like notes in a lab notebook */
+  h2,
+  h3 {
+    font-family: var(--font-hand);
+    letter-spacing: 0.01em;
+  }
+  /* small caps labels stay in the text face: Kalam in capitals reads as shouting */
+  h2.uppercase,
+  h3.uppercase {
+    font-family: var(--font-sans);
+  }
+}
+
+/* ---- Paper theme: paper shapes -------------------------------------------
+   Big HUD panels are real pieces of paper. The paper's outline is drawn with
+   border-image so punched holes and torn edges are truly see-through:
+   - pills, tab bars and toolbars stay plain white paper (unchanged);
+   - big panels (column layouts, scrolling bodies): a spiral-notebook page with a
+     row of punched holes on top and a torn bottom edge;
+   - panels holding a table: the same page on grid paper. */
+:root {
+  --sheet-notebook: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='30'%3E%3Cpath fill-rule='evenodd' fill='white' d='M0 0H36V20H0Z M18 5.4a4.6 4.6 0 1 0 0.01 0Z'/%3E%3Cpath d='M13.4 10a4.6 4.6 0 0 1 9.2 0' fill='none' stroke='black' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cpath d='M0 20H36V24.5L33 27.6L30 25L26.5 28.8L23 25.6L20 29.2L16.5 26L13 28.6L10 25.2L7 28.4L3.5 25.4L0 24.5Z' fill='white'/%3E%3C/svg%3E");
+}
+.frosted-hud {
+  background-color: var(--paper);
+  background-image: var(--paper-grain);
+  border: 1px solid rgba(20, 20, 19, 0.06);
+  box-shadow:
+    0 1px 1.5px rgba(20, 20, 19, 0.1),
+    0 10px 22px -10px rgba(20, 20, 19, 0.32);
+}
+.frosted-hud:is(.flex-col, [class*='space-y-'], .overflow-y-auto, .lab-scroll, :has(> .lab-scroll), :has(> .overflow-y-auto)):not(.rounded-full, [class*='sm:flex-row'], [class*='md:flex-row'], [class*='lg:flex-row'], [class*='overflow-x-auto'], .items-center:not(.flex-col)) {
+  background-color: #ffffff;
+  background-clip: padding-box;
+  border-radius: 3px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 20px 0 10px 0;
+  border-image: var(--sheet-notebook) 20 0 10 0 / 20px 0 10px 0 round;
+}
+.frosted-hud:is(.flex-col, [class*='space-y-'], .overflow-y-auto, .lab-scroll, :has(> .lab-scroll), :has(> .overflow-y-auto)):not(.rounded-full, [class*='sm:flex-row'], [class*='md:flex-row'], [class*='lg:flex-row'], [class*='overflow-x-auto'], .items-center:not(.flex-col)):has(table) {
+  background-image:
+    linear-gradient(rgba(70, 110, 160, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(70, 110, 160, 0.09) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* the work surface: a sheet of dotted lab-notebook paper */
+.paper-desk {
+  background-color: #d8d5d0;
+  background-image:
+    var(--paper-grain),
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.35) 0%, rgba(216, 213, 208, 0) 65%),
+    radial-gradient(rgba(20, 20, 19, 0.1) 1px, transparent 1.2px);
+  background-size: 220px 220px, 100% 100%, 24px 24px;
+}
+
+/* full-screen paper grain over a 3D view so the whole lab reads as printed */
+.paper-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--paper-grain);
+  mix-blend-mode: multiply;
+  opacity: 0.3;
+  z-index: 1;
+}
+
+/* a strip of washi tape holding a card to the page (on a card that does not clip) */
+.paper-taped {
+  overflow: visible;
+}
+.paper-taped::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 84px;
+  height: 19px;
+  transform: translateX(-50%) rotate(-2.5deg);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0 6px, transparent 6px 12px),
+    rgba(241, 214, 120, 0.72);
+  box-shadow: 0 1px 2px rgba(74, 52, 20, 0.18);
+  clip-path: polygon(0 8%, 4% 0, 9% 10%, 14% 0, 100% 4%, 96% 50%, 100% 96%, 92% 100%, 86% 90%, 80% 100%, 0 94%, 3% 50%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* cards inside a paper panel read as smaller slips of paper */
+.frosted-hud :where(.bg-white) {
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.08);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+  letter-spacing: 0.01em;
+}
+
+/* pencil-and-paper range sliders */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  background: transparent;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, rgba(20, 20, 19, 0.35) 0 1px, transparent 1px 10px), #e7e5e2;
+  border: 1px solid rgba(20, 20, 19, 0.35);
+}
+input[type='range']::-moz-range-track {
+  height: 5px;
+  border-radius: 3px;
+  background: #e7e5e2;
+  border: 1px solid rgba(20, 20, 19, 0.35);
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6.5px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 1px 2px 0 rgba(20, 20, 19, 0.25);
+  cursor: pointer;
+}
+input[type='range']::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 1px 2px 0 rgba(20, 20, 19, 0.25);
+  cursor: pointer;
+}
+input[type='range']:active::-webkit-slider-thumb {
+  background: #f1d678;
+}
+
+input[type='checkbox'] {
+  accent-color: var(--ink);
+}
+
+
+.lab-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.lab-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.lab-scroll::-webkit-scrollbar-thumb {
+  background: rgba(20, 20, 19, 0.2);
+  border-radius: 9999px;
+}
+.lab-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 20, 19, 0.32);
+}
+
+/* Portrait tablet / narrow screen adaptive bottom sheet for inspector */
+@media (max-width: 840px) and (orientation: portrait) {
+  .inspector-adaptive {
+    top: auto !important;
+    bottom: 74px !important;
+    right: 12px !important;
+    left: 12px !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: 40vh !important;
+  }
+}
+
+/* ---- CahayaLab: colourful paper for SD ------------------------------------
+   Same white notebook paper on a desk, but with crayon colours: every module
+   has its own colour (--mod / --mod-tint, set on <body> by the HUD) used by
+   washi tape, highlighter strokes, chips and big primary buttons; sticky
+   notes hold the "Apa yang Terjadi?" observations. */
+:root {
+  --mod: #f59e0b;
+  --mod-tint: #fef3c7;
+  --tape: rgba(250, 204, 21, 0.78);
+}
+body {
+  background-color: #dde6f0;
+  background-image:
+    radial-gradient(rgba(236, 72, 153, 0.35) 1.3px, transparent 1.7px),
+    radial-gradient(rgba(59, 130, 246, 0.35) 1.3px, transparent 1.7px);
+  background-size: 34px 34px, 34px 34px;
+  background-position: 0 0, 17px 17px;
+}
+.paper-taped::before {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0 6px, transparent 6px 12px),
+    var(--tape);
+}
+/* highlighter stroke behind a word, in the module colour */
+.hl {
+  background: linear-gradient(transparent 52%, color-mix(in srgb, var(--mod) 40%, transparent) 52% 92%, transparent 92%);
+  padding: 0 3px;
+  margin: 0 -3px;
+}
+/* sticky note (observations, tips) */
+.sticky-note {
+  position: relative;
+  background-color: var(--note, #fef08a);
+  background-image: var(--paper-grain);
+  border-radius: 2px;
+  box-shadow: 0 1px 1px rgba(20, 20, 19, 0.1), 0 8px 12px -8px rgba(20, 20, 19, 0.35);
+  transform: rotate(-0.5deg);
+}
+/* the inspector page: a red margin line like an exercise book */
+.notebook-margin {
+  background-image: linear-gradient(90deg, transparent 10px, rgba(244, 63, 94, 0.28) 10px 11.5px, transparent 11.5px);
+}

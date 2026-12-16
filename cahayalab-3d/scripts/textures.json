@@ -1,0 +1,28 @@
+{
+  "_style": "Seamless tileable PBR albedo texture, orthographic straight-on view, perfectly even flat diffuse lighting with no directional shadows, no highlights, no reflections, no vignette, no perspective, no borders, no text, no labels, no logos, photographic realism, high detail, uniform density across the whole frame so it tiles without visible seams.",
+  "textures": [
+    {"id": "bench_wood", "prompt": "Light honey-coloured birch plywood classroom table top with fine straight wood grain running horizontally and a clear satin varnish, cheerful and clean."},
+    {"id": "wall_plaster", "prompt": "Smooth matte painted interior wall plaster in a soft warm white with an extremely subtle roller texture."},
+    {"id": "floor_vinyl", "prompt": "School classroom vinyl floor tiles in light speckled grey-beige terrazzo pattern with tiny coloured flecks of yellow, blue and red."},
+    {"id": "cardboard", "prompt": "Thick grey-brown corrugated cardboard sheet surface (flat face, no flutes visible) with recycled paper fibres and tiny specks."},
+    {"id": "construction_paper", "prompt": "Plain white construction paper / art card stock with visible soft paper fibres and slight tooth, uniform and clean (it will be tinted in many colours)."},
+    {"id": "crumpled_paper", "prompt": "Crumpled then flattened white printer paper with many sharp creases, folds and wrinkles in random directions."},
+    {"id": "rough_wood", "prompt": "Rough sawn untreated pine wood plank surface with coarse splintery grain and saw marks, pale natural colour."},
+    {"id": "frosted_glass", "prompt": "Acid-etched frosted glass surface seen straight on, fine uniform milky white grain, very subtle."},
+    {"id": "tracing_paper", "prompt": "Semi-translucent tracing paper (kertas kalkir) with a faint milky fibrous cloud pattern, very pale off-white."},
+    {"id": "toy_plastic", "prompt": "Glossy injection-moulded toy ABS plastic surface, plain white, with very faint fine moulding swirl marks."},
+    {"id": "flashlight_metal", "prompt": "Anodised aluminium flashlight body surface, plain light grey, with fine knurled diamond grip pattern."},
+    {"id": "rubber_grip", "prompt": "Black soft matte rubber with a fine stippled anti-slip texture."},
+    {"id": "apple_skin", "prompt": "Close-up of shiny ripe red apple skin with tiny pale lenticel dots and subtle darker red streaks, filling the whole frame."},
+    {"id": "leaf_surface", "prompt": "Close-up of a fresh green tropical leaf surface filling the whole frame, with fine branching veins and natural waxy sheen."},
+    {"id": "painted_wood", "prompt": "Wooden toy block painted in plain smooth paint, white base colour, with faint wood grain showing through the paint (it will be tinted)."},
+    {"id": "screen_fabric", "prompt": "Matte white projection screen fabric with a very fine uniform woven texture."},
+    {"id": "grass", "prompt": "Short neatly mown green lawn grass seen from directly above, dense and even."},
+    {"id": "brick_wall", "prompt": "Red-orange clay brick wall with light grey mortar joints in a running bond pattern, seen straight on."},
+    {"id": "solar_cell", "prompt": "Monocrystalline solar panel cell surface: dark blue-black silicon cells with thin silver busbar grid lines in a regular rectangular pattern."},
+    {"id": "potting_soil", "prompt": "Dark brown moist potting soil seen from above with small bits of bark and perlite."},
+    {"id": "terracotta", "prompt": "Unglazed terracotta clay flower pot surface, warm orange with fine pores and slight mineral speckles."},
+    {"id": "sea_water", "prompt": "Calm blue-green sea water surface seen from directly above with small gentle ripples, uniform."},
+    {"id": "asphalt", "prompt": "Dark grey asphalt road surface seen from above with fine aggregate stones, uniform."}
+  ]
+}
