@@ -20,6 +20,7 @@
     { "id": "kongrulab-2d", "name": "KongruLab 2D", "title": "Kekongruenan Segitiga & Segi Empat", "subject": "Matematika", "kind": "2D", "grade": "Kelas IX" },
     { "id": "linearlab-2d", "name": "LinearLab 2D", "title": "Grafik & Penyelesaian SPLDV", "subject": "Matematika", "kind": "2D", "grade": "Kelas IX" },
     { "id": "peluanglab-2d", "name": "PeluangLab 2D", "title": "Percobaan Acak & Peluang Empiris", "subject": "Matematika", "kind": "2D", "grade": "Fase D" },
+    { "id": "rasiolab-3d", "name": "RasioLab 3D", "title": "Rasio, Rasio Satuan & Proporsi", "subject": "Matematika", "kind": "3D", "grade": "Kelas VI SD" },
     { "id": "ruanglab-3d", "name": "RuangLab 3D", "title": "Jaring-Jaring, Volume & Faktor Skala Bangun Ruang", "subject": "Matematika", "kind": "3D", "grade": "Kelas IX" },
     { "id": "sirkellab", "name": "SirkelLab", "title": "Unsur, Keliling & Luas Lingkaran", "subject": "Matematika", "kind": "3D", "grade": "Kelas VIII" },
     { "id": "transgeolab-2d", "name": "TransGeoLab 2D", "title": "Translasi, Refleksi, Rotasi & Dilatasi", "subject": "Matematika", "kind": "2D", "grade": "Kelas IX" }
