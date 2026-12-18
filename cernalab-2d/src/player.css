@@ -1,0 +1,253 @@
+footer.player {
+  width: min(850px, 100%);
+  padding: 10px 18px 8px;
+  border-radius: 19px;
+  box-shadow:
+    0 2px 3px #39281719,
+    0 9px 28px #3928171c;
+}
+.player .cinema,
+.player .controls,
+.player .timeline {
+  display: grid;
+  width: 100%;
+  gap: 0;
+}
+.player .controls {
+  grid-template-columns: 1fr auto 1fr;
+}
+.player .meals,
+.player .transport,
+.player .settings {
+  flex-wrap: nowrap;
+  gap: 3px;
+}
+.player .meals {
+  justify-self: start;
+}
+.player .settings {
+  justify-self: end;
+}
+.player button {
+  padding: 5px 9px;
+  font-size: 12px;
+  white-space: nowrap;
+  transition:
+    background 0.16s,
+    transform 0.16s;
+}
+.player button:active {
+  transform: scale(0.96);
+}
+.player img {
+  width: 25px;
+  height: 25px;
+  filter: drop-shadow(0 1px 1px #58340725);
+}
+.player .meals button[aria-pressed="true"],
+.player .settings button[aria-pressed="true"] {
+  background: #e4f2e9;
+  color: #175639;
+  box-shadow: inset 0 0 0 1px #b3d6bf;
+}
+.player .transport svg {
+  fill: currentColor;
+  width: 17px;
+  height: 17px;
+}
+.player .start {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #216544;
+  color: white;
+  box-shadow:
+    0 2px 3px #195c3825,
+    0 4px 12px #28684333,
+    inset 0 1px 1px #ffffff50;
+}
+.player .start:hover {
+  background: #18472f;
+  transform: scale(1.05);
+}
+.player .start svg {
+  width: 20px;
+  height: 20px;
+}
+.player .settings svg {
+  width: 19px;
+  height: 19px;
+}
+.player .settings button:first-of-type {
+  min-width: 48px;
+  background: #f2f1ed;
+  min-height: 30px;
+}
+.player time {
+  font: 800 13px Nunito;
+  font-variant-numeric: tabular-nums;
+  margin-right: 10px;
+  color: #205b40;
+}
+.player time span {
+  color: #76746e;
+}
+.player .timeline {
+  position: relative;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: 4px;
+}
+.timeline button {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: none;
+  color: #736f69;
+  padding: 9px 2px 1px;
+}
+.timeline button:hover,
+.timeline button[aria-current] {
+  color: #176043;
+}
+.timeline button span {
+  width: 100%;
+  height: 6px;
+  border-radius: 6px;
+}
+.timeline button[aria-current] span {
+  box-shadow: 0 0 0 1px #a4c6b3;
+}
+.timeline i {
+  position: absolute;
+  top: 12px;
+  transform: translate(-50%, -50%);
+  width: 15px;
+  height: 15px;
+  background: #216544;
+  border: 2px solid white;
+  box-shadow: 0 1px 5px #12392369;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.timeline input {
+  position: absolute;
+  inset: 0 0 auto;
+  margin: 0;
+  width: 100%;
+  height: 24px;
+  cursor: pointer;
+  opacity: 0;
+  touch-action: none;
+}
+.timeline:has(input:focus-visible) i {
+  outline: 2px solid #3269ae;
+  outline-offset: 2px;
+}
+.timeline output {
+  position: absolute;
+  bottom: 100%;
+  transform: translateX(-50%);
+  background: #252824;
+  color: white;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font: 800 12px Nunito;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tracing .label span.on {
+  box-shadow:
+    0 0 0 2px white,
+    0 3px 10px #14543140;
+}
+@media (max-width: 800px) {
+  .player .controls {
+    grid-template-columns: auto 1fr;
+  }
+  .player .meals {
+    grid-column: 1/-1;
+    justify-self: center;
+  }
+  .player .transport {
+    justify-self: start;
+  }
+  .player .start {
+    width: 38px;
+    height: 38px;
+  }
+  .player .timeline button {
+    font-size: 10px;
+    white-space: normal;
+    justify-content: flex-start;
+    height: auto;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+  footer.player {
+    padding: 5px 10px;
+  }
+  .player time {
+    font-size: 11px;
+    margin-right: 0;
+  }
+  .player button {
+    padding: 4px 6px;
+  }
+  .player .timeline {
+    margin-top: 4px;
+  }
+}
+@media (max-width: 520px) {
+  .player .timeline button {
+    font-size: 0;
+    min-height: 24px;
+    gap: 0;
+  }
+  .player .timeline {
+    counter-reset: stage;
+  }
+  .timeline button:after {
+    counter-increment: stage;
+    content: counter(stage);
+    font-size: 11px;
+    padding-top: 5px;
+  }
+  .player .settings button:first-of-type {
+    min-width: 35px;
+  }
+}
+
+.player .cinema {
+  grid-template-columns: minmax(0, 1fr);
+}
+.player .timeline button {
+  position: relative;
+  margin-top: 23px;
+  padding: 0 2px;
+  min-height: 21px;
+}
+.player .timeline button span {
+  position: absolute;
+  top: -14px;
+  left: 2px;
+  width: calc(100% - 4px);
+}
+.player .timeline input {
+  height: 22px;
+}
+.timeline input:focus-visible {
+  outline: none;
+}
+@media (max-width: 520px) {
+  .player .timeline button:after {
+    padding: 0;
+  }
+}
+@media (max-width: 360px) {
+  .player .settings time span {
+    display: none;
+  }
+  .player button {
+    padding: 3px;
+  }
+}

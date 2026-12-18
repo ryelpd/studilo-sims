@@ -1,0 +1,42 @@
+.model > svg.bodyProcess {
+  pointer-events: none;
+  z-index: 9;
+  overflow: visible;
+}
+.digestion {
+  margin: 10px 0 16px;
+  background: #fff6e8;
+  border: 1px solid #e8d8c2;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px #67462815;
+}
+.digestion svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.digestion figcaption {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 7px;
+  color: #784229;
+  background: #fffaf1;
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  .digestion {
+    width: 46%;
+    float: left;
+    margin: 0 12px 10px 0;
+  }
+  .digestion figcaption {
+    font-size: 11px;
+  }
+}
+@media (max-width: 520px) {
+  .digestion {
+    float: none;
+    width: 100%;
+  }
+}

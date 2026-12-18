@@ -1,0 +1,9 @@
+{
+  "name": "JutaLab 2D — Bilangan Cacah & Uang hingga 1.000.000",
+  "short_name": "JutaLab 2D",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#2e5797",
+  "icons": []
+}

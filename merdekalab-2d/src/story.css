@@ -1,0 +1,862 @@
+.lessonBoard {
+  width: min(94cqw, 1120px);
+  text-align: center;
+  margin: 14px auto;
+}
+.lessonBoard h1 {
+  font-size: clamp(22px, 4cqw, 44px);
+  margin-bottom: 26px;
+}
+.cards,
+.book {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.cards button {
+  flex-direction: column;
+  padding: 18px;
+  justify-content: flex-start;
+  font-size: 15px;
+  white-space: normal;
+}
+.cards button[aria-pressed="true"],
+.cards button[aria-pressed="true"]:hover {
+  background-color: #fff9ec;
+  color: inherit;
+  border-color: #c76f55;
+  box-shadow: 0 0 0 2px #bf5a44;
+}
+.cards img {
+  width: clamp(64px, 13cqh, 155px);
+  filter: drop-shadow(0 4px 2px #43311f29);
+}
+.cards h2 {
+  font-size: clamp(19px, 2.6cqw, 30px);
+}
+.today {
+  border-top: 1px dashed #cfb484;
+  padding-top: 8px;
+  color: var(--green);
+}
+.book {
+  width: min(97cqw, calc(149cqh - 260px), 1150px);
+  min-width: min(97cqw, 540px);
+  margin: 10px 0;
+}
+.page {
+  padding: 6px 12px 12px;
+  min-width: 0;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+.page.selected {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.pageTitle {
+  justify-content: flex-start;
+}
+.page .pageTitle[aria-pressed="true"],
+.page .pageTitle[aria-pressed="true"]:hover {
+  color: var(--red);
+  background: transparent;
+}
+.page p {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.prompt {
+  color: var(--muted);
+  font-style: italic;
+}
+.illustration {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background-size: cover;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.illustration img {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(1px 4px 3px #38250940);
+}
+.illustration img:active {
+  cursor: grabbing;
+}
+.editor input,
+.editor textarea {
+  width: 100%;
+  font-size: 14px;
+}
+.editor label {
+  display: block;
+  margin-top: 4px;
+}
+.editor textarea {
+  resize: vertical;
+  height: 94px;
+  font-weight: 600;
+  display: block;
+  margin: 5px 0 0;
+}
+.counter {
+  text-align: right;
+  margin: 0 0 7px;
+}
+.palette,
+.remove {
+  margin: 8px 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+.palette button,
+.remove button {
+  padding: 3px;
+  border: 1px solid var(--line);
+  background: #fffcf6;
+}
+.palette button[aria-pressed="true"],
+.palette button[aria-pressed="true"]:hover {
+  background: #fff1da;
+  border: 2px solid #be5547;
+  padding: 2px;
+}
+.palette img {
+  width: 100%;
+  height: 66px;
+  object-fit: contain;
+}
+.palette.bg {
+  grid-template-columns: repeat(2, 1fr);
+}
+.palette.bg img {
+  height: auto;
+  border-radius: 5px;
+}
+.palette.st,
+.remove {
+  grid-template-columns: repeat(4, 1fr);
+}
+.palette.st img {
+  height: 48px;
+}
+.remove img {
+  width: 30px;
+}
+.stage .workspace {
+  grid-row: 1/3;
+}
+.performance {
+  text-align: center;
+  max-width: min(96cqw, 120cqh);
+  padding: 8px;
+}
+.performance .page {
+  margin: 10px auto;
+  outline: 0;
+  cursor: default;
+  padding: 14px;
+}
+.performance .pageTitle {
+  font: 700 24px Kalam;
+}
+.performance h1 {
+  font-size: clamp(20px, 4cqw, 44px);
+  overflow-wrap: anywhere;
+}
+.performance p {
+  font-size: clamp(19px, 3.25cqw, 35px);
+  font-weight: 800;
+  line-height: 1.35;
+}
+.performance img {
+  cursor: auto;
+}
+
+@media (min-width: 1150px) and (max-height: 780px) {
+  header button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .notebook-sheet {
+    font-size: 13px;
+  }
+  main {
+    padding: 10px;
+    gap: 6px;
+  }
+  .cards button {
+    padding: 10px;
+  }
+  .cards img {
+    width: 68px;
+  }
+  .lessonBoard h1 {
+    margin-bottom: 14px;
+  }
+}
+@media (max-width: 1300px) {
+  header button {
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  .tools span {
+    display: none;
+  }
+  .tools button {
+    padding: 4px;
+  }
+  strong {
+    padding: 0 7px;
+  }
+}
+@media (max-width: 1100px) {
+  main {
+    padding: 8px;
+    gap: 7px;
+  }
+  nav strong span {
+    display: none;
+  }
+  .notes .workspace {
+    margin-right: 316px;
+  }
+  aside {
+    width: 306px;
+  }
+  header button {
+    gap: 3px;
+    font-size: 12px;
+  }
+  .paper-bar {
+    gap: 1px;
+  }
+  .dock button {
+    padding: 7px;
+    font-size: 12px;
+  }
+  .segments button {
+    font-size: 11px;
+  }
+  .segments button b {
+    font-size: 12px;
+  }
+  .cards button {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
+@media (max-width: 960px) {
+  header {
+    gap: 3px;
+  }
+  nav {
+    flex: 1;
+  }
+  nav button {
+    flex: 1;
+    white-space: normal;
+    line-height: 1.15;
+  }
+  nav strong {
+    display: none;
+  }
+  .tools button {
+    min-width: 42px;
+  }
+  .segments button {
+    white-space: normal;
+  }
+  .dock1 button {
+    gap: 2px;
+  }
+  .rail {
+    width: 56vw;
+  }
+}
+@media (max-width: 960px) and (orientation: portrait), (max-width: 720px) {
+  aside {
+    align-self: end;
+    justify-self: center;
+    max-height: 38%;
+    width: min(97%, 700px);
+  }
+  .notes .workspace {
+    margin: 0;
+    height: 60%;
+  }
+  .notebook-sheet {
+    padding: 2px 14px 12px;
+  }
+  .notebook-sheet h2 {
+    font-size: 20px;
+    padding-bottom: 5px;
+    margin: 2px 0 6px;
+  }
+  .notebook-sheet p {
+    margin: 6px 0;
+  }
+  .cards img {
+    width: 58px;
+  }
+  .cards {
+    gap: 8px;
+  }
+  .lessonBoard h1 {
+    margin: 0 0 10px;
+  }
+  .mapSheet {
+    margin: auto;
+  }
+  .photo {
+    --gap: 10px;
+  }
+  .editor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .editor label,
+  .editor .switcher,
+  .editor .palette,
+  .editor .remove,
+  .editor p {
+    grid-column: 1/-1;
+  }
+  .editor textarea {
+    height: 68px;
+  }
+  .palette.bg,
+  .palette.kid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .palette.kid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .editor .counter {
+    display: none;
+  }
+  .palette img {
+    height: 45px;
+  }
+  .palette.st {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .book {
+    gap: 8px;
+  }
+  .page {
+    padding: 3px 6px 6px;
+  }
+  .pageTitle {
+    font-size: 12px;
+    padding: 2px;
+    white-space: normal;
+  }
+  .page p {
+    font-size: 12px;
+  }
+  .performance {
+    max-width: 98cqw;
+  }
+  .performance p {
+    font-size: 22px;
+  }
+}
+@container (max-width:670px) {
+  .pin b {
+    display: none;
+  }
+  .pin span {
+    width: 24px;
+    height: 24px;
+  }
+  .tactic {
+    gap: 7px;
+    font-size: 12px;
+  }
+  .island {
+    font-size: 21px;
+  }
+  .comparisons {
+    grid-template-columns: 1fr;
+  }
+  .mapSheet .mapTitle img {
+    display: none;
+  }
+  .mapTitle h1 {
+    font-size: 20px;
+  }
+  .mapTitle h2 {
+    font-size: 19px;
+  }
+  .legend {
+    font-size: 10px;
+    padding: 3px;
+    gap: 6px;
+  }
+  .mapKey {
+    font-size: 12px;
+  }
+  .conference {
+    flex-wrap: wrap;
+  }
+  .conference > div {
+    min-width: 38%;
+    flex: 1;
+  }
+  .conference span {
+    font-size: 11px;
+  }
+  .conference img,
+  .conference svg {
+    height: 48px;
+  }
+  .dateline {
+    font-size: 11px;
+    padding: 5px 14px;
+  }
+  .caption {
+    padding: 8px 0 2px;
+  }
+  .caption h1,
+  .photo .caption h1 {
+    font-size: 18px;
+  }
+  .caption button {
+    font-size: 12px;
+    white-space: normal;
+    min-width: 100px;
+  }
+  .target span {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+  .count {
+    padding: 3px;
+  }
+  .place {
+    font-size: 12px;
+  }
+  .cards button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 720px) {
+  header {
+    justify-content: center;
+  }
+  nav {
+    min-width: 100%;
+  }
+  nav button {
+    font-size: 11px;
+    flex-direction: column;
+    padding: 3px;
+  }
+  .tools {
+    margin: auto;
+  }
+  .tools button {
+    min-height: 40px;
+  }
+  .rail {
+    width: calc(100vw - 145px);
+  }
+  .segments button {
+    font-size: 0;
+    min-width: 0;
+    padding: 2px;
+  }
+  .segments button b {
+    font-size: 10px;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .dock0 .paperAction {
+    width: 100%;
+    min-height: 36px;
+  }
+  .dock {
+    padding: 3px;
+    gap: 2px;
+  }
+  .dock button {
+    font-size: 11px;
+    padding: 4px;
+  }
+  .dock .segments button {
+    font-size: 0;
+  }
+  .dock1 button {
+    min-width: 29%;
+    min-height: 40px;
+  }
+  .dock1 b {
+    min-width: 19px;
+    height: 19px;
+  }
+  .dock2 button {
+    min-width: 21%;
+    min-height: 39px;
+  }
+  .dialogBody {
+    padding: 12px;
+  }
+  .spread button {
+    font-size: 12px;
+    padding: 2px;
+  }
+  .docFooter {
+    flex-wrap: wrap;
+  }
+  .docFooter span {
+    font-size: 11px;
+  }
+  .editor {
+    display: block;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .lessonBoard {
+    margin-top: 5px;
+  }
+  .dock3 button {
+    min-height: 40px;
+  }
+  .dock3 button svg {
+    width: 14px;
+  }
+  .pageTitle b {
+    display: none;
+  }
+  .stage .pageTitle b {
+    display: grid;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.mapArea {
+  position: relative;
+}
+.manuscript article {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+}
+.manuscript.twins article {
+  font-size: clamp(14px, 2vw, 17px);
+  padding: 16px;
+}
+.manuscript.twins .script {
+  font-size: clamp(16px, 2vw, 19px);
+}
+.performance {
+  height: 99cqh;
+  max-width: min(98cqw, 124cqh);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.performance .page {
+  flex: 1;
+  min-height: 0;
+  padding: 6px 16px 12px;
+  margin: 5px auto;
+  width: 100%;
+}
+.performance .illustration {
+  flex: 1;
+  min-height: 0;
+  width: auto;
+  max-width: 100%;
+  max-height: 51cqw;
+  align-self: center;
+}
+.performance .pageTitle {
+  min-height: 36px;
+  padding: 0;
+  font-size: clamp(18px, 3.6cqh, 26px);
+}
+.performance h1 {
+  font-size: clamp(19px, 4.7cqh, 38px);
+}
+.performance p {
+  font-size: clamp(18px, min(3.7cqh, 3.6cqw), 32px);
+}
+@media (max-width: 620px) {
+  .performance {
+    height: auto;
+    display: block;
+  }
+  .performance .page {
+    padding: 6px;
+  }
+  .performance .illustration {
+    width: 100%;
+    flex: none;
+  }
+  .manuscript.twins {
+    display: flex;
+    flex-direction: column;
+  }
+  .manuscript.twins article {
+    order: 2;
+  }
+  .manuscript.twins .script {
+    order: 1;
+  }
+
+  .manuscript.twins i,
+  .spread input {
+    display: none;
+  }
+  .spread {
+    display: none;
+  }
+  .manuscript.twins article {
+    visibility: visible !important;
+    display: block !important;
+  }
+}
+
+.conference > div {
+  align-self: stretch;
+  justify-content: end;
+}
+.conference span {
+  width: 100%;
+  max-width: 175px;
+  font-size: clamp(11px, 1.32cqw, 14px);
+}
+.diplomacy {
+  width: min(97cqw, 101cqh, 1000px);
+}
+.conference:has(> div:nth-child(4)) img,
+.conference:has(> div:nth-child(4)) svg {
+  height: clamp(46px, 10cqh, 105px);
+}
+.workspace {
+  place-items: safe center;
+}
+@container (max-height:600px) {
+  .mapSheet:has(.bridge) {
+    width: min(95cqw, 116cqh);
+  }
+  .mapSheet {
+    padding: 12px;
+    margin: 18px 0;
+  }
+  .mapSheet .mapTitle img {
+    max-height: 48px;
+  }
+  .mapSheet .mapTitle h1 {
+    font-size: 22px;
+  }
+  .tactic {
+    font-size: 13px;
+  }
+  .diplomacy {
+    min-width: min(96cqw, 455px);
+  }
+  .mapCard {
+    padding: 8px;
+  }
+  .mapCard .mapTitle h2 {
+    font-size: 21px;
+  }
+  .conference {
+    padding: 5px;
+    margin-bottom: 6px;
+  }
+}
+@media (max-width: 960px) and (orientation: portrait) {
+  .module0 .notebook-sheet .noteList {
+    display: flex;
+    gap: 4px;
+    margin: 7px 0;
+  }
+  .module0 .noteList button {
+    flex: 1;
+    font-size: 12px;
+  }
+  .module0 .noteList svg {
+    display: none;
+  }
+  .module0 .memo {
+    margin: 6px 0;
+    padding: 8px;
+  }
+}
+@media (max-width: 600px) {
+  .module0 .notebook-sheet .noteList {
+    display: grid;
+  }
+  .module0 .noteList button {
+    min-height: 44px;
+  }
+  .notebook-sheet {
+    font-size: 13px;
+  }
+}
+
+.balance {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.balance input {
+  width: 30%;
+  accent-color: var(--red);
+}
+.comparisons > div {
+  min-width: 0;
+}
+.delegate {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  justify-content: end;
+  padding: 0;
+  gap: 2px;
+}
+.delegate[aria-pressed="true"],
+.delegate[aria-pressed="true"]:enabled:hover,
+.delegate:enabled:hover {
+  color: inherit;
+  background: transparent;
+}
+.delegate[aria-pressed="true"] span,
+.delegate:enabled:hover span {
+  background: #fff1c4;
+  box-shadow: 0 0 0 2px #edb554;
+}
+.delegateNote {
+  margin: 12px 0;
+  background: #f7f1e6;
+  padding: 10px;
+  border-left: 3px solid #b33529;
+  border-radius: 4px;
+}
+.sunlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, #ffe6a558, transparent 58%);
+  animation: develop 0.75s forwards;
+}
+@keyframes develop {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+/* Konsep tulisan tangan: ditulis pada bidang kertas dan mengikuti
+   perspektif foto, bukan lapisan datar di atas gambar. */
+.draft {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.handwriting {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  color: #1c2a55;
+  mix-blend-mode: multiply;
+  font: 400 13.5px/19px Kalam, cursive;
+  text-shadow: 0 0 0.6px #1c2a55b0;
+}
+.handwriting b {
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  translate: -50% 0;
+  width: max-content;
+  font: 700 32px/38px Kalam, cursive;
+  animation: write 0.7s ease-out 0.1s both;
+}
+.handwriting b:after {
+  content: "";
+  position: absolute;
+  left: 3%;
+  right: 6%;
+  bottom: 1px;
+  height: 5px;
+  border-bottom: 2px solid #1c2a55a0;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.handwriting p {
+  position: absolute;
+  left: 34px;
+  width: max-content;
+  white-space: nowrap;
+  animation: write 0.6s ease-out calc(0.6s + var(--i) * 0.38s) both;
+}
+.handwriting .when {
+  top: 268px;
+}
+.handwriting .who {
+  top: 292px;
+  left: 96px;
+}
+@keyframes write {
+  from {
+    clip-path: inset(-4px 100% -4px -2px);
+  }
+  to {
+    clip-path: inset(-4px -8px -4px -2px);
+  }
+}
+.flagProp {
+  transform-origin: 20% 95%;
+  animation: flutter 4s ease-in-out infinite;
+}
+@keyframes flutter {
+  50% {
+    transform: skew(-3deg) rotate(3deg);
+  }
+}
+@container (max-width:670px) {
+  .comparisons {
+    grid-template-columns: 1fr !important;
+  }
+  .balance {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sunlight {
+    display: none;
+  }
+  .handwriting b,
+  .handwriting p {
+    animation: none;
+  }
+}

@@ -1,0 +1,281 @@
+.mapCard {
+  container-type: inline-size;
+}
+.mapCard .mapTitle {
+  text-align: left;
+  min-height: 40px;
+}
+.mapTitle > div:has(h2) {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.mapCard .mapTitle h2 {
+  font-size: clamp(21px, 4.5cqw, 29px);
+}
+.mapCard .mapTitle small {
+  font-size: clamp(10px, 1.9cqw, 12px);
+  letter-spacing: 0.055em;
+}
+.mapCard .replayMap {
+  min-height: 38px;
+  min-width: 40px;
+  flex: none;
+  background: #fffaf0;
+  border: 1px solid #dccfb2;
+  color: #724b2c;
+  font-size: 12px;
+}
+.mapCard .replayMap:hover {
+  color: #923323;
+  background: #fff3cc;
+  border-color: #d8b16c;
+}
+.treatyMap {
+  --republic: #478c66;
+  --outside: #efd09a;
+  overflow: hidden;
+  background-color: #d9edeb;
+}
+.treatyMap .geoNames {
+  font:
+    800 21px Nunito,
+    sans-serif;
+  fill: #203d36;
+  stroke: #fffdf2;
+  stroke-width: 4.5px;
+  paint-order: stroke;
+}
+.paperTag,
+.capitalFlag {
+  filter: drop-shadow(0 3px 1px #27332247);
+}
+.treatyLegend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px clamp(10px, 3cqw, 24px);
+  padding: 6px;
+  background: #fffef9ea;
+  border-top: 1px solid #c0dad2;
+  color: #3d443d;
+  font-size: clamp(11px, 2cqw, 14px);
+  font-weight: 800;
+}
+.treatyLegend span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.treatyLegend i {
+  width: 17px;
+  height: 12px;
+  border: 1px solid #5a50383b;
+  border-radius: 2px;
+  transform: rotate(-4deg);
+}
+.treatyLegend svg {
+  color: #234f86;
+  stroke-width: 3;
+  width: 21px;
+}
+.treatyLegend .citySwatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 3px solid #ffc946;
+}
+.riSwatch {
+  background: var(--republic);
+}
+.outsideSwatch {
+  background: var(--outside);
+}
+.pendingSwatch {
+  background: repeating-linear-gradient(126deg, #f4d398 0 4px, #be8139 4px 6px);
+}
+.mapKey {
+  margin-top: 8px;
+  font-weight: 800;
+  color: #225141;
+  font-size: clamp(13px, 2.6cqw, 17px);
+  text-wrap: balance;
+}
+.mapKey span {
+  padding: 0 6px;
+  background: linear-gradient(
+    -2deg,
+    transparent 9%,
+    #ffe7959e 10% 53%,
+    transparent 55%
+  );
+  box-decoration-break: clone;
+}
+@container (max-width: 560px) {
+  .mapCard .mapTitle > div {
+    display: block;
+  }
+  .mapCard .replayMap span {
+    display: none;
+  }
+  .mapCard .mapTitle small {
+    font-size: 10px;
+  }
+}
+@container (max-width: 390px) {
+  .treatyMap .geoNames {
+    font-size: 25px;
+  }
+  .treatyLegend {
+    font-size: 10px;
+    gap: 4px 10px;
+    padding: 4px;
+  }
+  .treatyLegend i {
+    width: 13px;
+    height: 10px;
+  }
+  .treatyLegend span {
+    gap: 3px;
+  }
+  .mapCard .mapKey {
+    font-size: 12px;
+  }
+}
+
+.beforeMap,
+.cityPulse {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .replayMap {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .beforeMap {
+    display: inline;
+    --end: 480px;
+    --time: 1.55s;
+    animation: finishMap var(--time) 0.24s both;
+  }
+  .beforeMap.fullWidth {
+    --end: 1040px;
+    --time: 2.15s;
+  }
+  .pencilSweep {
+    animation: pencilWipe var(--time) 0.24s cubic-bezier(0.47, 0.08, 0.46, 0.96)
+      both;
+  }
+  .changingLand {
+    animation: markChange var(--time) ease both;
+  }
+  .playChange:not(.sameBorder) .vanMook {
+    animation: traceBorder 1.4s ease-out both;
+  }
+  .playChange .paperTag {
+    animation: stampTag 0.42s cubic-bezier(0.16, 0.91, 0.26, 1.28) both;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+  .playChange:not(.sameBorder) .paperTag {
+    animation-delay: calc(0.65s + var(--lag, 0s)) !important;
+  }
+  .playChange .migration {
+    animation: openArrows 0.45s 1.35s both;
+  }
+  .playChange .migration path:nth-child(2) {
+    animation: march 1.7s 1.5s ease-out 2;
+  }
+  .playChange.sameBorder .migration,
+  .playChange.sameBorder .migration path:nth-child(2) {
+    animation-delay: 0.35s;
+  }
+  .playChange .cityPulse {
+    display: inline;
+    animation: cityRing 1.1s 0.35s ease-out 3 both;
+  }
+  .playChange .capitalFlag {
+    transform-origin: 0 0;
+    animation: stampTag 0.6s 0.2s cubic-bezier(0.16, 0.91, 0.26, 1.28) both;
+  }
+}
+@keyframes pencilWipe {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--end));
+  }
+}
+@keyframes finishMap {
+  0%,
+  99.9% {
+    visibility: visible;
+  }
+  100% {
+    visibility: hidden;
+  }
+}
+@keyframes markChange {
+  0% {
+    opacity: 0;
+  }
+  32%,
+  68% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes stampTag {
+  from {
+    opacity: 0;
+    transform: translateY(-9px) scale(0.72) rotate(-3deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes traceBorder {
+  from {
+    stroke-dashoffset: 80;
+    opacity: 0.15;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+@keyframes openArrows {
+  from {
+    opacity: 0;
+    transform: translateY(-9px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes march {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes cityRing {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}

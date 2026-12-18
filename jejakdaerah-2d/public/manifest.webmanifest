@@ -1,0 +1,10 @@
+{
+  "name": "JejakDaerah 2D — Sejarah & Warisan Budaya Daerah",
+  "short_name": "JejakDaerah 2D",
+  "description": "Laboratorium Eksplorasi Sejarah & Warisan Budaya Daerah — IPAS Kelas V SD",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#D8D5D0",
+  "theme_color": "#f6f4ef",
+  "icons": []
+}

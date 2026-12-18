@@ -1,0 +1,10 @@
+{
+  "name": "EkoLab 2D — Laboratorium Harmoni dalam Ekosistem",
+  "short_name": "EkoLab 2D",
+  "description": "Laboratorium Ekologi & Transfer Energi Interaktif — IPAS Kelas V SD (Fase C)",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#D8D5D0",
+  "theme_color": "#f6f4ef",
+  "icons": []
+}

@@ -1,0 +1,197 @@
+.model button.organ:hover,
+.model button.label:hover {
+  background: transparent;
+}
+.model .organ[data-organ="6"] {
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 68% 65%, 54% 66%, 22% 96%, 0 96%);
+}
+.clinic-stage .model {
+  position: absolute;
+  left: 0;
+  width: min(54cqw, 90cqh, 800px);
+  top: 50%;
+  translate: 0 -50%;
+}
+.clinic-stage .model .sore img {
+  animation: none;
+}
+.clinic-stage:has([data-phase="2"], [data-phase="3"]) .sore img {
+  filter: drop-shadow(0 0 7px #e33721) saturate(1.4);
+}
+.clinic-stage .organ img {
+  transition: filter 0.5s;
+}
+.clinic-card.paper-bar {
+  position: absolute;
+  right: 3%;
+  width: min(40cqw, 425px, 80cqh);
+  display: block;
+  padding: 16px;
+  cursor: default;
+  z-index: 11;
+  touch-action: pan-y;
+  overflow: visible;
+}
+.clinic-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 22px Kalam;
+  color: #244b39;
+  margin: 2px 0 8px;
+}
+.clinic-heading svg {
+  width: 21px;
+  height: 21px;
+}
+.cutaway {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 39cqh;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at top, #ffefdc, #fcdbbd);
+  border: 1px solid #f1c9a9;
+}
+.sequence,
+.clinic-track {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+}
+.sequence button {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 0;
+  font-size: 12px;
+  border-top: 4px solid #eae6dc;
+  border-radius: 4px;
+  min-height: 30px;
+}
+.sequence button[aria-current] {
+  color: #a64423;
+  background: #fff0df;
+  border-color: #ea8b46;
+  opacity: 1;
+}
+.sequence button:first-child[aria-current] {
+  color: #216544;
+  background: #e1f3e9;
+  border-color: #31976b;
+}
+.clinic-card p {
+  margin: 6px 0;
+  min-height: 4.5em;
+  font-size: 14px;
+}
+.clinic-track input {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+  accent-color: #226843;
+  touch-action: none;
+}
+.clinic-track button {
+  background: #226843;
+  color: white;
+  border-radius: 50%;
+}
+.clinic-card .try {
+  font-size: 13px;
+  background: #fff7db;
+  color: #765320;
+  padding: 8px;
+  border-radius: 6px;
+}
+.triggers b {
+  font-size: 13px;
+  padding: 0 9px;
+}
+.triggers button:not(.green) {
+  background: #f6f3ed;
+}
+.triggers button[aria-pressed="true"] {
+  background: #a84026;
+  color: white;
+}
+.triggers button[aria-pressed="true"]:before {
+  content: "✓";
+}
+.clinic-stage + aside .pair div {
+  font-weight: 800;
+  opacity: 1;
+}
+.clinic-stage:has([data-phase="0"]) + aside .status0 {
+  background: #eaf6ee;
+  color: #236342;
+}
+.clinic-stage:has([data-phase="3"]) + aside .status1 {
+  background: #fff0df;
+  color: #963a26;
+}
+@container (max-width:900px) {
+  .clinic-stage .label span {
+    font-size: 11px;
+    padding: 3px 5px;
+  }
+  .clinic-card.paper-bar {
+    width: 43cqw;
+    right: 1%;
+    padding: 10px;
+  }
+  .clinic-card p {
+    font-size: 13px;
+  }
+}
+@container (max-width:650px) {
+  .clinic-stage .model,
+  .clinic-stage .zoom {
+    display: none;
+  }
+  .clinic-card.paper-bar {
+    right: auto;
+    width: min(96cqw, 380px);
+    max-height: 94%;
+    overflow: auto;
+  }
+  .clinic-card .cutaway {
+    max-height: 36cqh;
+  }
+  .clinic-heading {
+    font-size: 17px;
+    margin: 0;
+  }
+  .clinic-card p {
+    min-height: 0;
+  }
+  .sequence,
+  .clinic-track {
+    margin-top: 4px;
+  }
+}
+@container (max-height:440px) {
+  .clinic-card.paper-bar {
+    padding: 8px;
+    max-height: 96%;
+    overflow: auto;
+  }
+  .clinic-card .cutaway {
+    max-height: 33cqh;
+  }
+  .clinic-card p {
+    min-height: 0;
+    font-size: 12px;
+  }
+  .clinic-card .try {
+    font-size: 11px;
+  }
+  .clinic-heading {
+    font-size: 16px;
+    margin: 0;
+  }
+  .sequence,
+  .clinic-track {
+    margin-top: 3px;
+  }
+}

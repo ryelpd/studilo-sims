@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
+import React, { useId, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useUi } from '../../store/uiStore';
@@ -62,15 +62,12 @@ export const Label3D: React.FC<Label3DProps> = (props) => {
       anchor: anchor.current,
     });
     emit();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id, key]);
-  useEffect(
-    () => () => {
+    return () => {
       entries.delete(id);
       emit();
-    },
-    [id]
-  );
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id, key]);
   return <group ref={anchor} position={props.position} />;
 };
 

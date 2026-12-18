@@ -1,0 +1,424 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-hand: "Kalam", "Google Sans", cursive;
+
+  /* Studilo Paper Theme — ink on warm Nusantara archival paper */
+  --color-white: #ffffff;
+  --color-slate-50: #f7f6f2;
+  --color-slate-100: #efede7;
+  --color-slate-200: #e2dfd7;
+  --color-slate-300: #cbc6bc;
+  --color-slate-400: #9f9a90;
+  --color-slate-500: #757067;
+  --color-slate-600: #59554e;
+  --color-slate-700: #43403a;
+  --color-slate-800: #2f2d29;
+  --color-slate-900: #22211e;
+  --color-slate-950: #141412;
+
+  /* Warm Nusantara ecology accents */
+  --color-sky-50: #eef3fa;
+  --color-sky-100: #dce6f4;
+  --color-sky-200: #bacde9;
+  --color-sky-300: #8fadd9;
+  --color-sky-400: #6188c4;
+  --color-sky-500: #3f6aae;
+  --color-sky-600: #2e5797;
+  --color-sky-700: #26477d;
+  --color-sky-800: #213c66;
+  --color-sky-900: #1c3152;
+  --color-sky-950: #121f36;
+
+  --radius-lg: 0.45rem;
+  --radius-xl: 0.6rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 0.9rem;
+}
+
+@layer base {
+  :root {
+    --font-sans: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --paper: #fffdf9;
+    --ink: #22211e;
+    --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.28 0 0 0 0 0.25 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --sheet-notebook: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='30'%3E%3Cpath fill-rule='evenodd' fill='%23fffdf9' d='M0 0H36V20H0Z M18 5.4a4.6 4.6 0 1 0 0.01 0Z'/%3E%3Cpath d='M13.4 10a4.6 4.6 0 0 1 9.2 0' fill='none' stroke='black' stroke-opacity='0.2' stroke-width='1.2'/%3E%3Cpath d='M0 20H36V24.5L33 27.6L30 25L26.5 28.8L23 25.6L20 29.2L16.5 26L13 28.6L10 25.2L7 28.4L3.5 25.4L0 24.5Z' fill='%23fffdf9'/%3E%3C/svg%3E");
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: #d8d5d0;
+    color: var(--ink);
+  }
+
+  h2,
+  h3 {
+    font-family: var(--font-hand);
+    letter-spacing: 0.01em;
+  }
+
+  h2.uppercase,
+  h3.uppercase {
+    font-family: var(--font-sans);
+  }
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+  letter-spacing: 0.01em;
+}
+
+.font-mono-tech {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile Paper HUD surfaces */
+.frosted-hud {
+  background-color: rgba(255, 253, 249, 0.92);
+  background-image: var(--paper-grain);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(20, 20, 19, 0.08);
+  box-shadow:
+    0 1px 2px rgba(20, 20, 19, 0.1),
+    0 10px 24px -10px rgba(20, 20, 19, 0.28);
+}
+
+.notebook-sheet {
+  background-color: #fffdf9;
+  background-clip: padding-box;
+  border-radius: 3px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 20px 0 10px 0;
+  border-image: var(--sheet-notebook) 20 0 10 0 / 20px 0 10px 0 round;
+  box-shadow: 0 12px 26px -12px rgba(20, 20, 19, 0.34);
+}
+
+.paper-desk {
+  background-color: #dcd7cc;
+  background-image:
+    var(--paper-grain),
+    radial-gradient(circle at 50% 42%, rgba(255, 253, 248, 0.45) 0%, rgba(220, 215, 204, 0) 68%),
+    radial-gradient(rgba(45, 38, 28, 0.12) 1px, transparent 1.2px);
+  background-size: 220px 220px, 100% 100%, 24px 24px;
+}
+
+.paper-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--paper-grain);
+  mix-blend-mode: multiply;
+  opacity: 0.24;
+  z-index: 5;
+}
+
+.paper-taped {
+  overflow: visible;
+}
+.paper-taped::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 82px;
+  height: 18px;
+  transform: translateX(-50%) rotate(-2deg);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.24) 0 6px, transparent 6px 12px),
+    rgba(238, 198, 106, 0.78);
+  box-shadow: 0 1px 2px rgba(74, 52, 20, 0.2);
+  clip-path: polygon(0 8%, 4% 0, 9% 10%, 14% 0, 100% 4%, 96% 50%, 100% 96%, 92% 100%, 86% 90%, 80% 100%, 0 94%, 3% 50%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Pencil-and-paper range sliders */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  background: transparent;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, rgba(20, 20, 19, 0.3) 0 1px, transparent 1px 10px), #e7e3da;
+  border: 1px solid rgba(20, 20, 19, 0.35);
+}
+input[type='range']::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: #e7e3da;
+  border: 1px solid rgba(20, 20, 19, 0.35);
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 1px 2px 0 rgba(20, 20, 19, 0.25);
+  cursor: pointer;
+}
+input[type='range']::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 1px 2px 0 rgba(20, 20, 19, 0.25);
+  cursor: pointer;
+}
+input[type='range']:active::-webkit-slider-thumb {
+  background: #f1d678;
+}
+
+/* Hit target helper for elementary students (>= 44-48px) */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.lab-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.lab-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.lab-scroll::-webkit-scrollbar-thumb {
+  background: rgba(20, 20, 19, 0.2);
+  border-radius: 9999px;
+}
+.lab-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 20, 19, 0.34);
+}
+
+/* Responsive bottom sheet on portrait tablets / narrow viewports */
+@media (max-width: 900px) and (orientation: portrait) {
+  .inspector-adaptive {
+    top: auto !important;
+    bottom: 78px !important;
+    right: 12px !important;
+    left: 12px !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: 42vh !important;
+  }
+}
+
+/* Die-cut paper-craft sticker outline so RGBA cutouts pop cleanly over busy dioramas */
+.sticker-diecut {
+  filter:
+    drop-shadow(1.5px 0 0 #fffdf9)
+    drop-shadow(-1.5px 0 0 #fffdf9)
+    drop-shadow(0 1.5px 0 #fffdf9)
+    drop-shadow(0 -1.5px 0 #fffdf9)
+    drop-shadow(0 8px 12px rgba(28, 22, 14, 0.34));
+}
+
+@keyframes popUpEnter {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -35%) scale(0.84);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-popup-enter {
+  animation: popUpEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cloudDrift {
+  0% {
+    transform: translate3d(-6%, 0, 0);
+  }
+  100% {
+    transform: translate3d(2%, 0, 0);
+  }
+}
+
+/* Tactile Torn-Edge & Spiral-Notebook Paper Utilities */
+@layer components {
+  .paper-torn-wrap {
+    filter:
+      drop-shadow(0 6px 10px rgba(62, 50, 35, 0.16))
+      drop-shadow(0 2px 3px rgba(62, 50, 35, 0.1));
+  }
+
+  .paper-torn-bottom {
+    padding-bottom: 16px;
+    clip-path: polygon(
+      0% 0%,
+      100% 0%,
+      100% calc(100% - 8px),
+      96% calc(100% - 3px),
+      92% calc(100% - 9px),
+      88% calc(100% - 2px),
+      83% calc(100% - 8px),
+      79% calc(100% - 4px),
+      74% calc(100% - 10px),
+      69% calc(100% - 2px),
+      64% calc(100% - 8px),
+      59% calc(100% - 3px),
+      54% calc(100% - 9px),
+      49% calc(100% - 2px),
+      44% calc(100% - 8px),
+      39% calc(100% - 4px),
+      34% calc(100% - 10px),
+      29% calc(100% - 3px),
+      24% calc(100% - 8px),
+      19% calc(100% - 2px),
+      14% calc(100% - 9px),
+      9% calc(100% - 4px),
+      4% calc(100% - 8px),
+      0% calc(100% - 3px)
+    );
+  }
+
+  .paper-torn-all {
+    padding: 12px 14px;
+    clip-path: polygon(
+      1% 3px,
+      7% 0%,
+      14% 4px,
+      22% 1px,
+      31% 4px,
+      40% 0%,
+      49% 3px,
+      58% 1px,
+      67% 4px,
+      76% 0%,
+      85% 3px,
+      93% 1px,
+      99% 4px,
+      100% 18%,
+      calc(100% - 3px) 34%,
+      100% 52%,
+      calc(100% - 2px) 70%,
+      100% 86%,
+      99% calc(100% - 4px),
+      93% calc(100% - 1px),
+      85% calc(100% - 5px),
+      76% calc(100% - 1px),
+      67% calc(100% - 4px),
+      58% calc(100% - 1px),
+      49% calc(100% - 5px),
+      40% calc(100% - 1px),
+      31% calc(100% - 4px),
+      22% calc(100% - 2px),
+      14% calc(100% - 5px),
+      7% calc(100% - 1px),
+      1% calc(100% - 4px),
+      0% 84%,
+      3px 66%,
+      0% 48%,
+      2px 30%,
+      0% 14%
+    );
+  }
+
+  .paper-ring-holes {
+    position: relative;
+    padding-top: 22px;
+  }
+  .paper-ring-holes::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 12px;
+    right: 12px;
+    height: 12px;
+    background-image: radial-gradient(
+      circle at 11px 6px,
+      rgba(62, 50, 35, 0.24) 0,
+      rgba(62, 50, 35, 0.24) 3.8px,
+      rgba(255, 253, 248, 0.9) 4.2px,
+      transparent 5.2px
+    );
+    background-size: 22px 12px;
+    background-repeat: repeat-x;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .paper-ruled {
+    background-color: #faf8f3;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 21px,
+      rgba(148, 163, 184, 0.22) 21px,
+      rgba(148, 163, 184, 0.22) 22px
+    );
+  }
+
+  .paper-grid {
+    background-color: #faf8f3;
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.18) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  .paper-tape {
+    position: relative;
+    display: inline-block;
+    background:
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0 5px, transparent 5px 10px),
+      rgba(245, 217, 140, 0.68);
+    box-shadow: 0 1px 2px rgba(74, 52, 20, 0.18);
+    clip-path: polygon(
+      0% 10%,
+      4% 0%,
+      9% 12%,
+      14% 2%,
+      96% 4%,
+      100% 25%,
+      95% 52%,
+      100% 80%,
+      95% 98%,
+      88% 90%,
+      82% 100%,
+      4% 94%,
+      0% 72%,
+      3% 44%
+    );
+  }
+}
+
+/* Clean PDF printing for Energy Diagrams */
+@media print {
+  html,
+  body,
+  #root {
+    overflow: visible !important;
+    height: auto !important;
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-diagram {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+  }
+}

@@ -87,3 +87,68 @@
 ## PD2131A - Implementasi Simulasi Percobaan Acak & Peluang Empiris (PeluangLab 2D)
 - Membangun laboratorium peluang dan percobaan acak di `peluanglab-2d/` mencakup ruang sampel, peluang teoretis, frekuensi relatif, dan statistika.
 - Dilengkapi 58 unit test yang seluruhnya lulus serta fitur ekspor CSV dan PNG (`RelatifPanel.tsx`, `StatistikaPanel.tsx`, `TeoretisPanel.tsx`).
+
+
+## PD2131A - Implementasi Simulasi Sejarah & Warisan Budaya Daerah (JejakDaerah 2D)
+- Membangun simulasi IPS Kelas V SD di `jejakdaerah-2d/` mencakup Peta Sejarah Nusantara fullscreen, Museum Budaya, Dulu vs Kini (slider tirai interaktif), Simulator Pelestarian 30 Tahun, dan Buku Cerita 4 Panel.
+- Menggunakan aset 1K Gemini Nano Banana 3 dan Studilo Paper UI/UX, serta terverifikasi lulus 5/5 unit test Vitest, build produksi Vite, dan browser E2E QA.
+
+## PD2131A - Implementasi Simulasi Harmoni dalam Ekosistem (EkoLab 2D)
+- Membangun laboratorium IPAS Kelas V SD di `ekolab-2d/` untuk 4 ekosistem (`Sawah`, `Hutan Hujan`, `Sungai`, `Terumbu Karang`) lengkap dengan 84 aset 1K Gemini Nano Banana 3 (`EcosystemDiorama25D.tsx`, `EcosystemModule.tsx`, `FoodWebModule.tsx`, `EnergyFlowModule.tsx`, `EnergyDiagramModule.tsx`).
+- Menerapkan kartu kertas sobek & buku catatan spiral (`index.css`), modal detail trofik, serta terverifikasi lulus 12/12 unit test Vitest (`ecosystemEngines.test.ts`), build Vite, dan browser E2E QA.
+
+## PD2131A - Implementasi Simulasi Letak Negara Indonesia & Zamrud Khatulistiwa (NusaLab 2D)
+- Membangun laboratorium IPAS Kelas V SD di `nusalab-2d/` dengan peta Leaflet *edge-to-edge* (`LeafletNusaMap.tsx`), Planet Bumi 3D Three.js (`PlanetGlobeView.tsx`), Lab Zamrud Khatulistiwa & Simulator Angin Muson (`EquatorClimateModule.tsx`), 5 Bentang Alam (`TerrainLivelihoodModule.tsx`), serta Studio Analisis Masyarakat (`SocietyAnalysisModule.tsx`).
+- Menggunakan 34 aset 1K Gemini Nano Banana 3 tanpa SVG generated dan terverifikasi lulus 5/5 unit test Vitest (`nusalabEngines.test.ts`), build Vite, dan browser E2E QA.
+
+
+## PD2131A - Implementasi Simulasi Rasio, Rasio Satuan & Proporsi (RasioLab 3D)
+- Membangun laboratorium Matematika Kelas VI SD di `rasiolab-3d/` dengan studio PBR Three.js + `THREE.InstancedMesh` (`SceneViewport.tsx`, `CompareTrayScene.tsx`, `BeakerCafeScene.tsx`, `UnitRateScene.tsx`, `ProportionStudioScene.tsx`) dan Paper HUD (`RatioHud.tsx`).
+- Mengintegrasikan 6 model 3D `.glb` dari Tripo Studio (`fruit_apple.glb`, `fruit_orange.glb`, `mini_bicycle.glb`, `mini_scooter.glb`, `miniature_school_park.glb`, `kue_klepon.glb` via `TripoModel.tsx` + `MeshoptDecoder`) serta 18 aset 2D 1K Nano Banana 3 (4 avatar ekspresif & 14 stiker RGBA).
+- Terverifikasi lulus 4/4 unit test Vitest (`rasiolabEngines.test.ts`), `tsc --noEmit`, dan build produksi Vite.
+
+## PD2131A - Implementasi Simulasi Siklus & Penghematan Air (TirtaLab 3D)
+- Membangun simulasi IPAS Kelas V SD di `tirtalab-3d/` dengan diorama 3D PBR siklus air, dampak aktivitas manusia, kekeringan, dan konservasi air serta label kertas (`Label3D.tsx`) dan Paper HUD ramah anak SD.
+
+## PD2131A - Implementasi Simulasi Sifat Cahaya, Bayangan & Warna (CahayaLab 3D)
+- Membangun laboratorium IPAS Kelas V SD di `cahayalab-3d/` mencakup eksplorasi sifat cahaya, pembentukan bayangan, penguraian warna, dan pemanfaatannya dengan tekstur PBR Nano Banana 3.
+
+## PD2131B - Integrasi Portal Terpadu & Perbaikan Build Windows (build-all.mjs & sims.config.json)
+- Memperbarui `scripts/build-all.mjs` agar mendukung eksekusi `npm` dan `.bin/*.cmd` di Windows (`shell: process.platform === 'win32'`) serta mendaftarkan `ekolab-2d`, `jejakdaerah-2d`, `nusalab-2d`, `tirtalab-3d`, dan `rasiolab-3d` ke `sims.config.json`.
+- Memperbaiki `assetUrl()` berbasis `import.meta.env.BASE_URL` di `nusalabData.ts` dan mem-build ulang portal terpadu `dist/index.html`.
+
+## PD2131A - Implementasi Simulasi Karnaval Peluang & Eksplorasi Data SD (PeluangLab 3D)
+- Membangun simulasi Matematika Kelas VI SD di `peluanglab-sd-3d/` dengan studio PBR Three.js (`GachaMachineScene.tsx`, `CarnivalWheelDuelScene.tsx`, `DiceRaceScene.tsx`, `WahanaDesignerScene.tsx`) dan Paper HUD (`PeluangHud.tsx`).
+- Mengintegrasikan 18 stiker transparan 256×256 PNG (3 tema: *Hewan Nusantara*, *Jajanan Pasar*, *Planet & Roket*), modal **Diagram & Laporan** 3 format (*Tabel Frekuensi Turus*, *Piktogram*, *Diagram Batang*), serta ekspor Poster PNG, Cetak/PDF, dan JSON.
+- Terverifikasi lulus 4/4 unit test Vitest (`peluangEngines.test.ts`), `tsc --noEmit && vite build`, serta terdaftar di `sims.config.json` dan ter-bundle ke portal (`dist/index.html`).
+
+## PD2131B - Penyempurnaan UI Paper HUD, Animasi 3D PBR & Terminologi Edukatif (PeluangLab 3D)
+- Menyamakan tipografi tulisan tangan `Kalam` (`.font-hand`), memperbaiki posisi `.paper-tape`, mengganti seluruh `<select>` bawaan dengan `PaperDropdown` kustom, serta merapikan layout responsif HUD atas dan dock bawah agar tidak tumpang tindih di layar sempit (`PeluangHud.tsx`, `index.css`).
+- Meninggikan poros roda putar di `PrizeWheel.tsx` (`HUB_Y = 2.9`) dan memperhalus animasi lempar dadu/koin di `Tumble.tsx` dengan fase angkat sebelum dilempar.
+- Memperbarui istilah Modul 2 menjadi bahasa edukatif ramah siswa SD (*2. Roda Putar*, *Bandingkan Stan*, *Uji Banding*).
+
+## PD2131A - Implementasi Simulasi Pecahan & Desimal 3D PBR (PecahLab 3D)
+- Membangun laboratorium Matematika Kelas VI SD di `pecahlab-3d/` dengan studio PBR Three.js + meja lab oak (`LabTable.tsx`, `SceneViewport.tsx`) dan Paper HUD (`PecahHud.tsx`).
+- Mencakup 4 modul interaktif: Penjumlahan & Pengurangan Pecahan (`AddSubScene.tsx`), Perkalian Pecahan × Bilangan Asli (`MultiplyScene.tsx`), Pembagian Pecahan & Asli (`DivideScene.tsx`), serta Konverter Persepuluhan & Garis Bilangan Desimal (`DecimalScene.tsx`).
+- Terverifikasi lulus 4/4 unit test Vitest (`rationalEngine.test.ts`), `tsc --noEmit && vite build`, serta terdaftar di `sims.config.json` dan ter-bundle ke portal (`dist/index.html`).
+
+## PD2131A - Implementasi Simulasi Bilangan Cacah & Uang hingga 1.000.000 (JutaLab 2D)
+- Membangun laboratorium Matematika Kelas VI SD di `jutalab-2d/` mencakup 4 modul interaktif (`PlaceValueCanvas.tsx`, `CompareOrderCanvas.tsx`, `ComposeMoneyCanvas.tsx`, `OperationsCanvas.tsx`) dan Paper HUD (`JutaHud.tsx`).
+- Dilengkapi engine ejaan Bahasa Indonesia & nilai tempat (`terbilang.ts`), generator langkah bersusun/porogapit/model luas (`operationTrace.ts`), 16 stiker transparan PNG (`public/assets/stickers/`), serta ekspor PNG, Cetak/PDF, dan JSON.
+- Terverifikasi lulus 4/4 unit test Vitest (`numberLab.test.ts`), `tsc --noEmit && vite build`, serta terdaftar di `sims.config.json` dan ter-bundle ke portal (`dist/index.html`).
+
+## PD2131A - Implementasi Simulasi Pengukuran & Pengolahan Data 3D (DataLab 3D)
+- Membangun laboratorium Matematika Kelas V SD di `datalab-3d/` dengan studio 3D PBR Three.js (`SceneRoot.tsx`, `Studio.tsx`, `Bench.tsx`) dan alat peraga pengukuran & pengolahan data (`Balance.tsx`, `Cylinder.tsx`, `Ruler.tsx`, `Bar.tsx`, `Board.tsx`, `Sorter.tsx`).
+- Terdaftar di `sims.config.json` (`datalab-3d`) dan terintegrasi dengan aset tekstur PBR di `datalab-3d/public/`.
+
+## PD2131A - Implementasi Simulasi Perubahan pada Diriku (TumbuhLab 2D)
+- Membangun simulasi IPAS Kelas V SD di `tumbuhlab-2d/` bertema pertumbuhan dan perkembangan manusia dengan alur cerita interaktif (`Story.tsx`, `Guide.tsx`, `data.ts`) serta aset ilustrasi di `tumbuhlab-2d/public/`.
+- Terdaftar di `sims.config.json` (`tumbuhlab-2d`) dengan tipografi Paper UI (`@fontsource/kalam`, `@fontsource/nunito`).
+
+## PD2131A - Implementasi Simulasi Sistem Pencernaan & Nutrisi (CernaLab 2D)
+- Membangun laboratorium IPAS Kelas VI SD di `cernalab-2d/` mencakup simulasi pencernaan makanan (`Digestion.tsx`), konsultasi nutrisi & klinik (`Clinic.tsx`), serta pemutar alur interaktif (`Player.tsx`, `data.ts`).
+- Menggunakan tipografi Paper UI (`@fontsource/kalam`, `@fontsource/nunito`) dengan konfigurasi Vite + Tailwind CSS v4.
+
+## PD2131A - Implementasi Simulasi Sejarah Perjuangan & Kemerdekaan Indonesia (MerdekaLab 2D)
+- Membangun simulasi IPAS Kelas VI SD di `merdekalab-2d/` mencakup peta atlas & perjanjian (`Atlas.tsx`, `TreatyMap.tsx`, `islands.json`), taktik & sketsa pertempuran (`Tactic.tsx`, `BattleSketch.tsx`), linimasa sejarah (`Timeline.tsx`), serta alur cerita (`Story.tsx`, `history.ts`).
+- Dilengkapi dukungan ekspor/manipulasi PDF (`pdf-lib`) dan tipografi Paper UI (`@fontsource/kalam`, `@fontsource/nunito`).

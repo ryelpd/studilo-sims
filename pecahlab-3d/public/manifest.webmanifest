@@ -1,0 +1,9 @@
+{
+  "name": "PecahLab 3D — Laboratorium Pecahan & Desimal",
+  "short_name": "PecahLab 3D",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#2e5797",
+  "icons": []
+}

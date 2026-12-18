@@ -47,6 +47,7 @@ function run(cmd, args, cwd) {
   return new Promise((resolve) => {
     const child = spawn(cmd, args, {
       cwd,
+      shell: process.platform === 'win32',
       env: { ...process.env, NODE_OPTIONS: process.env.NODE_OPTIONS ?? '--max-old-space-size=4096' },
       stdio: ['ignore', 'pipe', 'pipe'],
     });
@@ -60,7 +61,8 @@ function run(cmd, args, cwd) {
 
 async function buildSim(sim) {
   const dir = path.join(ROOT, sim.id);
-  const bin = (name) => path.join(dir, 'node_modules', '.bin', name);
+  const bin = (name) =>
+    path.join(dir, 'node_modules', '.bin', process.platform === 'win32' ? `${name}.cmd` : name);
   const t0 = Date.now();
 
   if (flag('--install')) {

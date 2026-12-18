@@ -1,0 +1,30 @@
+{
+  "name": "jutalab-2d",
+  "private": true,
+  "version": "1.0.0",
+  "description": "JutaLab 2D — Laboratorium Bilangan Cacah & Uang hingga 1.000.000, Matematika SD Kelas VI (Fase C)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5194 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4194",
+    "test": "vitest run",
+    "slice:stickers": "node scripts/slice-stickers.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "sharp": "^0.34.5",
+    "tailwindcss": "^4.2.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.0.0",
+    "vitest": "^4.1.0"
+  }
+}
