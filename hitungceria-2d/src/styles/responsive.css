@@ -1,0 +1,212 @@
+header button { white-space: nowrap; }
+@media (max-width: 1220px) {
+  .tab { padding: 0 11px; gap: 7px; }
+  .ranges button { padding-inline: 13px; }
+  header { gap: 12px; }
+  .bee { left: 78%; }
+  .board { padding-left: 54px; padding-right: 24px; }
+  .story-controls button, .scene-tabs button { padding-inline: 12px; gap: 5px; }
+  .sub-controls { gap: 14px; }
+}
+@media (max-width: 1070px) {
+  .tab { font-size: 16px; padding-inline: 9px; }
+  .tab svg { width: 24px; height: 24px; }
+  header { gap: 10px; }
+  .ranges button { padding-inline: 9px; }
+  .inspector { width: 217px; padding-inline: 9px; }
+  .board-controls { gap: 9px; }
+  .sub-controls { font-size: .95em; }
+  .stepper { gap: 0; }
+  .stepper strong { min-width: 34px; }
+  .equation { gap: 5px; }
+  .frames + .options { gap: 6px; }
+  .frames + .options button { font-size: 16px; padding-inline: 10px; }
+}
+@media (max-height: 780px) and (min-width: 961px) {
+  .app { padding-block: 15px 21px; }
+  .dock { margin-top: 28px; padding-block: 10px; }
+  .guide { height: 110px; }
+  .board { padding-block: 16px; }
+  .mode-sub .inspector, .mode-story .inspector { gap: 6px; padding-block: 20px; }
+  .mode-sub .numeral { font-size: 80px; }
+  .mode-story .narrative { font-size: 16px; }
+  .mode-story .narrative .write { margin-top: 0; }
+  .bee { top: 18%; }
+}
+@media (max-width: 960px), (orientation: portrait) {
+  .app { min-height: 950px; padding: 18px 16px 26px; }
+  header { flex-wrap: wrap; justify-content: center; width: min(100%, 730px); row-gap: 10px; }
+  nav { width: 100%; }
+  .tab { flex: 1; padding: 0 12px; font-size: 18px; }
+  .tools { margin-left: 0; }
+  .ranges button { padding-inline: 20px; }
+  .sun { top: 17%; left: 5%; width: 14vw; }
+  .cloud { top: 19%; }
+  .cloud.far { top: 17%; }
+  .bee { left: 83%; top: 26%; width: 14vw; }
+  .butterfly { display: none; }
+  .garden { height: 36%; object-fit: cover; width: 100%; }
+  .guide { height: clamp(112px, 13dvh, 166px); }
+  main { flex-direction: column; max-height: none; width: min(88vw, 810px); gap: 32px; }
+  .board { width: 100%; padding-block: 18px; }
+  .mat { border-radius: 8px; }
+  .inspector {
+    flex-direction: row;
+    rotate: -.5deg;
+    width: 94%;
+    gap: 20px;
+    padding: 14px 16px;
+    min-height: 110px;
+  }
+  .inspector::before { rotate: -.5deg; }
+  .inspector .tape { height: 24px; top: -11px; }
+  .reader { display: flex; align-items: center; gap: 14px; }
+  .numeral { font-size: clamp(62px, 9vw, 85px); margin-top: .05em; }
+  .mini-frame { width: 145px; }
+  .mini-frame:has(svg + svg) { width: 100px; }
+  .spelling { font-size: 1.1em; max-width: 130px; }
+  .inspector h2 { font-size: 22px; }
+  .formula { width: auto; flex-shrink: 0; }
+  .order { padding: 0 6px; }
+  .order img { width: 40px; }
+  .inspector:has(.order) .spelling { display: none; }
+  .inspector:has(.order) { gap: 12px; }
+  .sentences { font-size: 16px; }
+  .sentences p { display: inline; margin-right: 5px; }
+  .sentences h2 { margin-bottom: 4px; }
+  .narrative .formula { width: 170px; }
+  .narrative .write { margin: 0; }
+  .dock { margin-top: 28px; padding: 10px 16px; gap: 14px; }
+  .objects button { width: clamp(64px, 9vw, 87px); }
+  .tape { height: 26px; }
+}
+@media (min-width: 730px) and (max-width: 960px) and (orientation: landscape) {
+  .app { min-height: 690px; padding: 12px 14px; }
+  header { width: 100%; justify-content: space-between; height: 74px; flex-wrap: nowrap; gap: 6px; }
+  .tab { font-size: 13px; gap: 1px; flex-direction: column; padding: 0 5px; }
+  nav { flex: 1; }
+  .ranges button { padding-inline: 6px; font-size: 16px; }
+  main { flex-direction: row; width: 92vw; }
+  .inspector { flex-direction: column; width: 180px; padding-inline: 5px; gap: 9px; }
+  .reader { display: block; }
+  .spelling { font-size: 1em; }
+  .formula { gap: 3px; }
+  .inspector h2 { font-size: 20px; }
+  .instruction { font-size: 16px; }
+  .board { flex: 1; padding-left: 42px; padding-right: 14px; }
+  .board .options { font-size: 15px; gap: 5px; }
+  .board .options button { padding-inline: 7px; }
+  .basket, .initial { font-size: 14px; }
+  .basket { padding: 4px; gap: 3px; }
+  .dock { margin-top: 22px; }
+  .objects button { width: 64px; }
+  .guide { height: 101px; }
+  .bee { top: 20%; }
+}
+@media (max-width: 729px) {
+  .app { min-height: 804px; padding: 10px 6px 22px; font-size: 16px; }
+  header { gap: 12px; max-width: 546px; }
+  header .paper { padding: 3px; border-radius: 18px; }
+  nav { max-width: 550px; }
+  .tab { padding: 0 4px; font-size: clamp(12px, 3.5vw, 16px); gap: 3px; flex-direction: column; }
+  .tools .more { display: flex; }
+  .tools:not(.expanded) button:nth-child(n+3), header:has(.expanded) .ranges { display: none; }
+  .ranges button { font-size: 16px; padding-inline: 16px; }
+  .guide { gap: 6px; height: 89px; }
+  .guide .friend { width: 64px; }
+  h1 { font-size: 30px; }
+  .instruction { max-width: 70vw; font-size: 14px; text-align: left; }
+  .instruction span { padding: 5px; }
+  .sun, .cloud, .bee { display: none; }
+  main { width: min(92vw, 580px); gap: 26px; }
+  .board { padding: 14px 6px; font-size: 14px; }
+  .mat { background: var(--grain), var(--paper); }
+  .board .tape, .dock .tape { width: 80px; height: 20px; }
+  .board .tape.mint { right: -20px; }
+  .board .tape.yellow { top: -4px; }
+  .board-controls > span { display: none; }
+  .stepper strong { min-width: 23px; }
+  .stepper svg { max-width: 43px; max-height: 43px; }
+  .stepper { background: transparent; box-shadow: none; }
+  .source { gap: 0; }
+  .board-controls:has(.source) .again { position: static; }
+  .board-controls:has(.source) { gap: 3px; }
+  .objects { gap: 2px; }
+  .dock { padding: 8px; gap: 8px; margin-top: 22px; flex-wrap: wrap; justify-content: center; }
+  .dock .divider, .dock .tape { display: none; }
+  .dock > button { width: 100%; min-height: 64px; font-size: 16px; }
+  .dock .objects { width: 100%; justify-content: space-evenly; }
+  .dock .objects button { width: 64px; }
+  .inspector { width: 97%; padding: 10px 6px; min-height: 82px; gap: 8px; flex-wrap: wrap; }
+  .reader { gap: 7px; }
+  .spelling { font-size: 14px; gap: 3px; max-width: 82px; }
+  .inspector h2 { font-size: 16px; }
+  .numeral { font-size: 49px; }
+  .mini-frame { max-width: 96px; }
+  .trays { gap: 5cqw; }
+  .tray { padding-inline: 1px; }
+  .options, .board .options { gap: 4px; font-size: 14px; }
+  .options button, .board .options button { padding-inline: 7px; gap: 3px; }
+  .options svg { width: 19px; }
+  .board .options button:not([aria-label]) svg { display: none; }
+  .board .options button[aria-label] { min-width: 64px; }
+  .sub-controls { gap: 0; }
+  .initial { gap: 0; }
+  .basket { font-size: 13px; padding: 0; gap: 0; }
+  .basket svg, .order svg { display: none; }
+  .basket img { width: 48px; height: 48px; }
+  .basket .inside { left: 8px; }
+  .mode-sub .board:has(.double) .frames { flex-direction: column; }
+  .mode-sub .double .ten { width: 320px; height: 128px; }
+  .app.mode-sub, .app:has(.rows-4), .app:has(.double) { min-height: 953px; }
+  .app.mode-add:has(.many), .app.mode-add:has(.double) { min-height: 1030px; }
+  .app.mode-sub:has(.order) { min-height: 1040px; }
+  .app.mode-story { min-height: 1016px; }
+  .app.mode-sub:has(.double):has(.order) { min-height: 1124px; }
+  .scene { margin: auto; width: min(100%, calc((100cqh - 90px) * 16 / 9)); }
+  .food { right: 0; bottom: -8px; }
+  .narrative .formula { width: 100%; }
+  .narrative .write { width: auto; }
+  .popup { padding: 28px 8px 18px; }
+  .popup h2 { font-size: 23px; max-width: 75%; margin-inline: auto; }
+  .cards { grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 7px; }
+  .cards button { min-height: 64px; }
+}
+@media (max-width: 1100px) {
+  .order { gap: 5px; padding: 0 6px; white-space: nowrap; }
+  .order img { width: 45px; }
+  .order svg { width: 20px; }
+}
+@media (max-width: 960px), (orientation: portrait) {
+  .app.mode-sub:has(.double) { min-height: 1024px; }
+  .mode-sub:has(.double) .guide { height: 112px; }
+  .sentences h2 img { width: 30px; }
+  .decomposition { display: none; }
+}
+@media (min-width: 730px) and (max-width: 960px) and (orientation: landscape) {
+  .app.mode-sub:has(.double) { min-height: 754px; }
+  .mode-sub:has(.double) .guide { height: 92px; }
+}
+@media (max-width: 1080px), (orientation: portrait) {
+  .story-dock { padding-inline: 10px; gap: 9px; font-size: 15px; }
+  .story-dock > button { min-height: 64px; }
+  .story-dock .primary, .scene-tabs button { padding-inline: 10px; }
+  .story-dock .scene-tabs { gap: 6px; }
+  .story-dock .divider { display: none; }
+}
+@media (max-width: 729px) {
+  .story-dock .scene-tabs { flex-basis: 100%; }
+  .story-dock > button { font-size: 14px; width: auto; padding: 0 8px; gap: 4px; }
+  .story-dock > button svg { width: 20px; }
+  .order { padding-inline: 10px; }
+  .mode-story .board { padding-inline: 8px; }
+  .mode-story .board:has(.warung) { gap: 26px; }
+  .inspector div.order { min-height: 30px; }
+}
+.options button { min-width: 64px; }
+.sub-mode button[aria-label] { padding-inline: 12px; }
+@media (max-width: 729px) {
+  .mode-story .story-controls { gap: 8px; }
+  .mode-story .story-controls button { min-width: 72px; }
+  .app.mode-add:has(.many) .tray-items { align-items: center; }
+}

@@ -2,7 +2,7 @@
   "name": "NusaLab 2D — Laboratorium Geografis & Zamrud Khatulistiwa",
   "short_name": "NusaLab 2D",
   "description": "Simulasi Interaktif Letak Negara Indonesia untuk IPAS Kelas V SD",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#dcd7cc",
   "theme_color": "#047857"

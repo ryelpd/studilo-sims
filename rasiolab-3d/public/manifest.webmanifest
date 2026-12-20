@@ -2,7 +2,7 @@
   "name": "RasioLab 3D — Laboratorium Rasio, Satuan & Proporsi",
   "short_name": "RasioLab 3D",
   "description": "Simulasi Interaktif Rasio & Proporsi untuk Matematika Kelas VI SD",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#d8d5d0",
   "theme_color": "#2e5797"

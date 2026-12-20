@@ -19,7 +19,7 @@ const TYPES = {
   '.wasm': 'application/wasm', '.txt': 'text/plain; charset=utf-8',
 };
 
-const isFile = (p) => p.startsWith(ROOT) && fs.existsSync(p) && fs.statSync(p).isFile();
+const isFile = (p) => p.startsWith(ROOT + path.sep) && fs.existsSync(p) && fs.statSync(p).isFile();
 
 http
   .createServer((req, res) => {

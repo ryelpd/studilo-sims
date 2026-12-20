@@ -1,0 +1,46 @@
+dialog {
+  margin: auto;
+  overflow: visible;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  max-width: none;
+  max-height: none;
+  font-size: clamp(17px, 1.38vw, 22px);
+}
+dialog::backdrop { background: #203c548c; backdrop-filter: blur(5px); }
+.popup {
+  text-align: center;
+  width: min(690px, 95vw);
+  max-height: 95dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 32px;
+  position: relative;
+}
+.popup h2 { font-size: 1.8em; margin-bottom: 24px; }
+.popup .dismiss { position: absolute; top: 12px; right: 10px; width: 64px; height: 64px; }
+.popup .dismiss:hover { background-color: #dbe9ea; }
+.prompt { font: 800 2.1em var(--heading); min-height: 64px; }
+.pad {
+  position: relative;
+  margin: 0 auto 20px;
+  width: min(100%, 75vh);
+  aspect-ratio: 600 / 350;
+  border: 2px solid #adc8cf;
+  border-radius: 16px;
+  box-shadow: inset 0 2px 4px #416a7229;
+  background: repeating-linear-gradient(transparent 0 24.5%, #accce180 24.5% 25%), #fff;
+}
+.pad > * { width: 100%; height: 100%; position: absolute; inset: 0; }
+canvas { touch-action: none; cursor: crosshair; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 12px; }
+.cards button {
+  font: 800 2.2em var(--heading);
+  color: #296485;
+  min-height: 78px;
+  box-shadow: 0 3px #abc7d7;
+  background: var(--grain), #e0f3fa;
+}
+.cards button:hover { background-color: #ffda65; }
+.preview { max-height: 57dvh; margin: 14px auto; border-radius: 14px; }

@@ -1,0 +1,197 @@
+/* Separate paper and shadow layers keep the holes and ragged edge transparent.
+   The interactive layer stays unclipped, including while dragging. */
+.sheet { position: relative; isolation: isolate; }
+.sheet::before, .sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background: var(--grain), #fffdf5;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  transform: rotate(1.35deg) translate(3px, 3px);
+}
+.sheet::after {
+  transform: rotate(-.7deg);
+  z-index: -2;
+  background: var(--grain), #ece0c8;
+}
+.mat, .note-bg {
+  position: absolute;
+  inset: -3px -4px -5px -4px;
+  z-index: -1;
+  background: var(--grain), var(--paper);
+  border-radius: 6px 6px 2px 2px;
+  clip-path: polygon(0 0,100% 0,100% 98%,98% 99%,95% 98.8%,92% 100%,90% 99%,87% 99.5%,84% 98.6%,81% 99.2%,78% 99%,76% 100%,74% 99.3%,71% 99.4%,69% 98.7%,65% 99.6%,63% 99%,59% 99.6%,55% 98.8%,53% 99.4%,49% 98.7%,45% 99.7%,43% 99%,40% 99.5%,36% 98.8%,34% 99.6%,31% 99%,26% 100%,24% 99.3%,22% 99.5%,20% 98.8%,15% 99.6%,11% 99.1%,9% 99.7%,5% 98.8%,2% 99.5%,0 98.6%);
+}
+.tape {
+  --tint: #ffd45dbf;
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  height: clamp(28px, 3.7dvh, 46px);
+  width: clamp(115px, 10vw, 180px);
+  background:
+    var(--grain),
+    repeating-linear-gradient(115deg, #fff4 0 8px, transparent 8px 16px), var(--tint);
+  clip-path: polygon(0 0, 100% 0, 98% 12%, 100% 26%, 98% 42%, 100% 54%, 98% 71%, 100% 84%, 99% 100%, 0 100%, 2% 84%, 0 72%, 2% 55%, 0 43%, 2% 27%, 0 14%, 2% 7%);
+}
+.tape.yellow { top: 2%; left: -4.5%; rotate: -27deg; }
+.tape.mint { --tint: #56cfb5b8; bottom: 0; right: -6%; rotate: -31deg; }
+.tape.blue { --tint: #77b7f1d4; top: -4%; left: 50%; translate: -50%; rotate: -4deg; }
+.board {
+  padding: clamp(22px, 3.6dvh, 42px) 3.7% clamp(14px, 2.2dvh, 30px) 5%;
+  height: 100%;
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  container-type: size;
+}
+.mat {
+  background:
+    radial-gradient(ellipse 7px 7px at center, #b6b7a8 70%, #dadbd2 95%, transparent 100%) 10px 14px / 24px 9.1% repeat-y,
+    linear-gradient(90deg,transparent 40px, #e9ada870 40px 42px, transparent 42px),
+    var(--grain), var(--paper);
+}
+.scatter {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 0 1% 1.5%;
+}
+.object-row {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+}
+.fruit {
+  height: 100%;
+  aspect-ratio: 1.02;
+  max-width: 20%;
+  max-height: 168px;
+  min-width: 64px;
+  min-height: 64px;
+}
+.rows-2 .object-row:first-child .fruit:nth-child(2n) { translate: 0 -7%; }
+.rows-2 .object-row:first-child .fruit:nth-child(2n+1) { translate: 0 5%; }
+.rows-2 .object-row:last-child .fruit:nth-child(2n) { translate: 0 5%; }
+.rows-2 .object-row:last-child .fruit:nth-child(2n+1) { translate: 0 -5%; }
+.object-row:has(> :nth-child(5)) .fruit { max-width: 18.2%; }
+.token {
+  width: 100%;
+  height: 100%;
+  min-height: 64px;
+  min-width: 64px;
+  position: relative;
+  display: flex;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: none;
+}
+.token img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 1px #4c33293b) drop-shadow(0 5px 4px #4f342321);
+  transition: scale .2s;
+}
+.token.counted img { animation: pop .36s; }
+.token.dragging { z-index: 12; cursor: grabbing; pointer-events: none; }
+.token.dragging img { filter: drop-shadow(0 9px 5px #21162150); }
+.bubble {
+  position: absolute;
+  right: 2%;
+  top: 1%;
+  border-radius: 50%;
+  background-color: #128666;
+  color: white;
+  border: 3px solid white;
+  box-shadow: 0 3px 5px #24483a30;
+  font-size: clamp(17px, 3.5cqw, 30px);
+  width: 1.85em;
+  line-height: 1;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  animation: bounce .32s;
+}
+.token .spark { position: absolute; left: 0; top: 7%; width: 22%; color: #ffb61c; fill: #ffde56; }
+.board-controls, .stepper, .source, .initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.board-controls {
+  position: relative;
+  font-weight: 900;
+  color: #465c6a;
+  gap: 18px;
+  flex-shrink: 0;
+  margin-top: 1.5cqh;
+}
+.stepper {
+  background: var(--grain), #fff;
+  box-shadow: 0 2px 2px #4f4a301c, inset 0 0 0 2px #e6e1d6;
+  border-radius: 36px;
+  gap: 4px;
+}
+.stepper strong { min-width: 45px; font-size: 1.65em; text-align: center; color: var(--ink); padding-top: 3px; }
+.stepper button, .again { width: 64px; height: 64px; border-radius: 50%; }
+.stepper button svg {
+  padding: 11px;
+  width: 50px;
+  height: 50px;
+  background: #ffda67;
+  color: #55421e;
+  stroke-width: 3;
+  box-shadow: inset 0 -3px #edac358c;
+  border-radius: 50%;
+}
+.again { position: absolute; right: -75px; color: #69828b; }
+.source { gap: 5px; }
+.source .token { width: 64px; height: 64px; }
+.source span { white-space: nowrap; }
+.inspector {
+  rotate: 1.6deg;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: clamp(224px, 20vw, 310px);
+  padding: clamp(24px, 3.9dvh, 44px) 14px;
+  gap: clamp(8px, 1.6dvh, 22px);
+  text-align: center;
+}
+.inspector::before { rotate: 1deg; background-color: #ebead9; }
+.inspector::after { background: #fffdfa; }
+.note-bg {
+  background:
+    repeating-linear-gradient(transparent 0 29px, #76aec537 29px 30px) center,
+    var(--grain), #fffef9;
+}
+.inspector h2 { font-size: clamp(24px, 2vw, 32px); }
+.numeral {
+  display: block;
+  color: var(--green);
+  font-size: clamp(96px, min(10vw, 16dvh), 175px);
+  line-height: .9;
+  margin: .12em 0 0;
+  animation: bounce .3s;
+  text-shadow: 1px 3px white, 1px 5px #14534026;
+}
+.spelling { font-size: 1.23em; font-weight: 900; color: #25665c; position: relative; }
+.spelling::after { content: ""; height: 64px; width: 100%; position: absolute; }
+.mini-frame { display: grid; width: min(78%, 188px); gap: 5px; }
+.mini-frame svg { width: 100%; }
+.mini-frame:has(svg + svg) { width: min(64%, 15dvh); }

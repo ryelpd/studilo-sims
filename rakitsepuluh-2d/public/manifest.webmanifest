@@ -1,0 +1,14 @@
+{
+  "name": "RakitSepuluh 2D – Taman Tambah dan Kurang sampai 10",
+  "short_name": "RakitSepuluh",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#d8f2fa",
+  "background_color": "#fffdf7",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

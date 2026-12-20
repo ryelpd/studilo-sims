@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Studilo Sims — Laboratorium Virtual IPA &amp; Matematika</title>
-    <meta name="description" content="Kumpulan simulasi interaktif IPA dan Matematika Studilo untuk SD–SMA." />
+    <title>Studilo Sims — Laboratorium Virtual Interaktif</title>
+    <meta name="description" content="Kumpulan simulasi interaktif IPA, IPS, IPAS, dan Matematika Studilo untuk SD–SMA." />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -93,6 +93,8 @@
       .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
       .chip { font-size: 11px; font-weight: 600; color: var(--ink-soft); background: #efeeec; padding: 3px 8px; border-radius: 6px; }
       .chip-ipa { background: #e3f0e4; color: #2f6b3a; }
+      .chip-ipas { background: #e0f2f1; color: #1d6a64; }
+      .chip-ips { background: #f8e8dc; color: #8c4b1e; }
       .chip-matematika { background: #e2eaf6; color: var(--pen); }
       .sim h2 { font-family: "Kalam", cursive; font-weight: 700; font-size: 24px; line-height: 1.15; margin: 8px 0 2px; }
       .sim p { margin: 0; font-size: 14px; line-height: 1.4; color: var(--ink-soft); }
@@ -106,7 +108,7 @@
       <header>
         <div>
           <h1>Laboratorium Virtual <mark>Studilo</mark></h1>
-          <p class="lede"><!--COUNT--> simulasi interaktif IPA &amp; Matematika. Pilih salah satu untuk mulai bereksperimen.</p>
+          <p class="lede"><!--COUNT--> simulasi interaktif IPA, IPS, IPAS &amp; Matematika. Pilih salah satu untuk mulai bereksperimen.</p>
         </div>
         <div class="tools">
           <div class="filters" role="group" aria-label="Filter mata pelajaran"><!--FILTERS--></div>
@@ -117,7 +119,7 @@
 <!--SIMS-->
       </main>
       <p class="empty">Tidak ada simulasi yang cocok.</p>
-      <footer>Studilo · Simulasi IPA &amp; Matematika</footer>
+      <footer>Studilo · Simulasi IPA, IPS, IPAS &amp; Matematika</footer>
     </div>
     <script>
       const cards = [...document.querySelectorAll('.sim')];
