@@ -1,0 +1,77 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  4
+ ],
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 360,
+ "prompt": "Clean light-mode educational sticker illustration for an Indonesian grade-1 maths app (children aged 6-7): friendly rounded shapes, thick crisp pure-white sticker outline around each object, bright cheerful colours with soft cel shading, a thin dark outline inside the white border. Sixteen separate isolated stickers in a 4 by 4 grid, one sticker centred in each cell with generous empty space around it, every object fully visible and not touching its neighbours. NO text, NO letters, NO numbers, NO digits, NO logos. NO table, NO background scenery.",
+ "items": [
+  {
+   "id": "apel_merah",
+   "desc": "one shiny red apple with a small brown stem and one green leaf, front view"
+  },
+  {
+   "id": "apel_hijau",
+   "desc": "one shiny green apple with a small brown stem and one leaf, front view (same size and pose as the red apple)"
+  },
+  {
+   "id": "stroberi_merah",
+   "desc": "one red strawberry with yellow seeds and a green leafy top, front view"
+  },
+  {
+   "id": "stroberi_kuning",
+   "desc": "one pale yellow (white-yellow) strawberry with red seeds and a green leafy top, front view (same pose as the red strawberry)"
+  },
+  {
+   "id": "donat_stroberi",
+   "desc": "one round doughnut with pink strawberry glaze and colourful sprinkles, seen slightly from above"
+  },
+  {
+   "id": "donat_cokelat",
+   "desc": "one round doughnut with dark chocolate glaze and white sprinkles, seen slightly from above (same pose as the pink one)"
+  },
+  {
+   "id": "balon_biru",
+   "desc": "one round blue party balloon with a small knot and a short curly string"
+  },
+  {
+   "id": "balon_kuning",
+   "desc": "one round yellow party balloon with a small knot and a short curly string (same pose as the blue one)"
+  },
+  {
+   "id": "katak_diam",
+   "desc": "one cute cheerful green frog sitting still, big friendly eyes, smiling, seen from the side facing right"
+  },
+  {
+   "id": "katak_lompat",
+   "desc": "the same cute green frog in mid-jump facing right, legs stretched back, happy face"
+  },
+  {
+   "id": "burung_pipit",
+   "desc": "one cute small brown sparrow bird perched, round body, facing right"
+  },
+  {
+   "id": "maskot",
+   "desc": "a cheerful Indonesian grade-1 school child mascot (gender-neutral, short hair) in a white shirt and red school shorts, waving, full body"
+  },
+  {
+   "id": "keranjang",
+   "desc": "one empty woven brown wicker basket with a handle, seen slightly from above, open top"
+  },
+  {
+   "id": "nampan",
+   "desc": "one empty round light-wood serving tray seen from above at a slight angle"
+  },
+  {
+   "id": "batu_sungai",
+   "desc": "one flat smooth grey river stepping stone, seen slightly from above, wide oval"
+  },
+  {
+   "id": "daun_teratai",
+   "desc": "one round green lily pad with a notch, seen slightly from above, flat"
+  }
+ ]
+}

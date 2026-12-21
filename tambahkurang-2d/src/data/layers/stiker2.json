@@ -1,0 +1,51 @@
+{
+ "set": "stiker2",
+ "sheet": true,
+ "items": {
+  "anak_1": {
+   "file": "anak_1.webp",
+   "w": 267,
+   "h": 360
+  },
+  "anak_2": {
+   "file": "anak_2.webp",
+   "w": 188,
+   "h": 360
+  },
+  "anak_3": {
+   "file": "anak_3.webp",
+   "w": 213,
+   "h": 360
+  },
+  "anak_4": {
+   "file": "anak_4.webp",
+   "w": 175,
+   "h": 360
+  },
+  "anak_5": {
+   "file": "anak_5.webp",
+   "w": 206,
+   "h": 360
+  },
+  "anak_6": {
+   "file": "anak_6.webp",
+   "w": 190,
+   "h": 360
+  },
+  "kotak_bekal": {
+   "file": "kotak_bekal.webp",
+   "w": 352,
+   "h": 360
+  },
+  "kue": {
+   "file": "kue.webp",
+   "w": 264,
+   "h": 360
+  },
+  "burung_terbang": {
+   "file": "burung_terbang.webp",
+   "w": 360,
+   "h": 337
+  }
+ }
+}

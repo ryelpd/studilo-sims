@@ -1,0 +1,86 @@
+{
+ "set": "stiker",
+ "sheet": true,
+ "items": {
+  "apel_merah": {
+   "file": "apel_merah.webp",
+   "w": 304,
+   "h": 360
+  },
+  "apel_hijau": {
+   "file": "apel_hijau.webp",
+   "w": 304,
+   "h": 360
+  },
+  "stroberi_merah": {
+   "file": "stroberi_merah.webp",
+   "w": 271,
+   "h": 360
+  },
+  "stroberi_kuning": {
+   "file": "stroberi_kuning.webp",
+   "w": 288,
+   "h": 360
+  },
+  "donat_stroberi": {
+   "file": "donat_stroberi.webp",
+   "w": 360,
+   "h": 303
+  },
+  "donat_cokelat": {
+   "file": "donat_cokelat.webp",
+   "w": 360,
+   "h": 301
+  },
+  "balon_biru": {
+   "file": "balon_biru.webp",
+   "w": 221,
+   "h": 360
+  },
+  "balon_kuning": {
+   "file": "balon_kuning.webp",
+   "w": 222,
+   "h": 360
+  },
+  "katak_diam": {
+   "file": "katak_diam.webp",
+   "w": 360,
+   "h": 352
+  },
+  "katak_lompat": {
+   "file": "katak_lompat.webp",
+   "w": 360,
+   "h": 299
+  },
+  "burung_pipit": {
+   "file": "burung_pipit.webp",
+   "w": 360,
+   "h": 338
+  },
+  "maskot": {
+   "file": "maskot.webp",
+   "w": 230,
+   "h": 360
+  },
+  "keranjang": {
+   "file": "keranjang.webp",
+   "w": 335,
+   "h": 360
+  },
+  "nampan": {
+   "file": "nampan.webp",
+   "w": 360,
+   "h": 212
+  },
+  "batu_sungai": {
+   "file": "batu_sungai.webp",
+   "w": 360,
+   "h": 223
+  },
+  "daun_teratai": {
+   "file": "daun_teratai.webp",
+   "w": 360,
+   "h": 205
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "sheet": true,
+ "grid": [
+  3,
+  3
+ ],
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 360,
+ "prompt": "Clean light-mode educational sticker illustration for an Indonesian grade-1 maths app (children aged 6-7): friendly rounded shapes, thick crisp pure-white sticker outline around each object, bright cheerful colours with soft cel shading, a thin dark outline inside the white border. Nine separate isolated stickers in a 3 by 3 grid, one sticker centred in each cell with generous empty space around it, every object fully visible and not touching its neighbours. NO text, NO letters, NO numbers, NO digits, NO logos. NO table, NO background scenery.",
+ "items": [
+  {
+   "id": "anak_1",
+   "desc": "a cheerful Indonesian grade-1 girl with two short pigtails in a white blouse and red school skirt, standing and waving, full body"
+  },
+  {
+   "id": "anak_2",
+   "desc": "a cheerful Indonesian grade-1 boy with short hair in a yellow t-shirt and blue shorts, standing, full body"
+  },
+  {
+   "id": "anak_3",
+   "desc": "a cheerful Indonesian grade-1 girl wearing a light-blue hijab, a pink long-sleeve shirt and long trousers, standing, full body"
+  },
+  {
+   "id": "anak_4",
+   "desc": "a cheerful Indonesian grade-1 boy with curly hair in a green t-shirt and brown shorts, holding a small ball, full body"
+  },
+  {
+   "id": "anak_5",
+   "desc": "a cheerful Indonesian grade-1 girl with a short bob haircut in an orange dress, standing and smiling, full body"
+  },
+  {
+   "id": "anak_6",
+   "desc": "a cheerful Indonesian grade-1 boy wearing glasses, a purple t-shirt and grey shorts, standing, full body"
+  },
+  {
+   "id": "kotak_bekal",
+   "desc": "one open blue plastic children's lunch box (empty) seen slightly from above"
+  },
+  {
+   "id": "kue",
+   "desc": "one small cupcake with pink frosting and a cherry on top"
+  },
+  {
+   "id": "burung_terbang",
+   "desc": "the same cute small brown sparrow flying with wings spread, facing right"
+  }
+ ]
+}

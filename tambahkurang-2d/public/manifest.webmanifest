@@ -1,0 +1,16 @@
+{
+  "name": "TambahKurang 2D — Meja Eksplorasi Hitung 1–10",
+  "short_name": "TambahKurang",
+  "description": "Simulasi Matematika SD Kelas I: arti penjumlahan, bingkai sepuluh, pasangan bilangan, katak lompat maju & mundur, timbangan sama dengan, pengurangan, selisih, dan cerita sehari-hari sampai 10.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
