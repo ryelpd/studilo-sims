@@ -1,0 +1,51 @@
+{
+ "set": "stiker",
+ "sheet": true,
+ "items": {
+  "stik": {
+   "file": "stik.webp",
+   "w": 109,
+   "h": 420
+  },
+  "kelereng": {
+   "file": "kelereng.webp",
+   "w": 388,
+   "h": 386
+  },
+  "kancing": {
+   "file": "kancing.webp",
+   "w": 409,
+   "h": 413
+  },
+  "karet": {
+   "file": "karet.webp",
+   "w": 420,
+   "h": 250
+  },
+  "kantong": {
+   "file": "kantong.webp",
+   "w": 348,
+   "h": 420
+  },
+  "kartu": {
+   "file": "kartu.webp",
+   "w": 420,
+   "h": 308
+  },
+  "wadah": {
+   "file": "wadah.webp",
+   "w": 420,
+   "h": 255
+  },
+  "toples": {
+   "file": "toples.webp",
+   "w": 292,
+   "h": 420
+  },
+  "maskot": {
+   "file": "maskot.webp",
+   "w": 420,
+   "h": 417
+  }
+ }
+}

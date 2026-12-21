@@ -1,0 +1,25 @@
+{
+ "set": "blok",
+ "sheet": true,
+ "items": {
+  "satuan": {
+   "file": "satuan.webp",
+   "w": 105,
+   "h": 177
+  },
+  "puluhan": {
+   "file": "puluhan.webp",
+   "w": 105,
+   "h": 664
+  },
+  "ratusan": {
+   "file": "ratusan.webp",
+   "w": 760,
+   "h": 489
+  }
+ },
+ "geometry": {
+  "rodFront": 0.1506,
+  "unitFront": 0.565
+ }
+}

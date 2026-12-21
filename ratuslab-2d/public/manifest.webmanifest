@@ -1,0 +1,16 @@
+{
+  "name": "RatusLab 2D — Laboratorium Bilangan & Nilai Tempat 1–100",
+  "short_name": "RatusLab 2D",
+  "description": "Simulasi 2D Matematika SD Kelas II: membilang dengan ikat sepuluh dan Papan 100, membaca & menulis bilangan, nilai tempat puluhan–satuan, serta membandingkan & mengurutkan sampai 100.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

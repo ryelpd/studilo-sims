@@ -1,0 +1,19 @@
+{
+ "sheet": true,
+ "grid": [3, 3],
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 420,
+ "prompt": "Clean light-mode educational sticker illustration for an Indonesian primary-school (grade 2) maths app: friendly rounded shapes, thick crisp pure-white sticker outline around each object, bright balanced colours with soft cel shading, gentle soft neo-brutalist style with a thin dark outline inside the white border. Nine separate isolated stickers in a 3 by 3 grid, one sticker centred in each cell with generous empty space around it. NO text, NO letters, NO numbers, NO digits anywhere. NO desk, NO table, NO background scenery.",
+ "items": [
+  {"id": "stik", "desc": "exactly ONE single wooden ice-cream stick (popsicle stick) lying perfectly vertical, long flat rounded ends, natural light birch wood colour with fine grain, seen from straight above"},
+  {"id": "kelereng", "desc": "exactly ONE single round glass marble seen from above, clear glass with a swirl of blue and teal inside and a bright white highlight"},
+  {"id": "kancing", "desc": "exactly ONE single round flat plastic sewing button with four holes, seen face-on from straight above, plain light grey-white colour so it can be recoloured"},
+  {"id": "karet", "desc": "exactly ONE thin red rubber band loop lying flat as a narrow horizontal oval ring, seen from above, empty in the middle"},
+  {"id": "kantong", "desc": "one small closed drawstring cloth pouch made of soft light-blue fabric, tied at the top with a cord, round bulging bottom, the contents are hidden"},
+  {"id": "kartu", "desc": "one blank empty rectangular light cardboard card in landscape orientation with small rounded corners, completely plain, nothing on it"},
+  {"id": "wadah", "desc": "one empty shallow rectangular light wooden tray with low rims, seen from above at a slight angle, empty inside"},
+  {"id": "toples", "desc": "one empty clear glass jar with a red screw lid, seen from the front, completely empty"},
+  {"id": "maskot", "desc": "a cute friendly round explorer character (a small smiling yellow star with tiny arms and an explorer hat holding a magnifying glass)"}
+ ]
+}
