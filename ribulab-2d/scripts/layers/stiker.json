@@ -1,0 +1,77 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  4
+ ],
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 420,
+ "prompt": "Clean light-mode educational sticker illustration for an Indonesian primary-school (grade 3) maths app: friendly rounded shapes, thick crisp pure-white sticker outline around each object, bright balanced pastel colours with soft cel shading, gentle soft neo-brutalist style with a thin dark outline inside the white border. Sixteen separate isolated stickers in a 4 by 4 grid, one sticker centred in each cell with generous empty space around it, front view. NO text, NO letters, NO numbers, NO digits anywhere (coins and screens are blank). NO desk, NO table, NO background scenery. Absolutely no pink, no purple and no magenta anywhere.",
+ "items": [
+  {
+   "id": "koin500",
+   "desc": "one large shiny golden-yellow coin seen face-on, a raised rim and a completely blank smooth centre (no numbers, no picture)"
+  },
+  {
+   "id": "koin200",
+   "desc": "one medium silver-grey aluminium coin seen face-on, raised rim, completely blank smooth centre"
+  },
+  {
+   "id": "koin100",
+   "desc": "one smaller pale silver aluminium coin seen face-on, raised rim, completely blank smooth centre"
+  },
+  {
+   "id": "celengan",
+   "desc": "a cute orange terracotta clay piggy bank with a coin slot on top"
+  },
+  {
+   "id": "rak_buku",
+   "desc": "a small wooden classroom bookshelf with three shelves holding colourful books"
+  },
+  {
+   "id": "buku_cerita",
+   "desc": "a neat stack of colourful children's story books with plain covers (red, yellow, teal)"
+  },
+  {
+   "id": "buku_sains",
+   "desc": "a neat stack of science books with green covers showing a small leaf and a tiny planet icon, no text"
+  },
+  {
+   "id": "komik",
+   "desc": "a neat stack of thin colourful comic books with plain bright covers"
+  },
+  {
+   "id": "kamus",
+   "desc": "a stack of three very thick dark-blue dictionaries"
+  },
+  {
+   "id": "layar_antrean",
+   "desc": "a wall-mounted digital queue-number display: a dark rectangular screen in a grey frame, the screen completely blank dark, a small speaker grille below"
+  },
+  {
+   "id": "mesin_tiket",
+   "desc": "a free-standing queue ticket machine with a small blank screen and a paper ticket coming out of the slot"
+  },
+  {
+   "id": "bus_sekolah",
+   "desc": "a cheerful yellow school bus seen from the side, windows, black wheels"
+  },
+  {
+   "id": "gerbong",
+   "desc": "one modern white commuter-train carriage seen from the side with a red stripe, windows and doors, on a short piece of rail"
+  },
+  {
+   "id": "siswa_putra",
+   "desc": "a cheerful Indonesian primary-school boy in a white shirt and red shorts school uniform, full body, waving"
+  },
+  {
+   "id": "siswa_putri",
+   "desc": "a cheerful Indonesian primary-school girl wearing a white hijab, white shirt and red skirt school uniform, full body, holding a book"
+  },
+  {
+   "id": "toko_koperasi",
+   "desc": "a small school cooperative shop counter with a striped awning, jars of snacks and stationery on it"
+  }
+ ]
+}

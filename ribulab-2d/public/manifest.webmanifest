@@ -1,0 +1,10 @@
+{
+  "name": "RibuLab 2D \u2014 Laboratorium Bilangan Cacah 1\u20131.000",
+  "short_name": "RibuLab 2D",
+  "description": "Simulasi 2D Matematika SD Kelas III: membaca & menulis bilangan, nilai tempat dengan blok Dienes, membandingkan & mengurutkan, serta masalah sehari-hari sampai 1.000.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#2563eb",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

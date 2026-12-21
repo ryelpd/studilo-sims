@@ -1,0 +1,29 @@
+{
+ "sheet": true,
+ "grid": [
+  2,
+  2
+ ],
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 760,
+ "prompt": "Soft photorealistic 3D product render, gentle studio daylight from the upper left, soft natural contact shadows, crisp clean detail. Four separate isolated plastic base-ten (Dienes) blocks for a primary-school maths lab, in a 2 by 2 grid, one object centred in each cell with generous empty space around it. Every block is seen from the SAME camera: from the front and above, looking down at about 60 degrees, perfectly straight-on with no rotation, so its top face and its front face are visible and its edges are parallel to the image edges. Smooth matte-satin plastic with fine engraved grooves marking every single unit cube. NO text, NO numbers, NO letters, NO hands, NO table, NO shadows on the background. Absolutely no pink and no magenta anywhere.",
+ "items": [
+  {
+   "id": "satuan",
+   "desc": "ONE single small bright orange unit cube (one unit), with slightly rounded edges"
+  },
+  {
+   "id": "puluhan",
+   "desc": "ONE bright green ten-rod: exactly 10 unit cubes joined in one straight line, lying on its side with its long axis pointing straight away from the viewer (so on the picture it is a tall narrow strip), the top face shows exactly 10 square segments separated by 9 engraved grooves, the short front end face is one small square"
+  },
+  {
+   "id": "ratusan",
+   "desc": "ONE bright royal-blue hundred-flat: a thin square slab of exactly 10 by 10 unit cubes lying flat, the top face shows a grid of exactly 10 by 10 squares (9 grooves each way), the thin front edge shows 10 segments"
+  },
+  {
+   "id": "ribuan",
+   "desc": "ONE vivid violet-purple thousand-cube: a big cube made of exactly 10 by 10 by 10 unit cubes, the top face and the front face each show a grid of exactly 10 by 10 squares engraved"
+  }
+ ]
+}

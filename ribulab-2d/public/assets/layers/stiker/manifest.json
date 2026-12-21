@@ -1,0 +1,86 @@
+{
+ "set": "stiker",
+ "sheet": true,
+ "items": {
+  "koin500": {
+   "file": "koin500.webp",
+   "w": 388,
+   "h": 385
+  },
+  "koin200": {
+   "file": "koin200.webp",
+   "w": 351,
+   "h": 350
+  },
+  "koin100": {
+   "file": "koin100.webp",
+   "w": 311,
+   "h": 309
+  },
+  "celengan": {
+   "file": "celengan.webp",
+   "w": 389,
+   "h": 354
+  },
+  "rak_buku": {
+   "file": "rak_buku.webp",
+   "w": 338,
+   "h": 400
+  },
+  "buku_cerita": {
+   "file": "buku_cerita.webp",
+   "w": 363,
+   "h": 370
+  },
+  "buku_sains": {
+   "file": "buku_sains.webp",
+   "w": 380,
+   "h": 367
+  },
+  "komik": {
+   "file": "komik.webp",
+   "w": 386,
+   "h": 337
+  },
+  "kamus": {
+   "file": "kamus.webp",
+   "w": 394,
+   "h": 374
+  },
+  "layar_antrean": {
+   "file": "layar_antrean.webp",
+   "w": 371,
+   "h": 339
+  },
+  "mesin_tiket": {
+   "file": "mesin_tiket.webp",
+   "w": 280,
+   "h": 406
+  },
+  "bus_sekolah": {
+   "file": "bus_sekolah.webp",
+   "w": 420,
+   "h": 284
+  },
+  "gerbong": {
+   "file": "gerbong.webp",
+   "w": 420,
+   "h": 292
+  },
+  "siswa_putra": {
+   "file": "siswa_putra.webp",
+   "w": 269,
+   "h": 412
+  },
+  "siswa_putri": {
+   "file": "siswa_putri.webp",
+   "w": 201,
+   "h": 410
+  },
+  "toko_koperasi": {
+   "file": "toko_koperasi.webp",
+   "w": 397,
+   "h": 362
+  }
+ }
+}
