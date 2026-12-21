@@ -21,6 +21,7 @@
     { "id": "jejakdaerah-2d", "name": "JejakDaerah 2D", "title": "Sejarah & Warisan Budaya Daerah", "subject": "IPS", "kind": "2D", "grade": "Kelas V SD" },
     { "id": "datalab-3d", "name": "DataLab 3D", "title": "Pengukuran & Pengolahan Data", "subject": "Matematika", "kind": "3D", "grade": "Kelas V SD" },
     { "id": "hitungceria-2d", "name": "HitungCeria 2D", "title": "Bilangan & Operasi Benda Konkret 1–20", "subject": "Matematika", "kind": "2D", "grade": "Kelas I SD" },
+    { "id": "bentuklab-3d", "name": "BentukLab 2D–3D", "title": "Bangun Datar & Bangun Ruang", "subject": "Matematika", "kind": "3D", "grade": "Kelas II SD" },
     { "id": "ratuslab-2d", "name": "RatusLab 2D", "title": "Bilangan & Nilai Tempat sampai 100", "subject": "Matematika", "kind": "2D", "grade": "Kelas II SD" },
     { "id": "ribulab-2d", "name": "RibuLab 2D", "title": "Bilangan Cacah sampai 1.000", "subject": "Matematika", "kind": "2D", "grade": "Kelas III SD" },
     { "id": "rakitsepuluh-2d", "name": "RakitSepuluh 2D", "title": "Penjumlahan dan Pengurangan sampai 10", "subject": "Matematika", "kind": "2D", "grade": "Kelas I SD" },

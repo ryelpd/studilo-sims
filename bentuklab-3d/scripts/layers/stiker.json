@@ -1,0 +1,26 @@
+{
+ "sheet": true,
+ "grid": [4, 4],
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 420,
+ "prompt": "Clean light-mode educational sticker illustration for an Indonesian primary-school (grade 2) geometry app: friendly rounded shapes, thick crisp pure-white sticker outline around each object, bright balanced colours with soft cel shading, gentle soft neo-brutalist style with a thin dark outline inside the white border. Every object is shown in a clear three-quarter view from slightly above so its 3D shape is obvious, except the clock and the pizza which are seen flat from the front/top. Sixteen separate isolated stickers in a 4 by 4 grid, one sticker centred in each cell with generous empty space around it. NO text, NO letters, NO numbers, NO digits, NO logos anywhere (packages and labels are plain). NO desk, NO table, NO background scenery.",
+ "items": [
+  {"id": "dadu", "desc": "one white game die (a perfect cube) with black pips, three-quarter view showing three faces"},
+  {"id": "rubik", "desc": "one colourful puzzle cube made of 3x3 small coloured squares on each face, three-quarter view, a perfect cube"},
+  {"id": "kotak_susu", "desc": "one small rectangular milk carton box (a cuboid, plain light-blue and white, flat top, no text), three-quarter view"},
+  {"id": "penghapus", "desc": "one rectangular white school eraser with a plain blue paper sleeve, a flat cuboid, three-quarter view"},
+  {"id": "buku", "desc": "one closed thick hardcover book lying flat, a cuboid with a plain red cover, three-quarter view"},
+  {"id": "kaleng", "desc": "one closed food tin can, a cylinder standing upright with a plain green paper label and metal top, three-quarter view"},
+  {"id": "baterai", "desc": "one large battery standing upright, a cylinder with plain orange and black colours, three-quarter view"},
+  {"id": "topi_ultah", "desc": "one party birthday hat, a cone with colourful stripes and dots, a small pompom on the tip, standing on its round base"},
+  {"id": "contong_es", "desc": "one empty crispy waffle ice-cream cone, point down, a cone shape with waffle texture, no ice cream"},
+  {"id": "kerucut_jalan", "desc": "one orange traffic cone with white reflective stripes (without the square base), a clean cone"},
+  {"id": "bola_sepak", "desc": "one classic black and white football (soccer ball), a sphere"},
+  {"id": "kelereng", "desc": "one big glass marble with a blue and teal swirl, a sphere with a bright highlight"},
+  {"id": "jeruk", "desc": "one round orange fruit with a small green leaf, a sphere"},
+  {"id": "jam_dinding", "desc": "one round wall clock seen flat from the front, a circle with a red rim, short hands, little dots instead of numbers"},
+  {"id": "pizza", "desc": "one whole round pizza seen flat from straight above, a circle with cheese and a few toppings"},
+  {"id": "maskot", "desc": "a cute friendly explorer character: a small smiling blue cube-shaped robot with tiny arms and legs holding a magnifying glass"}
+ ]
+}

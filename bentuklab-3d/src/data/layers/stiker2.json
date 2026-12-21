@@ -1,0 +1,26 @@
+{
+ "set": "stiker2",
+ "sheet": true,
+ "items": {
+  "tenda": {
+   "file": "tenda.webp",
+   "w": 420,
+   "h": 347
+  },
+  "piramida": {
+   "file": "piramida.webp",
+   "w": 420,
+   "h": 329
+  },
+  "dadu_limas": {
+   "file": "dadu_limas.webp",
+   "w": 420,
+   "h": 406
+  },
+  "atap_gazebo": {
+   "file": "atap_gazebo.webp",
+   "w": 412,
+   "h": 420
+  }
+ }
+}

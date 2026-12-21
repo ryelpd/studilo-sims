@@ -1,0 +1,16 @@
+{
+  "name": "BentukLab 2D–3D — Laboratorium Bangun Datar & Bangun Ruang",
+  "short_name": "BentukLab",
+  "description": "Simulasi Matematika SD Kelas II: ciri bangun datar dan bangun ruang, membandingkan 2D vs 3D, uji gelinding, menyusun & mengurai bangun datar, serta mengelompokkan & mengurutkan bangun ruang.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

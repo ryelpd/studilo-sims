@@ -1,0 +1,29 @@
+{
+ "sheet": true,
+ "grid": [
+  2,
+  2
+ ],
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 420,
+ "prompt": "Clean light-mode educational sticker illustration for an Indonesian primary-school (grade 2) geometry app: friendly rounded shapes, thick crisp pure-white sticker outline around each object, bright balanced colours with soft cel shading, gentle soft neo-brutalist style with a thin dark outline inside the white border. Every object is a PYRAMID shape (limas: a flat polygon base and triangular sides meeting in one pointed apex), shown in a clear three-quarter view from slightly above so the base and the slanted triangular faces are obvious. Four separate isolated stickers in a 2 by 2 grid, one sticker centred in each cell with generous empty space around it. NO text, NO letters, NO numbers, NO digits, NO logos anywhere (packages and labels are plain). NO desk, NO table, NO background scenery.",
+ "items": [
+  {
+   "id": "tenda",
+   "desc": "one small camping tent shaped like a square pyramid (limas segiempat): square base, four triangular orange fabric sides meeting at one top point, a small zipped door flap on the front side"
+  },
+  {
+   "id": "piramida",
+   "desc": "one sand-coloured stone pyramid model like the ancient Egyptian pyramids, a square pyramid with visible stone block lines, standing on a small patch of sand"
+  },
+  {
+   "id": "dadu_limas",
+   "desc": "one four-sided game die shaped like a triangular pyramid (tetrahedron, limas segitiga) made of translucent purple plastic with small white dots, no numbers"
+  },
+  {
+   "id": "atap_gazebo",
+   "desc": "one small garden gazebo roof shaped like a hexagonal pyramid (limas segienam): six triangular red-tile roof faces meeting at a top point with a small finial, resting on six short wooden posts and a hexagonal wooden floor"
+  }
+ ]
+}
