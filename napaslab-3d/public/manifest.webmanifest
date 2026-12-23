@@ -1,0 +1,16 @@
+{
+  "name": "NapasLab 2D–3D — Cara Tubuh Bernapas",
+  "short_name": "NapasLab",
+  "description": "Simulasi IPAS SD Kelas VI: organ pernapasan, mekanisme bernapas, faktor yang memengaruhinya, gangguan, dan cara menjaga kesehatan paru-paru.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#26477d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
