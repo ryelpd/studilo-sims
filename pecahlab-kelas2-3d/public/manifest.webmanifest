@@ -1,0 +1,16 @@
+{
+  "name": "PecahLab 3D Kelas II — Pecahan Setengah dan Seperempat",
+  "short_name": "PecahLab II",
+  "description": "Simulasi Matematika SD Kelas II: mengenal pecahan setengah dan seperempat dengan memotong dan membagi benda sama besar.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#26477d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
