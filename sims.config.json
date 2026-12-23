@@ -26,6 +26,7 @@
     { "id": "ukurceria-2d", "name": "UkurCeria 2D", "title": "Pengukuran Panjang", "subject": "Matematika", "kind": "2D", "grade": "Kelas I SD" },
     { "id": "dataceria-3d", "name": "DataCeria 2D–3D", "title": "Diagram Gambar", "subject": "Matematika", "kind": "3D", "grade": "Kelas I SD" },
     { "id": "langitceria-3d", "name": "LangitCeria 2D–3D", "title": "Siang dan Malam", "subject": "IPAS", "kind": "3D", "grade": "Kelas I SD" },
+    { "id": "sehatceria-3d", "name": "SehatCeria 2D–3D", "title": "Hidup Sehat", "subject": "IPAS", "kind": "3D", "grade": "Kelas I SD" },
     { "id": "luasvollab-3d", "name": "LuasVolLab 2D–3D", "title": "Luas & Volume", "subject": "Matematika", "kind": "3D", "grade": "Kelas IV SD" },
     { "id": "geometrilab-2d", "name": "GeometriLab 2D", "title": "Bangun Datar", "subject": "Matematika", "kind": "2D", "grade": "Kelas IV SD" },
     { "id": "datalab-2d", "name": "DataLab 2D", "title": "Pengolahan Data", "subject": "Matematika", "kind": "2D", "grade": "Kelas IV SD" },
