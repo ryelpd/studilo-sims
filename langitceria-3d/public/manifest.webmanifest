@@ -1,0 +1,16 @@
+{
+  "name": "LangitCeria 2D–3D — Siang dan Malam",
+  "short_name": "LangitCeria",
+  "description": "Simulasi SD Kelas I: mengamati langit siang dan malam, membandingkannya, dan memilih kegiatan untuk pagi, siang, sore, dan malam.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#26477d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
