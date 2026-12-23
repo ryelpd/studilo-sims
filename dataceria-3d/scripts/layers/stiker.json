@@ -1,0 +1,77 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  4
+ ],
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 256,
+ "prompt": "Premium children's picture-book illustration for an Indonesian grade-1 maths app: refined soft gouache-like shading, natural rich colours, gentle light from the upper left, clean crisp silhouette. Every object is seen straight from the front, upright, centred, and fills about 82 percent of its cell in its longer direction. All objects look like friendly smooth toys. NO white sticker border, NO outline, NO shadow. NO text, NO letters, NO numbers, NO logos. Sixteen separate objects.",
+ "items": [
+  {
+   "id": "apel",
+   "desc": "one round red apple, short brown stem, one green leaf"
+  },
+  {
+   "id": "pisang",
+   "desc": "one single yellow banana, a wide smile-shaped crescent, brown tips"
+  },
+  {
+   "id": "jeruk",
+   "desc": "one round orange fruit with a tiny green stem and one leaf"
+  },
+  {
+   "id": "stroberi",
+   "desc": "one red strawberry, pointed end down, yellow seeds, green leaf crown"
+  },
+  {
+   "id": "kucing",
+   "desc": "one sitting orange kitten seen from the front, cream chest and muzzle, pointed ears, black dot eyes, tail curled up at its right side"
+  },
+  {
+   "id": "kelinci",
+   "desc": "one sitting cream-white rabbit seen from the front, long upright ears with pink inside, black dot eyes, pink nose"
+  },
+  {
+   "id": "burung",
+   "desc": "one round little blue bird seen from the front, pale yellow belly, small orange beak, black dot eyes, small wings at its sides, orange feet"
+  },
+  {
+   "id": "ikan",
+   "desc": "one orange fish with one wide white band, side view facing LEFT, rounded fins, big friendly eye"
+  },
+  {
+   "id": "bola",
+   "desc": "one beach ball with red, white, blue and yellow segments"
+  },
+  {
+   "id": "boneka",
+   "desc": "one sitting brown teddy bear seen from the front, round ears, cream muzzle and foot pads, red bow tie, black dot eyes"
+  },
+  {
+   "id": "mobil",
+   "desc": "one blue toy car, side view facing RIGHT, light windows, black wheels with grey hubs"
+  },
+  {
+   "id": "balok",
+   "desc": "one plain yellow wooden rectangular toy building block, wider than tall, rounded edges, seen slightly from a corner so a front face, a side face and the top are visible"
+  },
+  {
+   "id": "pensil",
+   "desc": "one short thick yellow pencil, tilted diagonally with its sharpened tip at the UPPER RIGHT and pink eraser at the lower left"
+  },
+  {
+   "id": "penghapus",
+   "desc": "one rectangular rubber eraser, left half pink and right half blue, seen slightly from a corner"
+  },
+  {
+   "id": "krayon",
+   "desc": "one thick purple wax crayon with a lighter purple plain sleeve, tilted diagonally with its cone tip at the UPPER RIGHT"
+  },
+  {
+   "id": "buku",
+   "desc": "one closed green hardcover book standing upright, turned slightly so the white page edges are visible at the right, one blank cream label on the cover"
+  }
+ ]
+}

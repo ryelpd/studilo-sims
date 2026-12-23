@@ -1,0 +1,86 @@
+{
+ "set": "stiker",
+ "sheet": true,
+ "items": {
+  "apel": {
+   "file": "apel.webp",
+   "w": 213,
+   "h": 256
+  },
+  "pisang": {
+   "file": "pisang.webp",
+   "w": 256,
+   "h": 254
+  },
+  "jeruk": {
+   "file": "jeruk.webp",
+   "w": 218,
+   "h": 256
+  },
+  "stroberi": {
+   "file": "stroberi.webp",
+   "w": 189,
+   "h": 256
+  },
+  "kucing": {
+   "file": "kucing.webp",
+   "w": 197,
+   "h": 256
+  },
+  "kelinci": {
+   "file": "kelinci.webp",
+   "w": 131,
+   "h": 256
+  },
+  "burung": {
+   "file": "burung.webp",
+   "w": 178,
+   "h": 256
+  },
+  "ikan": {
+   "file": "ikan.webp",
+   "w": 256,
+   "h": 189
+  },
+  "bola": {
+   "file": "bola.webp",
+   "w": 256,
+   "h": 256
+  },
+  "boneka": {
+   "file": "boneka.webp",
+   "w": 189,
+   "h": 256
+  },
+  "mobil": {
+   "file": "mobil.webp",
+   "w": 256,
+   "h": 168
+  },
+  "balok": {
+   "file": "balok.webp",
+   "w": 256,
+   "h": 187
+  },
+  "pensil": {
+   "file": "pensil.webp",
+   "w": 249,
+   "h": 256
+  },
+  "penghapus": {
+   "file": "penghapus.webp",
+   "w": 256,
+   "h": 180
+  },
+  "krayon": {
+   "file": "krayon.webp",
+   "w": 250,
+   "h": 256
+  },
+  "buku": {
+   "file": "buku.webp",
+   "w": 208,
+   "h": 256
+  }
+ }
+}

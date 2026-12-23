@@ -1,0 +1,16 @@
+{
+  "name": "DataCeria 2D–3D — Laboratorium Daftar, Turus & Diagram Gambar",
+  "short_name": "DataCeria",
+  "description": "Simulasi Matematika SD Kelas I: memilah benda 3D menjadi daftar, tabel, turus, dan diagram gambar.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#26477d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

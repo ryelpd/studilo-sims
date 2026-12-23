@@ -1,0 +1,29 @@
+{
+ "sheet": true,
+ "grid": [
+  2,
+  2
+ ],
+ "aspect": "1:1",
+ "size": "1K",
+ "outWidth": 256,
+ "prompt": "Premium children's picture-book illustration for an Indonesian grade-1 maths app: refined soft gouache-like shading, natural rich colours, gentle light from the upper left, clean crisp silhouette. Every object is seen straight from the front, upright, centred, and fills about 82 percent of its cell in its longer direction. All objects look like friendly smooth toys. NO white sticker border, NO outline, NO shadow. NO text, NO letters, NO numbers, NO logos. Four separate identical toy balloons that differ only in colour.",
+ "items": [
+  {
+   "id": "merah",
+   "desc": "one glossy RED balloon with its knot and a short curly string"
+  },
+  {
+   "id": "kuning",
+   "desc": "the same balloon in YELLOW"
+  },
+  {
+   "id": "hijau",
+   "desc": "the same balloon in GREEN"
+  },
+  {
+   "id": "biru",
+   "desc": "the same balloon in BLUE"
+  }
+ ]
+}

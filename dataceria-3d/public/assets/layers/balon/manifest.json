@@ -1,0 +1,26 @@
+{
+ "set": "balon",
+ "sheet": true,
+ "items": {
+  "merah": {
+   "file": "merah.webp",
+   "w": 166,
+   "h": 256
+  },
+  "kuning": {
+   "file": "kuning.webp",
+   "w": 165,
+   "h": 256
+  },
+  "hijau": {
+   "file": "hijau.webp",
+   "w": 165,
+   "h": 256
+  },
+  "biru": {
+   "file": "biru.webp",
+   "w": 165,
+   "h": 256
+  }
+ }
+}
