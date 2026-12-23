@@ -1,0 +1,16 @@
+{
+  "name": "IndraCeria 2D–3D — Pancaindra",
+  "short_name": "IndraCeria",
+  "description": "Simulasi SD Kelas I: mengenal lima pancaindra, mengamati sepuluh benda dan tiga peristiwa dengan indra, lalu membuat kartu pengamatan.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#26477d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
