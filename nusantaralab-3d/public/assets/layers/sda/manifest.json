@@ -1,0 +1,86 @@
+{
+ "set": "sda",
+ "sheet": true,
+ "items": {
+  "padi": {
+   "file": "padi.webp",
+   "w": 218,
+   "h": 220
+  },
+  "kopi": {
+   "file": "kopi.webp",
+   "w": 219,
+   "h": 220
+  },
+  "sawit": {
+   "file": "sawit.webp",
+   "w": 220,
+   "h": 216
+  },
+  "ikan": {
+   "file": "ikan.webp",
+   "w": 220,
+   "h": 140
+  },
+  "kayu": {
+   "file": "kayu.webp",
+   "w": 220,
+   "h": 167
+  },
+  "batubara": {
+   "file": "batubara.webp",
+   "w": 220,
+   "h": 172
+  },
+  "minyak": {
+   "file": "minyak.webp",
+   "w": 165,
+   "h": 220
+  },
+  "gas": {
+   "file": "gas.webp",
+   "w": 220,
+   "h": 140
+  },
+  "emas": {
+   "file": "emas.webp",
+   "w": 220,
+   "h": 175
+  },
+  "timah": {
+   "file": "timah.webp",
+   "w": 220,
+   "h": 148
+  },
+  "nikel": {
+   "file": "nikel.webp",
+   "w": 220,
+   "h": 196
+  },
+  "air": {
+   "file": "air.webp",
+   "w": 220,
+   "h": 168
+  },
+  "matahari": {
+   "file": "matahari.webp",
+   "w": 220,
+   "h": 220
+  },
+  "tanah": {
+   "file": "tanah.webp",
+   "w": 217,
+   "h": 220
+  },
+  "udara": {
+   "file": "udara.webp",
+   "w": 166,
+   "h": 220
+  },
+  "ayam": {
+   "file": "ayam.webp",
+   "w": 215,
+   "h": 220
+  }
+ }
+}

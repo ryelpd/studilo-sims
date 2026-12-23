@@ -1,0 +1,86 @@
+{
+ "set": "hayati",
+ "sheet": true,
+ "items": {
+  "harimau": {
+   "file": "harimau.webp",
+   "w": 220,
+   "h": 154
+  },
+  "orangutan": {
+   "file": "orangutan.webp",
+   "w": 214,
+   "h": 220
+  },
+  "badak": {
+   "file": "badak.webp",
+   "w": 220,
+   "h": 171
+  },
+  "rafflesia": {
+   "file": "rafflesia.webp",
+   "w": 220,
+   "h": 189
+  },
+  "jati": {
+   "file": "jati.webp",
+   "w": 179,
+   "h": 220
+  },
+  "anggrek": {
+   "file": "anggrek.webp",
+   "w": 220,
+   "h": 214
+  },
+  "komodo": {
+   "file": "komodo.webp",
+   "w": 220,
+   "h": 159
+  },
+  "anoa": {
+   "file": "anoa.webp",
+   "w": 213,
+   "h": 220
+  },
+  "babirusa": {
+   "file": "babirusa.webp",
+   "w": 220,
+   "h": 178
+  },
+  "maleo": {
+   "file": "maleo.webp",
+   "w": 213,
+   "h": 220
+  },
+  "cendana": {
+   "file": "cendana.webp",
+   "w": 188,
+   "h": 220
+  },
+  "cenderawasih": {
+   "file": "cenderawasih.webp",
+   "w": 204,
+   "h": 220
+  },
+  "kangurupohon": {
+   "file": "kangurupohon.webp",
+   "w": 196,
+   "h": 220
+  },
+  "kasuari": {
+   "file": "kasuari.webp",
+   "w": 185,
+   "h": 220
+  },
+  "sagu": {
+   "file": "sagu.webp",
+   "w": 220,
+   "h": 213
+  },
+  "matoa": {
+   "file": "matoa.webp",
+   "w": 220,
+   "h": 214
+  }
+ }
+}

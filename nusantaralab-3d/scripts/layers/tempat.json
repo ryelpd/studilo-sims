@@ -1,0 +1,77 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  4
+ ],
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 220,
+ "prompt": "Premium children's picture-book illustration for an Indonesian grade-4 science app: refined soft gouache-like shading, natural rich colours, clean crisp silhouette that stays readable when very small. Every object is compact, seen from the front or a slight three-quarter angle, centred, and fills about 82 percent of its cell. NO white sticker border, NO outline, NO drop shadow. NO text, NO letters, NO numbers, NO logos. Sixteen separate objects.",
+ "items": [
+  {
+   "id": "hutan",
+   "desc": "one round mini diorama of dense tropical rainforest with tall trees"
+  },
+  {
+   "id": "bakau",
+   "desc": "one round mini diorama of mangrove trees with stilt roots in shallow sea water"
+  },
+  {
+   "id": "savana",
+   "desc": "one round mini diorama of a dry golden savanna with one flat acacia-like tree and a deer"
+  },
+  {
+   "id": "karang",
+   "desc": "one round mini diorama of a colourful coral reef with two small fish"
+  },
+  {
+   "id": "pantai",
+   "desc": "one round mini diorama of a sandy beach with coconut palm and a small wooden fishing boat"
+  },
+  {
+   "id": "rendah",
+   "desc": "one round mini diorama of flat green rice fields with a small farm house"
+  },
+  {
+   "id": "tinggi",
+   "desc": "one round mini diorama of green mountain slopes with tea terraces"
+  },
+  {
+   "id": "kota",
+   "desc": "one round mini diorama of a small modern town with three buildings and a road"
+  },
+  {
+   "id": "mangga",
+   "desc": "three mangoes together: one green, one yellow, one orange-red"
+  },
+  {
+   "id": "kucingbesar",
+   "desc": "one domestic orange cat sitting beside one leopard sitting"
+  },
+  {
+   "id": "palem",
+   "desc": "one coconut palm with coconuts"
+  },
+  {
+   "id": "beras",
+   "desc": "one open jute sack full of white rice with a small wooden scoop"
+  },
+  {
+   "id": "teh",
+   "desc": "one glass cup of hot tea with fresh green tea leaves beside it"
+  },
+  {
+   "id": "batik",
+   "desc": "one folded short-sleeved shirt with brown and cream traditional Indonesian batik pattern"
+  },
+  {
+   "id": "ikanlaut",
+   "desc": "one blue crate full of fresh sea fish on ice"
+  },
+  {
+   "id": "kelapa",
+   "desc": "one opened coconut showing white flesh"
+  }
+ ]
+}

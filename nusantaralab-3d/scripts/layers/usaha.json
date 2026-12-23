@@ -1,0 +1,77 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  4
+ ],
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 220,
+ "prompt": "Premium children's picture-book illustration for an Indonesian grade-4 science app: refined soft gouache-like shading, natural rich colours, clean crisp silhouette that stays readable when very small. Every object is compact, seen from the front or a slight three-quarter angle, centred, and fills about 82 percent of its cell. NO white sticker border, NO outline, NO drop shadow. NO text, NO letters, NO numbers, NO logos. Sixteen separate objects.",
+ "items": [
+  {
+   "id": "pertanian",
+   "desc": "one smiling Indonesian farmer with conical straw hat holding rice stalks"
+  },
+  {
+   "id": "perkebunan",
+   "desc": "one smiling Indonesian woman tea picker with a basket on her back, wearing headscarf"
+  },
+  {
+   "id": "peternakan",
+   "desc": "one smiling Indonesian livestock farmer beside a brown cow"
+  },
+  {
+   "id": "perikanan",
+   "desc": "one smiling Indonesian fisherman holding a net with fish"
+  },
+  {
+   "id": "pertambangan",
+   "desc": "one smiling mine worker with yellow helmet and orange vest holding a shovel"
+  },
+  {
+   "id": "perindustrian",
+   "desc": "one smiling factory worker with blue uniform and white cap beside a gear wheel"
+  },
+  {
+   "id": "perdagangan",
+   "desc": "one smiling Indonesian market seller behind a small stall of vegetables"
+  },
+  {
+   "id": "jasa",
+   "desc": "one smiling female doctor wearing hijab and white coat with stethoscope"
+  },
+  {
+   "id": "guru",
+   "desc": "one smiling male teacher in batik shirt holding a book"
+  },
+  {
+   "id": "truk",
+   "desc": "one small yellow delivery truck"
+  },
+  {
+   "id": "kapal",
+   "desc": "one small wooden cargo boat"
+  },
+  {
+   "id": "keluarga",
+   "desc": "one happy Indonesian family of father, mother with hijab and one child eating together at a small table"
+  },
+  {
+   "id": "pasar",
+   "desc": "one small market stall with striped awning and baskets of vegetables"
+  },
+  {
+   "id": "pembatik",
+   "desc": "one smiling Indonesian woman drawing batik on white cloth with a canting pen"
+  },
+  {
+   "id": "pabrik",
+   "desc": "one small factory building with saw-tooth roof"
+  },
+  {
+   "id": "wisata",
+   "desc": "one colourful small tourist boat with a sun canopy"
+  }
+ ]
+}

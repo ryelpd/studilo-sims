@@ -1,0 +1,86 @@
+{
+ "set": "usaha",
+ "sheet": true,
+ "items": {
+  "pertanian": {
+   "file": "pertanian.webp",
+   "w": 185,
+   "h": 220
+  },
+  "perkebunan": {
+   "file": "perkebunan.webp",
+   "w": 209,
+   "h": 220
+  },
+  "peternakan": {
+   "file": "peternakan.webp",
+   "w": 207,
+   "h": 220
+  },
+  "perikanan": {
+   "file": "perikanan.webp",
+   "w": 143,
+   "h": 220
+  },
+  "pertambangan": {
+   "file": "pertambangan.webp",
+   "w": 138,
+   "h": 220
+  },
+  "perindustrian": {
+   "file": "perindustrian.webp",
+   "w": 170,
+   "h": 220
+  },
+  "perdagangan": {
+   "file": "perdagangan.webp",
+   "w": 216,
+   "h": 220
+  },
+  "jasa": {
+   "file": "jasa.webp",
+   "w": 127,
+   "h": 220
+  },
+  "guru": {
+   "file": "guru.webp",
+   "w": 194,
+   "h": 220
+  },
+  "truk": {
+   "file": "truk.webp",
+   "w": 220,
+   "h": 167
+  },
+  "kapal": {
+   "file": "kapal.webp",
+   "w": 220,
+   "h": 133
+  },
+  "keluarga": {
+   "file": "keluarga.webp",
+   "w": 220,
+   "h": 196
+  },
+  "pasar": {
+   "file": "pasar.webp",
+   "w": 220,
+   "h": 213
+  },
+  "pembatik": {
+   "file": "pembatik.webp",
+   "w": 197,
+   "h": 220
+  },
+  "pabrik": {
+   "file": "pabrik.webp",
+   "w": 220,
+   "h": 181
+  },
+  "wisata": {
+   "file": "wisata.webp",
+   "w": 220,
+   "h": 144
+  }
+ }
+}

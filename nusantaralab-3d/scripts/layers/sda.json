@@ -1,0 +1,77 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  4
+ ],
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 220,
+ "prompt": "Premium children's picture-book illustration for an Indonesian grade-4 science app: refined soft gouache-like shading, natural rich colours, clean crisp silhouette that stays readable when very small. Every object is compact, seen from the front or a slight three-quarter angle, centred, and fills about 82 percent of its cell. NO white sticker border, NO outline, NO drop shadow. NO text, NO letters, NO numbers, NO logos. Sixteen separate objects.",
+ "items": [
+  {
+   "id": "padi",
+   "desc": "one bundle of golden ripe rice stalks"
+  },
+  {
+   "id": "kopi",
+   "desc": "one coffee branch with red cherries and a few roasted beans in front"
+  },
+  {
+   "id": "sawit",
+   "desc": "one oil palm fruit bunch, orange-red fruits"
+  },
+  {
+   "id": "ikan",
+   "desc": "two fresh silver-blue sea fish"
+  },
+  {
+   "id": "kayu",
+   "desc": "a small stack of three cut brown tree logs showing rings"
+  },
+  {
+   "id": "batubara",
+   "desc": "one pile of shiny black coal lumps"
+  },
+  {
+   "id": "minyak",
+   "desc": "one black oil drum with a dark oil drop in front"
+  },
+  {
+   "id": "gas",
+   "desc": "one gas burner ring with a clean blue flame"
+  },
+  {
+   "id": "emas",
+   "desc": "three shiny gold nuggets"
+  },
+  {
+   "id": "timah",
+   "desc": "three stacked dull silver-grey tin ingots"
+  },
+  {
+   "id": "nikel",
+   "desc": "one greenish-brown nickel ore rock with a small shiny silver nickel disc in front"
+  },
+  {
+   "id": "air",
+   "desc": "one clear blue spring flowing over grey stones"
+  },
+  {
+   "id": "matahari",
+   "desc": "one warm yellow sun with simple rays"
+  },
+  {
+   "id": "tanah",
+   "desc": "one block of dark brown fertile soil with a small green seedling on top"
+  },
+  {
+   "id": "udara",
+   "desc": "one white wind turbine with three blades and two soft light-blue wind swirls"
+  },
+  {
+   "id": "ayam",
+   "desc": "one brown hen with two yellow chicks"
+  }
+ ]
+}

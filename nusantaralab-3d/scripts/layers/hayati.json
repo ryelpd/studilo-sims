@@ -1,0 +1,81 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  4
+ ],
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 220,
+ "prompt": "Premium children's picture-book illustration for an Indonesian grade-4 science app: refined soft gouache-like shading, natural rich colours, clean crisp silhouette that stays readable when very small. Every object is compact, seen from the front or a slight three-quarter angle, centred, and fills about 82 percent of its cell. NO white sticker border, NO outline, NO drop shadow. NO text, NO letters, NO numbers, NO logos. Sixteen separate objects.",
+ "items": [
+  {
+   "id": "harimau",
+   "desc": "one Sumatran tiger walking, deep orange fur with dense black stripes"
+  },
+  {
+   "id": "orangutan",
+   "desc": "one sitting Bornean orangutan with long reddish-brown hair"
+  },
+  {
+   "id": "badak",
+   "desc": "one Javan rhinoceros, grey folded skin like armour plates, ONE short horn"
+  },
+  {
+   "id": "rafflesia",
+   "desc": "one Rafflesia arnoldii flower: five thick red-brown petals with pale spots around a round open cup, no stem, no leaves"
+  },
+  {
+   "id": "jati",
+   "desc": "one tall teak tree with a straight pale trunk and very large broad leaves"
+  },
+  {
+   "id": "anggrek",
+   "desc": "one black orchid of Kalimantan (Coelogyne pandurata): light green flowers with a black-veined lip on an arching stem"
+  },
+  {
+   "id": "komodo",
+   "desc": "one Komodo dragon, heavy grey-brown lizard with long tail and forked yellow tongue"
+  },
+  {
+   "id": "anoa",
+   "desc": "one anoa, small dark brown dwarf buffalo with short straight backward horns and white marks on the legs"
+  },
+  {
+   "id": "babirusa",
+   "desc": "one babirusa, grey nearly hairless wild pig whose upper tusks curve up and backwards over the snout"
+  },
+  {
+   "id": "maleo",
+   "desc": "one maleo bird, black back, pale pink-white belly, bare head with a dark round knob, standing"
+  },
+  {
+   "id": "cendana",
+   "desc": "one small sandalwood tree next to a cut piece of its golden-brown fragrant wood"
+  },
+  {
+   "id": "cenderawasih",
+   "desc": "one greater bird-of-paradise with maroon body, yellow head, green throat and long flowing yellow-white plumes, on a twig"
+  },
+  {
+   "id": "kangurupohon",
+   "desc": "one tree-kangaroo with golden-brown fur and long tail, holding on to a branch"
+  },
+  {
+   "id": "kasuari",
+   "desc": "one southern cassowary, black feathers, bright blue neck, red wattles, tall brown helmet casque"
+  },
+  {
+   "id": "sagu",
+   "desc": "one thick sago palm with big feathery leaves next to a cut trunk piece that shows its white starchy core"
+  },
+  {
+   "id": "matoa",
+   "desc": "one bunch of matoa fruits: small round brown-purple fruits, one opened showing white translucent flesh"
+  },
+  {
+   "id": "cengkih",
+   "desc": "a sprig of clove (Syzygium aromaticum) with green leaves and clusters of pinkish-red clove buds"
+  }
+ ]
+}

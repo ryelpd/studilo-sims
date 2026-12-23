@@ -1,0 +1,86 @@
+{
+ "set": "tempat",
+ "sheet": true,
+ "items": {
+  "hutan": {
+   "file": "hutan.webp",
+   "w": 220,
+   "h": 208
+  },
+  "bakau": {
+   "file": "bakau.webp",
+   "w": 220,
+   "h": 206
+  },
+  "savana": {
+   "file": "savana.webp",
+   "w": 220,
+   "h": 177
+  },
+  "karang": {
+   "file": "karang.webp",
+   "w": 220,
+   "h": 177
+  },
+  "pantai": {
+   "file": "pantai.webp",
+   "w": 220,
+   "h": 207
+  },
+  "rendah": {
+   "file": "rendah.webp",
+   "w": 220,
+   "h": 168
+  },
+  "tinggi": {
+   "file": "tinggi.webp",
+   "w": 220,
+   "h": 172
+  },
+  "kota": {
+   "file": "kota.webp",
+   "w": 220,
+   "h": 154
+  },
+  "mangga": {
+   "file": "mangga.webp",
+   "w": 220,
+   "h": 193
+  },
+  "kucingbesar": {
+   "file": "kucingbesar.webp",
+   "w": 220,
+   "h": 193
+  },
+  "palem": {
+   "file": "palem.webp",
+   "w": 194,
+   "h": 220
+  },
+  "beras": {
+   "file": "beras.webp",
+   "w": 195,
+   "h": 220
+  },
+  "teh": {
+   "file": "teh.webp",
+   "w": 220,
+   "h": 198
+  },
+  "batik": {
+   "file": "batik.webp",
+   "w": 190,
+   "h": 220
+  },
+  "ikanlaut": {
+   "file": "ikanlaut.webp",
+   "w": 220,
+   "h": 178
+  },
+  "kelapa": {
+   "file": "kelapa.webp",
+   "w": 220,
+   "h": 168
+  }
+ }
+}
