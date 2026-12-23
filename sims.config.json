@@ -25,6 +25,7 @@
     { "id": "belasanlab-2d", "name": "BelasanLab 2D", "title": "Bilangan 11 sampai 20", "subject": "Matematika", "kind": "2D", "grade": "Kelas I SD" },
     { "id": "ukurceria-2d", "name": "UkurCeria 2D", "title": "Pengukuran Panjang", "subject": "Matematika", "kind": "2D", "grade": "Kelas I SD" },
     { "id": "dataceria-3d", "name": "DataCeria 2D–3D", "title": "Diagram Gambar", "subject": "Matematika", "kind": "3D", "grade": "Kelas I SD" },
+    { "id": "luasvollab-3d", "name": "LuasVolLab 2D–3D", "title": "Luas & Volume", "subject": "Matematika", "kind": "3D", "grade": "Kelas IV SD" },
     { "id": "bentuklab-3d", "name": "BentukLab 2D–3D", "title": "Bangun Datar & Bangun Ruang", "subject": "Matematika", "kind": "3D", "grade": "Kelas II SD" },
     { "id": "ratuslab-2d", "name": "RatusLab 2D", "title": "Bilangan & Nilai Tempat sampai 100", "subject": "Matematika", "kind": "2D", "grade": "Kelas II SD" },
     { "id": "ribulab-2d", "name": "RibuLab 2D", "title": "Bilangan Cacah sampai 1.000", "subject": "Matematika", "kind": "2D", "grade": "Kelas III SD" },

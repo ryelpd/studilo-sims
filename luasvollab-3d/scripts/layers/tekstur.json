@@ -1,0 +1,49 @@
+{
+ "sheet": true,
+ "grid": [
+  3,
+  3
+ ],
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 680,
+ "prompt": "Premium picture-book illustration for an Indonesian grade-4 maths lab app, used as flat textures on 3D objects: refined soft gouache-like shading, natural rich colours, even light, crisp clean silhouette. Every item is seen EXACTLY from directly above or straight from the front (perfectly flat, no perspective, no tilt), centred, filling about 88 percent of its cell in its longer direction. NO shadow, NO white sticker border, NO outline glow. NO text, NO letters, NO numbers, NO logos. Nine separate items.",
+ "items": [
+  {
+   "id": "sampul",
+   "desc": "a flat rectangular book cover, portrait format 3:4, perfectly straight edges and square corners, deep teal cloth with a simple friendly picture of a green hill, a yellow sun and one tree in the middle and a thin cream frame line"
+  },
+  {
+   "id": "saputangan",
+   "desc": "a flat perfectly square cotton handkerchief, soft coral red and cream checked gingham pattern with a neat stitched cream hem, perfectly straight edges"
+  },
+  {
+   "id": "kartupos",
+   "desc": "a flat rectangular landscape postcard exactly twice as wide as tall, straight edges, thin white border all around, picture of a calm Indonesian beach with palm trees, blue sea and a small volcano"
+  },
+  {
+   "id": "daun",
+   "desc": "one broad green leaf lying flat, short stem at the lower left, pointed tip at the upper right, clear lighter veins, smooth wavy edge"
+  },
+  {
+   "id": "tangan",
+   "desc": "one child's open hand seen from above, back of the hand, light-brown skin, five fingers slightly spread and pointing up, cut straight at the wrist"
+  },
+  {
+   "id": "kolam",
+   "desc": "one small garden pond seen from directly above, irregular rounded kidney shape, clear blue-green water with two lily pads and one orange koi fish, rim of small grey stones"
+  },
+  {
+   "id": "panel_susu",
+   "desc": "flat front panel of a milk carton, portrait rectangle with straight edges, white upper half and sky-blue wavy lower half, a friendly black-and-white cow face in the middle"
+  },
+  {
+   "id": "panel_air",
+   "desc": "flat landscape rectangular label for a water bottle, straight edges, light blue with a white mountain and three water drops"
+  },
+  {
+   "id": "panel_sirup",
+   "desc": "flat landscape rectangular label for a syrup bottle, straight edges, cream with two red strawberries and green leaves, thin red frame line"
+  }
+ ]
+}

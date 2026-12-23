@@ -1,0 +1,16 @@
+{
+  "name": "LuasVolLab 2D–3D — Laboratorium Luas & Volume",
+  "short_name": "LuasVolLab",
+  "description": "Simulasi Matematika SD Kelas IV: mengukur dan memperkirakan luas dan volume di meja lab 3D.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#26477d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
