@@ -1,0 +1,16 @@
+{
+  "name": "KeluargaCeria 2D–3D — Aku dan Keluargaku",
+  "short_name": "KeluargaCeria",
+  "description": "Simulasi SD Kelas I: mengenal identitas diri, membuat kartu pengenal, mengamati kasih sayang di rumah, dan menceritakan pengalaman bersama keluarga.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#26477d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
