@@ -1,0 +1,16 @@
+{
+  "name": "BentukCeria 2D–3D — Berbagai Bentuk Benda",
+  "short_name": "BentukCeria",
+  "description": "Simulasi SD Kelas I: mengenal segitiga, segi empat, dan lingkaran pada benda sekitar, memilah, menyusun, dan mengurainya.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#26477d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

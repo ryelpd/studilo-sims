@@ -1,0 +1,296 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-hand: "Kalam", "Google Sans", cursive;
+
+  /* ---- Paper theme ---------------------------------------------------------
+     The HUD is written with Tailwind's slate / sky / white utilities; remapping
+     those tokens turns every panel into ink on warm paper in one place:
+     slate → graphite / ink (warm), sky → fountain-pen blue, white → paper. */
+  --color-white: #ffffff;
+  --color-slate-50: #f7f7f6;
+  --color-slate-100: #efeeec;
+  --color-slate-200: #e2e0dd;
+  --color-slate-300: #cbc8c3;
+  --color-slate-400: #a3a09a;
+  --color-slate-500: #78756f;
+  --color-slate-600: #5b5854;
+  --color-slate-700: #45433f;
+  --color-slate-800: #31302d;
+  --color-slate-900: #222120;
+  --color-slate-950: #141413;
+  --color-sky-50: #eef3fa;
+  --color-sky-100: #dce6f4;
+  --color-sky-200: #bacde9;
+  --color-sky-300: #8fadd9;
+  --color-sky-400: #6188c4;
+  --color-sky-500: #3f6aae;
+  --color-sky-600: #2e5797;
+  --color-sky-700: #26477d;
+  --color-sky-800: #213c66;
+  --color-sky-900: #1c3152;
+  --color-sky-950: #121f36;
+
+  /* paper cards are cut, not pill-moulded: smaller corner radii */
+  --radius-lg: 0.4rem;
+  --radius-xl: 0.55rem;
+  --radius-2xl: 0.7rem;
+  --radius-3xl: 0.85rem;
+}
+
+@layer base {
+  :root {
+    --font-sans: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: #d8d5d0;
+    color: #222120;
+  }
+}
+
+.font-mono-tech {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Paper theme: surfaces ------------------------------------------------ */
+:root {
+  --paper: #ffffff;
+  --ink: #222120;
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.3 0 0 0 0 0.3 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer base {
+  /* headings are handwritten, like notes in a lab notebook */
+  h2,
+  h3 {
+    font-family: var(--font-hand);
+    letter-spacing: 0.01em;
+  }
+  /* small caps labels stay in the text face: Kalam in capitals reads as shouting */
+  h2.uppercase,
+  h3.uppercase {
+    font-family: var(--font-sans);
+  }
+}
+
+/* ---- Paper theme: paper shapes -------------------------------------------
+   Big HUD panels are real pieces of paper. The paper's outline is drawn with
+   border-image so punched holes and torn edges are truly see-through:
+   - pills, tab bars and toolbars stay plain white paper (unchanged);
+   - big panels (column layouts, scrolling bodies): a spiral-notebook page with a
+     row of punched holes on top and a torn bottom edge;
+   - panels holding a table: the same page on grid paper. */
+:root {
+  --sheet-notebook: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='30'%3E%3Cpath fill-rule='evenodd' fill='white' d='M0 0H36V20H0Z M18 5.4a4.6 4.6 0 1 0 0.01 0Z'/%3E%3Cpath d='M13.4 10a4.6 4.6 0 0 1 9.2 0' fill='none' stroke='black' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cpath d='M0 20H36V24.5L33 27.6L30 25L26.5 28.8L23 25.6L20 29.2L16.5 26L13 28.6L10 25.2L7 28.4L3.5 25.4L0 24.5Z' fill='white'/%3E%3C/svg%3E");
+}
+/* one HUD surface for everything: heavy white card stock, hairline edge, soft two-step lift */
+.kertas {
+  background-color: var(--paper);
+  background-image: var(--paper-grain);
+  border: 1px solid rgba(20, 20, 19, 0.07);
+  border-radius: 14px;
+  box-shadow:
+    0 1px 1px rgba(20, 20, 19, 0.08),
+    0 14px 30px -14px rgba(20, 20, 19, 0.38);
+}
+/* the inspector: a spiral-notebook page with punched holes and a torn lower edge */
+.kertas-buku {
+  background: #fff;
+  background-clip: padding-box;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 20px 0 10px 0;
+  border-image: var(--sheet-notebook) 20 0 10 0 / 20px 0 10px 0 round;
+  filter: drop-shadow(0 1px 1px rgba(20, 20, 19, 0.1)) drop-shadow(0 14px 18px rgba(20, 20, 19, 0.2));
+}
+
+/* the work surface: a sheet of dotted lab-notebook paper */
+.paper-desk {
+  background-color: #d8d5d0;
+  background-image:
+    var(--paper-grain),
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.35) 0%, rgba(216, 213, 208, 0) 65%),
+    radial-gradient(rgba(20, 20, 19, 0.1) 1px, transparent 1.2px);
+  background-size: 220px 220px, 100% 100%, 24px 24px;
+}
+
+/* full-screen paper grain over a 3D view so the whole lab reads as printed */
+.paper-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--paper-grain);
+  mix-blend-mode: multiply;
+  opacity: 0.3;
+  z-index: 1;
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+  letter-spacing: 0.01em;
+}
+
+/* pencil-and-paper range sliders */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  background: transparent;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, rgba(20, 20, 19, 0.35) 0 1px, transparent 1px 10px), #e7e5e2;
+  border: 1px solid rgba(20, 20, 19, 0.35);
+}
+input[type='range']::-moz-range-track {
+  height: 5px;
+  border-radius: 3px;
+  background: #e7e5e2;
+  border: 1px solid rgba(20, 20, 19, 0.35);
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6.5px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 1px 2px 0 rgba(20, 20, 19, 0.25);
+  cursor: pointer;
+}
+input[type='range']::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 1px 2px 0 rgba(20, 20, 19, 0.25);
+  cursor: pointer;
+}
+input[type='range']:active::-webkit-slider-thumb {
+  background: #f1d678;
+}
+
+input[type='checkbox'] {
+  accent-color: var(--ink);
+}
+
+
+.lab-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.lab-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.lab-scroll::-webkit-scrollbar-thumb {
+  background: rgba(20, 20, 19, 0.2);
+  border-radius: 9999px;
+}
+.lab-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 20, 19, 0.32);
+}
+
+/* Portrait tablet / narrow screen adaptive bottom sheet for inspector */
+@media (max-width: 840px) and (orientation: portrait) {
+  .inspector-adaptive {
+    top: auto !important;
+    bottom: 100px !important;
+    right: 12px !important;
+    left: 12px !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: 40vh !important;
+  }
+}
+
+/* ---- BentukCeria: one ink accent, washi, notice, primary-button glow ------- */
+:root {
+  --mod: #26477d;
+  --mod-tint: #e9eff8;
+}
+.washi {
+  position: absolute;
+  height: 24px;
+  width: 104px;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.55) 1.5px, transparent 1.8px) 0 0 / 11px 12px,
+    var(--tape, rgba(222, 184, 96, 0.82));
+  box-shadow: 0 1px 2px rgba(74, 52, 20, 0.2);
+  clip-path: polygon(0 0, 100% 0, 98% 17%, 100% 33%, 98% 50%, 100% 67%, 98% 83%, 100% 100%, 0 100%, 2% 83%, 0 67%, 2% 50%, 0 33%, 2% 17%);
+  pointer-events: none;
+}
+@keyframes notice-in {
+  0% { transform: translateY(16px) scale(0.94); opacity: 0; }
+  55% { transform: translateY(-5px) scale(1.02); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+.notice-in { animation: notice-in 460ms cubic-bezier(.2,.8,.2,1); }
+@keyframes pop-in {
+  0% { transform: scale(0.7); opacity: 0; }
+  70% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.pop-in { animation: pop-in 340ms cubic-bezier(.2,.8,.2,1) both; transform-box: fill-box; transform-origin: center; }
+@keyframes ajak {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(38, 71, 125, 0.45); }
+  50% { box-shadow: 0 0 0 7px rgba(38, 71, 125, 0); }
+}
+.ajak { animation: ajak 1.6s ease-in-out infinite; }
+@keyframes pantul {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-12px); }
+  60% { transform: translateY(5px); }
+  80% { transform: translateY(-3px); }
+}
+.pantul { animation: pantul 560ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .ajak, .pantul, .pop-in, .notice-in { animation: none; }
+}
+
+
+/* paper tags floating over the 3D table */
+.tanda {
+  white-space: nowrap;
+  padding: 3px 11px;
+  border-radius: 7px;
+  background: #fff;
+  color: #31302d;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.22), 0 6px 14px -6px rgba(20, 20, 19, 0.4);
+  user-select: none;
+}
+.tanda-kecil { font-size: 13px; padding: 1px 8px; color: #5b5854; }
+.tanda-kuat { font-size: 20px; padding: 4px 15px; color: var(--mod); }
+.tanda-kecil.tanda-kuat { font-size: 14px; padding: 2px 9px; }
+@media (max-width: 1100px) { .tanda { font-size: 13px; padding: 2px 8px; } .tanda-kecil { font-size: 11.5px; padding: 1px 6px; } .tanda-kuat { font-size: 18px; } }
+@media (max-width: 860px) { .tanda { font-size: 13px; } .tanda-kuat { font-size: 16px; } .tanda-kecil { font-size: 11px; } }
+
+.tanda-tekan { cursor: pointer; }
+.tanda-tekan::after { content: ''; position: absolute; inset: -14px -10px; }
+
+
+/* estimate slider: 48 px tall touch area, 32 px thumb */
+input[type='range'].geser { width: 100%; height: 48px; cursor: pointer; }
+input[type='range'].geser::-webkit-slider-runnable-track { height: 10px; border: 0; border-radius: 5px; background: #e4e1dc; }
+input[type='range'].geser::-webkit-slider-thumb { width: 32px; height: 32px; margin-top: -11px; border-radius: 50%; background: var(--mod); border: 3px solid #fff; box-shadow: 0 1px 5px rgba(20, 20, 19, 0.35); }
+input[type='range'].geser::-moz-range-track { height: 10px; border: 0; border-radius: 5px; background: #e4e1dc; }
+input[type='range'].geser::-moz-range-thumb { width: 27px; height: 27px; border-radius: 50%; background: var(--mod); border: 3px solid #fff; box-shadow: 0 1px 5px rgba(20, 20, 19, 0.35); }
