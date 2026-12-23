@@ -1,0 +1,16 @@
+{
+  "name": "TimbangJam 3D — Pengukuran Berat dan Waktu",
+  "short_name": "TimbangJam",
+  "description": "Simulasi Matematika SD Kelas II: membandingkan dan mengukur berat, membaca jam, dan membandingkan lama kegiatan.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#26477d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
