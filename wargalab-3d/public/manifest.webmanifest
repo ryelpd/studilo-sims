@@ -1,0 +1,16 @@
+{
+  "name": "WargaLab 2D–3D — Peran, Tanggung Jawab & Interaksi Sosial",
+  "short_name": "WargaLab",
+  "description": "Simulasi SD Kelas IV: peran, aturan, tanggung jawab, dan interaksi sosial di rumah, sekolah, dan masyarakat.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#26477d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

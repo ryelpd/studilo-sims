@@ -33,6 +33,7 @@
     { "id": "tubuhceria-3d", "name": "TubuhCeria 2D–3D", "title": "Tubuhku", "subject": "IPAS", "kind": "3D", "grade": "Kelas I SD" },
     { "id": "bentukceria-3d", "name": "BentukCeria 2D–3D", "title": "Berbagai Bentuk Benda", "subject": "Matematika", "kind": "3D", "grade": "Kelas I SD" },
     { "id": "polabilanglab-3d", "name": "PolaBilangLab 2D–3D", "title": "Pola Gambar & Pola Bilangan", "subject": "Matematika", "kind": "3D", "grade": "Kelas IV SD" },
+    { "id": "wargalab-3d", "name": "WargaLab 2D–3D", "title": "Peran, Tanggung Jawab & Interaksi Sosial", "subject": "IPAS", "kind": "3D", "grade": "Kelas IV SD" },
     { "id": "luasvollab-3d", "name": "LuasVolLab 2D–3D", "title": "Luas & Volume", "subject": "Matematika", "kind": "3D", "grade": "Kelas IV SD" },
     { "id": "geometrilab-2d", "name": "GeometriLab 2D", "title": "Bangun Datar", "subject": "Matematika", "kind": "2D", "grade": "Kelas IV SD" },
     { "id": "datalab-2d", "name": "DataLab 2D", "title": "Pengolahan Data", "subject": "Matematika", "kind": "2D", "grade": "Kelas IV SD" },
