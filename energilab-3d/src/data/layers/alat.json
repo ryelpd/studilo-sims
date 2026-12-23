@@ -1,0 +1,66 @@
+{
+ "set": "alat",
+ "sheet": true,
+ "items": {
+  "setrika": {
+   "file": "setrika.webp",
+   "w": 220,
+   "h": 180
+  },
+  "kipas": {
+   "file": "kipas.webp",
+   "w": 159,
+   "h": 220
+  },
+  "blender": {
+   "file": "blender.webp",
+   "w": 128,
+   "h": 220
+  },
+  "lampu": {
+   "file": "lampu.webp",
+   "w": 160,
+   "h": 220
+  },
+  "senter": {
+   "file": "senter.webp",
+   "w": 220,
+   "h": 175
+  },
+  "tv": {
+   "file": "tv.webp",
+   "w": 220,
+   "h": 164
+  },
+  "radio": {
+   "file": "radio.webp",
+   "w": 208,
+   "h": 220
+  },
+  "gitar": {
+   "file": "gitar.webp",
+   "w": 96,
+   "h": 220
+  },
+  "gendang": {
+   "file": "gendang.webp",
+   "w": 160,
+   "h": 220
+  },
+  "panel": {
+   "file": "panel.webp",
+   "w": 220,
+   "h": 209
+  },
+  "kompor": {
+   "file": "kompor.webp",
+   "w": 220,
+   "h": 219
+  },
+  "lilin": {
+   "file": "lilin.webp",
+   "w": 157,
+   "h": 220
+  }
+ }
+}

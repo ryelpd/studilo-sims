@@ -1,0 +1,61 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  3
+ ],
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 220,
+ "prompt": "Premium children's picture-book illustration for an Indonesian grade-4 science app: refined soft gouache-like shading, natural rich colours, clean crisp silhouette that stays readable when very small. Every object is compact, seen from the front or a slight three-quarter angle, upright, centred, and fills about 82 percent of its cell. NO white sticker border, NO outline, NO drop shadow, NO hands. NO text, NO letters, NO numbers, NO logos. Twelve separate objects.",
+ "items": [
+  {
+   "id": "anak",
+   "desc": "one cheerful Indonesian boy about nine years old running, full body, red t-shirt and navy shorts"
+  },
+  {
+   "id": "matahari",
+   "desc": "one friendly golden sun with short rounded rays, no face"
+  },
+  {
+   "id": "baterai",
+   "desc": "one standing cylindrical battery, orange top half and dark bottom half, no symbols"
+  },
+  {
+   "id": "makanan",
+   "desc": "one plate with white rice, one banana and one fried egg"
+  },
+  {
+   "id": "turbin",
+   "desc": "one white wind turbine with three blades on a tall mast"
+  },
+  {
+   "id": "sepeda",
+   "desc": "one cheerful Indonesian girl with a short ponytail and helmet riding a green bicycle, side view, full body"
+  },
+  {
+   "id": "tanaman",
+   "desc": "one healthy green tomato plant in a terracotta pot with one red tomato"
+  },
+  {
+   "id": "gelas",
+   "desc": "one clear drinking glass filled with water, holding a fresh green leaf with small air bubbles"
+  },
+  {
+   "id": "spiral",
+   "desc": "one hanging spiral cut from orange paper, like a snake, on a thread"
+  },
+  {
+   "id": "kincir",
+   "desc": "one colourful paper pinwheel on a stick"
+  },
+  {
+   "id": "tetes",
+   "desc": "one shiny blue water drop"
+  },
+  {
+   "id": "korek",
+   "desc": "one small matchbox with one lit wooden match"
+  }
+ ]
+}

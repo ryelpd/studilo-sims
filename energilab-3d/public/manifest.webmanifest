@@ -1,0 +1,16 @@
+{
+  "name": "EnergiLab 2D–3D — Laboratorium Perubahan Energi",
+  "short_name": "EnergiLab",
+  "description": "Simulasi IPAS SD Kelas IV: sumber energi, perubahan bentuk energi, percobaan sederhana, dan fotosintesis.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#26477d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

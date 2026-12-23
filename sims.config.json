@@ -28,6 +28,7 @@
     { "id": "luasvollab-3d", "name": "LuasVolLab 2D–3D", "title": "Luas & Volume", "subject": "Matematika", "kind": "3D", "grade": "Kelas IV SD" },
     { "id": "geometrilab-2d", "name": "GeometriLab 2D", "title": "Bangun Datar", "subject": "Matematika", "kind": "2D", "grade": "Kelas IV SD" },
     { "id": "datalab-2d", "name": "DataLab 2D", "title": "Pengolahan Data", "subject": "Matematika", "kind": "2D", "grade": "Kelas IV SD" },
+    { "id": "energilab-3d", "name": "EnergiLab 2D–3D", "title": "Mengubah Bentuk Energi", "subject": "IPAS", "kind": "3D", "grade": "Kelas IV SD" },
     { "id": "bentuklab-3d", "name": "BentukLab 2D–3D", "title": "Bangun Datar & Bangun Ruang", "subject": "Matematika", "kind": "3D", "grade": "Kelas II SD" },
     { "id": "ratuslab-2d", "name": "RatusLab 2D", "title": "Bilangan & Nilai Tempat sampai 100", "subject": "Matematika", "kind": "2D", "grade": "Kelas II SD" },
     { "id": "ribulab-2d", "name": "RibuLab 2D", "title": "Bilangan Cacah sampai 1.000", "subject": "Matematika", "kind": "2D", "grade": "Kelas III SD" },

@@ -1,0 +1,61 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  3
+ ],
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 220,
+ "prompt": "Premium children's picture-book illustration for an Indonesian grade-4 science app: refined soft gouache-like shading, natural rich colours, clean crisp silhouette that stays readable when very small. Every object is compact, seen from the front or a slight three-quarter angle, upright, centred, and fills about 82 percent of its cell. NO white sticker border, NO outline, NO drop shadow, NO hands. NO text, NO letters, NO numbers, NO logos. Twelve separate objects.",
+ "items": [
+  {
+   "id": "setrika",
+   "desc": "one blue and white electric clothes iron, side view"
+  },
+  {
+   "id": "kipas",
+   "desc": "one white electric desk fan with blue blades"
+  },
+  {
+   "id": "blender",
+   "desc": "one kitchen blender with glass jar holding orange fruit juice"
+  },
+  {
+   "id": "lampu",
+   "desc": "one yellow desk lamp with bent arm and glowing bulb"
+  },
+  {
+   "id": "senter",
+   "desc": "one red hand torch flashlight lying sideways with bright lens"
+  },
+  {
+   "id": "tv",
+   "desc": "one modern flat television on two small feet, screen showing green hills and blue sky"
+  },
+  {
+   "id": "radio",
+   "desc": "one small retro portable radio in teal with round speaker and antenna"
+  },
+  {
+   "id": "gitar",
+   "desc": "one small brown acoustic guitar standing upright"
+  },
+  {
+   "id": "gendang",
+   "desc": "one wooden djembe-like hand drum with cream skin"
+  },
+  {
+   "id": "panel",
+   "desc": "one tilted dark blue solar panel on a metal stand"
+  },
+  {
+   "id": "kompor",
+   "desc": "one gas stove burner with blue flame and a small steel pot on it"
+  },
+  {
+   "id": "lilin",
+   "desc": "one lit cream-white candle on a small dish"
+  }
+ ]
+}

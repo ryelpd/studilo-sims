@@ -1,0 +1,66 @@
+{
+ "set": "alat2",
+ "sheet": true,
+ "items": {
+  "anak": {
+   "file": "anak.webp",
+   "w": 147,
+   "h": 220
+  },
+  "matahari": {
+   "file": "matahari.webp",
+   "w": 219,
+   "h": 220
+  },
+  "baterai": {
+   "file": "baterai.webp",
+   "w": 109,
+   "h": 220
+  },
+  "makanan": {
+   "file": "makanan.webp",
+   "w": 220,
+   "h": 134
+  },
+  "turbin": {
+   "file": "turbin.webp",
+   "w": 147,
+   "h": 220
+  },
+  "sepeda": {
+   "file": "sepeda.webp",
+   "w": 172,
+   "h": 220
+  },
+  "tanaman": {
+   "file": "tanaman.webp",
+   "w": 156,
+   "h": 220
+  },
+  "gelas": {
+   "file": "gelas.webp",
+   "w": 149,
+   "h": 220
+  },
+  "spiral": {
+   "file": "spiral.webp",
+   "w": 122,
+   "h": 220
+  },
+  "kincir": {
+   "file": "kincir.webp",
+   "w": 154,
+   "h": 220
+  },
+  "tetes": {
+   "file": "tetes.webp",
+   "w": 144,
+   "h": 220
+  },
+  "korek": {
+   "file": "korek.webp",
+   "w": 220,
+   "h": 176
+  }
+ }
+}
