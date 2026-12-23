@@ -1,0 +1,16 @@
+{
+  "name": "PolaBilangLab 2D–3D — Pola Gambar & Pola Bilangan",
+  "short_name": "PolaBilangLab",
+  "description": "Simulasi SD Kelas IV: pola gambar dan pola bilangan yang membesar dan mengecil sampai 100, serta nilai yang belum diketahui.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#26477d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
