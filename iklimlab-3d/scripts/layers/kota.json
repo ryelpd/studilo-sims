@@ -1,0 +1,61 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  3
+ ],
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 240,
+ "prompt": "Premium children's picture-book illustration for an Indonesian grade-4 science app: refined soft gouache-like shading, natural rich colours, clean crisp silhouette that stays readable when very small. Every object is compact, seen from the front or a slight three-quarter angle, centred, and fills about 82 percent of its cell. NO white sticker border, NO outline, NO drop shadow. NO text, NO letters, NO numbers, NO logos. NO purple or magenta colours in the objects. Twelve separate objects.",
+ "items": [
+  {
+   "id": "kendaraan",
+   "desc": "one red car and one yellow truck with dark exhaust smoke"
+  },
+  {
+   "id": "pabrik",
+   "desc": "one brick factory with two chimneys that give off dark smoke"
+  },
+  {
+   "id": "pltu",
+   "desc": "one coal power plant with a wide concrete cooling tower, a tall striped chimney with dark smoke and a heap of black coal"
+  },
+  {
+   "id": "sampah",
+   "desc": "one heap of household garbage burning with flames and dark smoke"
+  },
+  {
+   "id": "hutan",
+   "desc": "three forest trees on fire with orange flames and dark smoke"
+  },
+  {
+   "id": "listrik",
+   "desc": "one white wall air conditioner blowing cold air and one brightly glowing yellow light bulb"
+  },
+  {
+   "id": "kendaraan2",
+   "desc": "one green and white electric bus and one blue bicycle, clean, no smoke"
+  },
+  {
+   "id": "pabrik2",
+   "desc": "one clean factory with solar panels on the roof and green trees beside it, no smoke"
+  },
+  {
+   "id": "pltu2",
+   "desc": "one white wind turbine and one blue solar panel, no smoke"
+  },
+  {
+   "id": "sampah2",
+   "desc": "one green compost bin with brown soil and a small sprout growing on top"
+  },
+  {
+   "id": "hutan2",
+   "desc": "three young green tree saplings growing in brown soil with a small shovel"
+  },
+  {
+   "id": "listrik2",
+   "desc": "one open window with bright sunlight coming in and one switched-off grey light bulb"
+  }
+ ]
+}

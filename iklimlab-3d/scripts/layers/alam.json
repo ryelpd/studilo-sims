@@ -1,0 +1,77 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  4
+ ],
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 240,
+ "prompt": "Premium children's picture-book illustration for an Indonesian grade-4 science app: refined soft gouache-like shading, natural rich colours, clean crisp silhouette that stays readable when very small. Every object is compact, seen from the front or a slight three-quarter angle, centred, and fills about 82 percent of its cell. NO white sticker border, NO outline, NO drop shadow. NO text, NO letters, NO numbers, NO logos. NO purple or magenta colours in the objects. Sixteen separate objects.",
+ "items": [
+  {
+   "id": "tropis",
+   "desc": "a small round island of lush tropical rainforest with tall green trees and a coconut palm"
+  },
+  {
+   "id": "subtropis",
+   "desc": "a small round island of golden desert sand with two date palms and one camel"
+  },
+  {
+   "id": "sedang",
+   "desc": "a small round island with one maple tree with orange autumn leaves and one deer"
+  },
+  {
+   "id": "kutub",
+   "desc": "a small round island of white-blue ice with one polar bear standing on it"
+  },
+  {
+   "id": "anak",
+   "desc": "a cheerful Indonesian primary-school boy with short black hair and red T-shirt, head and shoulders, breathing out a soft pale puff of air"
+  },
+  {
+   "id": "kucing",
+   "desc": "one sitting orange tabby cat"
+  },
+  {
+   "id": "pohon",
+   "desc": "one round leafy green tree with a brown trunk"
+  },
+  {
+   "id": "kolam",
+   "desc": "one small oval pond with blue water, a lily pad and an orange fish"
+  },
+  {
+   "id": "mobil",
+   "desc": "one small blue car with grey exhaust smoke behind it"
+  },
+  {
+   "id": "bakar",
+   "desc": "one pile of garbage bags burning with orange flames and dark smoke"
+  },
+  {
+   "id": "plastik",
+   "desc": "one glass jar whose mouth is covered with clear plastic wrap held by a red rubber band, brown soil at the bottom, bright yellow light on it"
+  },
+  {
+   "id": "gas",
+   "desc": "one closed glass jar with a blue lid, filled with swirling grey smoke"
+  },
+  {
+   "id": "cabut",
+   "desc": "one glass jar with only bare brown soil, next to it one uprooted small green plant lying on its side"
+  },
+  {
+   "id": "terbuka",
+   "desc": "one open glass jar without any lid, brown soil at the bottom, orange wavy heat rising out of the open mouth"
+  },
+  {
+   "id": "hijau",
+   "desc": "one glass jar with brown soil and a lush leafy green plant growing inside"
+  },
+  {
+   "id": "lampu",
+   "desc": "one black desk lamp that is switched off, with a grey dark bulb"
+  }
+ ]
+}

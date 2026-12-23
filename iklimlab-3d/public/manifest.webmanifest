@@ -1,0 +1,16 @@
+{
+  "name": "IklimLab 2D–3D — Laboratorium Iklim, Rumah Kaca & Gas Karbon",
+  "short_name": "IklimLab",
+  "description": "Simulasi IPAS SD Kelas IV: zona iklim, dampak kenaikan suhu bumi, efek rumah kaca, gas CO₂ di lingkungan, dan sumber pencemaran karbon.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#26477d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
