@@ -1,0 +1,16 @@
+{
+  "name": "PosisiPola 3D — Posisi Benda & Pola di Sekitar Kita",
+  "short_name": "PosisiPola",
+  "description": "Simulasi Matematika SD Kelas II: posisi benda (kanan, kiri, depan, belakang, atas, bawah) serta pola bentuk, warna, gerakan, dan bunyi.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#26477d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

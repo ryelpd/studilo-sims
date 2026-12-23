@@ -31,6 +31,7 @@
     { "id": "energilab-3d", "name": "EnergiLab 2D–3D", "title": "Mengubah Bentuk Energi", "subject": "IPAS", "kind": "3D", "grade": "Kelas IV SD" },
     { "id": "gayalab-3d", "name": "GayaLab 2D–3D", "title": "Gaya di Sekitar Kita", "subject": "IPAS", "kind": "3D", "grade": "Kelas IV SD" },
     { "id": "iklimlab-3d", "name": "IklimLab 2D–3D", "title": "Iklim Berubah & Gas Karbon", "subject": "IPAS", "kind": "3D", "grade": "Kelas IV SD" },
+    { "id": "posisipola-3d", "name": "PosisiPola 3D", "title": "Posisi Benda & Pola di Sekitar Kita", "subject": "Matematika", "kind": "3D", "grade": "Kelas II SD" },
     { "id": "nusantaralab-3d", "name": "NusantaraLab 2D–3D", "title": "Karakteristik Hayati & Ekonomi Indonesia", "subject": "IPAS", "kind": "3D", "grade": "Kelas IV SD" },
     { "id": "bentuklab-3d", "name": "BentukLab 2D–3D", "title": "Bangun Datar & Bangun Ruang", "subject": "Matematika", "kind": "3D", "grade": "Kelas II SD" },
     { "id": "ratuslab-2d", "name": "RatusLab 2D", "title": "Bilangan & Nilai Tempat sampai 100", "subject": "Matematika", "kind": "2D", "grade": "Kelas II SD" },
