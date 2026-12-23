@@ -36,6 +36,7 @@
     { "id": "wargalab-3d", "name": "WargaLab 2D–3D", "title": "Peran, Tanggung Jawab & Interaksi Sosial", "subject": "IPAS", "kind": "3D", "grade": "Kelas IV SD" },
     { "id": "napaslab-3d", "name": "NapasLab 2D–3D", "title": "Cara Tubuh Bernapas", "subject": "IPAS", "kind": "3D", "grade": "Kelas VI SD" },
     { "id": "darahlab-3d", "name": "DarahLab 2D–3D", "title": "Peredaran Darah", "subject": "IPAS", "kind": "3D", "grade": "Kelas VI SD" },
+    { "id": "kubuslab-3d", "name": "KubusLab 3D", "title": "Kubus, Balok & Peta Berpetak", "subject": "Matematika", "kind": "3D", "grade": "Kelas VI SD" },
     { "id": "luasvollab-3d", "name": "LuasVolLab 2D–3D", "title": "Luas & Volume", "subject": "Matematika", "kind": "3D", "grade": "Kelas IV SD" },
     { "id": "geometrilab-2d", "name": "GeometriLab 2D", "title": "Bangun Datar", "subject": "Matematika", "kind": "2D", "grade": "Kelas IV SD" },
     { "id": "datalab-2d", "name": "DataLab 2D", "title": "Pengolahan Data", "subject": "Matematika", "kind": "2D", "grade": "Kelas IV SD" },
