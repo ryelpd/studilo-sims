@@ -1,0 +1,11 @@
+{
+ "set": "penghapus",
+ "sheet": true,
+ "items": {
+  "penghapus": {
+   "file": "penghapus.webp",
+   "w": 300,
+   "h": 182
+  }
+ }
+}

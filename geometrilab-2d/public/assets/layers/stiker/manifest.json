@@ -1,0 +1,66 @@
+{
+ "set": "stiker",
+ "sheet": true,
+ "items": {
+  "rambu": {
+   "file": "rambu.webp",
+   "w": 300,
+   "h": 266
+  },
+  "layang": {
+   "file": "layang.webp",
+   "w": 213,
+   "h": 300
+  },
+  "ketupat": {
+   "file": "ketupat.webp",
+   "w": 191,
+   "h": 300
+  },
+  "sarang": {
+   "file": "sarang.webp",
+   "w": 300,
+   "h": 266
+  },
+  "catur": {
+   "file": "catur.webp",
+   "w": 300,
+   "h": 300
+  },
+  "atap": {
+   "file": "atap.webp",
+   "w": 300,
+   "h": 146
+  },
+  "stop": {
+   "file": "stop.webp",
+   "w": 300,
+   "h": 300
+  },
+  "pintu": {
+   "file": "pintu.webp",
+   "w": 182,
+   "h": 300
+  },
+  "jam": {
+   "file": "jam.webp",
+   "w": 300,
+   "h": 299
+  },
+  "siku": {
+   "file": "siku.webp",
+   "w": 300,
+   "h": 300
+  },
+  "pizza": {
+   "file": "pizza.webp",
+   "w": 266,
+   "h": 300
+  },
+  "wajik": {
+   "file": "wajik.webp",
+   "w": 300,
+   "h": 191
+  }
+ }
+}

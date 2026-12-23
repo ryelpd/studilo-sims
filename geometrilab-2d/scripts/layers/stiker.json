@@ -1,0 +1,61 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  3
+ ],
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 300,
+ "prompt": "Premium children's picture-book illustration for an Indonesian grade-4 geometry app: refined soft gouache-like shading, natural rich colours, clean crisp silhouette. Every object is seen perfectly straight from the front with NO perspective, upright, centred, and fills about 80 percent of its cell. The geometric outline of every object is exact, with straight edges and correct angles. NO white sticker border, NO outline, NO drop shadow, NO hands. NO text, NO letters, NO numbers, NO logos. Twelve separate objects.",
+ "items": [
+  {
+   "id": "rambu",
+   "desc": "one blank warning road sign: an equilateral triangle with one corner up, red border, white inside, empty"
+  },
+  {
+   "id": "layang",
+   "desc": "one traditional kite (layang-layang): a kite quadrilateral, longer than wide, four coloured paper panels, short ribbon tail"
+  },
+  {
+   "id": "ketupat",
+   "desc": "one Indonesian ketupat rice cake woven from green coconut leaves, exact rhombus standing on one corner"
+  },
+  {
+   "id": "sarang",
+   "desc": "one single honeycomb cell cluster shaped as one regular hexagon frame filled with golden honey"
+  },
+  {
+   "id": "catur",
+   "desc": "one empty chess board, exact square, brown and cream squares"
+  },
+  {
+   "id": "atap",
+   "desc": "one red clay-tiled house roof seen flat from the front, exact isosceles trapezoid with short top side and long bottom side"
+  },
+  {
+   "id": "stop",
+   "desc": "one blank red road sign, exact regular octagon with a white border, empty"
+  },
+  {
+   "id": "pintu",
+   "desc": "one closed brown wooden door, exact tall rectangle, small round knob"
+  },
+  {
+   "id": "jam",
+   "desc": "one round wall clock without numbers, exact circle, two hands"
+  },
+  {
+   "id": "siku",
+   "desc": "one transparent orange plastic set square ruler, exact right triangle with one right angle at the lower left, no markings"
+  },
+  {
+   "id": "pizza",
+   "desc": "one slice of pizza, exact isosceles triangle with straight crust on top, pointed corner down"
+  },
+  {
+   "id": "wajik",
+   "desc": "one slice of layered green and white Indonesian cake (kue lapis) cut as an exact slanted parallelogram"
+  }
+ ]
+}

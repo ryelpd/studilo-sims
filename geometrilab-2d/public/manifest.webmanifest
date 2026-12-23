@@ -1,0 +1,16 @@
+{
+  "name": "GeometriLab 2D — Laboratorium Bangun Datar",
+  "short_name": "GeometriLab",
+  "description": "Simulasi Matematika SD Kelas IV: mengenali ciri, menyusun, dan mengurai bangun datar di meja lab.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#26477d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

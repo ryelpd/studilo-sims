@@ -1,0 +1,17 @@
+{
+ "sheet": true,
+ "grid": [
+  1,
+  1
+ ],
+ "aspect": "1:1",
+ "size": "1K",
+ "outWidth": 300,
+ "prompt": "Premium children's picture-book illustration for an Indonesian grade-4 geometry app: refined soft gouache-like shading, natural rich colours, clean crisp silhouette. Every object is seen perfectly straight from the front with NO perspective, upright, centred, and fills about 80 percent of its cell. The geometric outline of every object is exact, with straight edges and correct angles. NO white sticker border, NO outline, NO drop shadow, NO hands. NO text, NO letters, NO numbers, NO logos. One single object. It must be completely FLAT: only the front face is visible, no side face, no thickness, no depth.",
+ "items": [
+  {
+   "id": "penghapus",
+   "desc": "one classic slanted pencil eraser seen exactly from its side: a perfect flat parallelogram leaning to the right, left part soft pink, right part soft blue, straight edges"
+  }
+ ]
+}
