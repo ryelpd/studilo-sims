@@ -1,0 +1,66 @@
+{
+ "set": "situasi",
+ "sheet": true,
+ "items": {
+  "rem": {
+   "file": "rem.webp",
+   "w": 261,
+   "h": 300
+  },
+  "sepatu": {
+   "file": "sepatu.webp",
+   "w": 258,
+   "h": 300
+  },
+  "kulkas": {
+   "file": "kulkas.webp",
+   "w": 201,
+   "h": 300
+  },
+  "kompas": {
+   "file": "kompas.webp",
+   "w": 230,
+   "h": 300
+  },
+  "trampolin": {
+   "file": "trampolin.webp",
+   "w": 223,
+   "h": 300
+  },
+  "tulis": {
+   "file": "tulis.webp",
+   "w": 300,
+   "h": 259
+  },
+  "ban": {
+   "file": "ban.webp",
+   "w": 244,
+   "h": 300
+  },
+  "engsel": {
+   "file": "engsel.webp",
+   "w": 236,
+   "h": 300
+  },
+  "lemari": {
+   "file": "lemari.webp",
+   "w": 300,
+   "h": 288
+  },
+  "pecah": {
+   "file": "pecah.webp",
+   "w": 300,
+   "h": 226
+  },
+  "kartu": {
+   "file": "kartu.webp",
+   "w": 300,
+   "h": 230
+  },
+  "sol": {
+   "file": "sol.webp",
+   "w": 204,
+   "h": 300
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "sheet": true,
+ "grid": [
+  2,
+  1
+ ],
+ "aspect": "16:9",
+ "size": "2K",
+ "outWidth": 300,
+ "prompt": "Premium children's picture-book illustration for an Indonesian grade-4 science app: refined soft gouache-like shading, natural rich colours, clean crisp silhouette that stays readable when very small. Every object is compact, seen from the front or a slight three-quarter angle, centred, and fills about 82 percent of its cell. NO white sticker border, NO outline, NO drop shadow. NO text, NO letters, NO numbers, NO logos. Two separate objects. The shoes are completely plain without any stripe, swoosh, badge or brand mark.",
+ "items": [
+  {
+   "id": "sepatu",
+   "desc": "one plain sea-green canvas sneaker with white laces, tilted up so that the deep grooves of its white rubber sole are clearly seen, side panel empty and plain"
+  },
+  {
+   "id": "oli",
+   "desc": "one small yellow oil can with a long thin spout and one oil drop"
+  }
+ ]
+}

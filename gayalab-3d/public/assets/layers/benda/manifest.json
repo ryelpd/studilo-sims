@@ -1,0 +1,86 @@
+{
+ "set": "benda",
+ "sheet": true,
+ "items": {
+  "kotak": {
+   "file": "kotak.webp",
+   "w": 200,
+   "h": 177
+  },
+  "gerobak": {
+   "file": "gerobak.webp",
+   "w": 200,
+   "h": 187
+  },
+  "bola": {
+   "file": "bola.webp",
+   "w": 199,
+   "h": 200
+  },
+  "apel": {
+   "file": "apel.webp",
+   "w": 164,
+   "h": 200
+  },
+  "bulu": {
+   "file": "bulu.webp",
+   "w": 198,
+   "h": 200
+  },
+  "trampolin": {
+   "file": "trampolin.webp",
+   "w": 200,
+   "h": 127
+  },
+  "ketapel": {
+   "file": "ketapel.webp",
+   "w": 160,
+   "h": 200
+  },
+  "magnet": {
+   "file": "magnet.webp",
+   "w": 200,
+   "h": 146
+  },
+  "paku": {
+   "file": "paku.webp",
+   "w": 200,
+   "h": 197
+  },
+  "klip": {
+   "file": "klip.webp",
+   "w": 195,
+   "h": 200
+  },
+  "gunting": {
+   "file": "gunting.webp",
+   "w": 194,
+   "h": 200
+  },
+  "koin": {
+   "file": "koin.webp",
+   "w": 200,
+   "h": 175
+  },
+  "pensil": {
+   "file": "pensil.webp",
+   "w": 198,
+   "h": 200
+  },
+  "penghapus": {
+   "file": "penghapus.webp",
+   "w": 200,
+   "h": 141
+  },
+  "botol": {
+   "file": "botol.webp",
+   "w": 80,
+   "h": 200
+  },
+  "kertas": {
+   "file": "kertas.webp",
+   "w": 160,
+   "h": 200
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  3
+ ],
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 300,
+ "prompt": "Premium children's picture-book illustration for an Indonesian grade-4 science app: refined soft gouache-like shading, natural rich colours, clean crisp silhouette that stays readable when very small. Every object is compact, seen from the front or a slight three-quarter angle, centred, and fills about 82 percent of its cell. NO white sticker border, NO outline, NO drop shadow. NO text, NO letters, NO numbers, NO logos. Twelve separate small scenes, each a self-contained vignette without background.",
+ "items": [
+  {
+   "id": "rem",
+   "desc": "an Indonesian girl with helmet squeezing the brake of her green bicycle, side view"
+  },
+  {
+   "id": "sepatu",
+   "desc": "a sports shoe tilted up so that the deep grooves of its sole are clearly seen"
+  },
+  {
+   "id": "kulkas",
+   "desc": "a small mint-green refrigerator with its door slightly open"
+  },
+  {
+   "id": "kompas",
+   "desc": "a round brass compass with a red and blue needle"
+  },
+  {
+   "id": "trampolin",
+   "desc": "a cheerful Indonesian boy jumping on a small blue trampoline"
+  },
+  {
+   "id": "tulis",
+   "desc": "a child's hand writing with a yellow pencil on white paper with blue-grey shading"
+  },
+  {
+   "id": "ban",
+   "desc": "a worn-out smooth bicycle tyre with a crack, next to a small pile of black rubber dust"
+  },
+  {
+   "id": "engsel",
+   "desc": "a rusty metal door hinge on a piece of wooden door"
+  },
+  {
+   "id": "lemari",
+   "desc": "an Indonesian boy straining to push a big heavy wooden wardrobe"
+  },
+  {
+   "id": "pecah",
+   "desc": "a broken drinking glass with shards on the floor, fallen from above"
+  },
+  {
+   "id": "kartu",
+   "desc": "a blue bank card with a black magnetic stripe lying next to a red horseshoe magnet"
+  },
+  {
+   "id": "sol",
+   "desc": "an old flip-flop sandal with a thin worn-out sole, seen from below"
+  }
+ ]
+}
