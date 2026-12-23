@@ -1,0 +1,11 @@
+{
+ "set": "wadah-bus",
+ "sheet": true,
+ "items": {
+  "bus": {
+   "file": "bus.webp",
+   "w": 1280,
+   "h": 429
+  }
+ }
+}

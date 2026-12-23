@@ -1,0 +1,11 @@
+{
+ "set": "wadah-peti",
+ "sheet": true,
+ "items": {
+  "peti": {
+   "file": "peti.webp",
+   "w": 1280,
+   "h": 785
+  }
+ }
+}

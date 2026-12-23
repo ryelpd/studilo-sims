@@ -1,0 +1,77 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  4
+ ],
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 320,
+ "prompt": "Premium children's picture-book sticker illustration for an Indonesian grade-1 maths app: refined soft gouache-like shading, natural rich colours, gentle highlight from the upper left, clean silhouette, a slim even pure-white die-cut sticker border around each object, no dark outline. Sixteen separate isolated stickers in a 4 by 4 grid, all drawn by the same hand at the same level of detail, one centred in each cell with generous empty space around it. NO text, NO letters, NO numbers, NO logos, NO faces on objects.",
+ "items": [
+  {
+   "id": "apel_merah",
+   "desc": "one glossy red apple with a short stem and one green leaf, front view"
+  },
+  {
+   "id": "apel_hijau",
+   "desc": "one glossy green apple with a short stem and one leaf, same size and pose as the red apple"
+  },
+  {
+   "id": "stik_kayu",
+   "desc": "one single plain natural light-wood ice cream stick (popsicle craft stick), perfectly vertical, long and thin with rounded ends"
+  },
+  {
+   "id": "stik_biru",
+   "desc": "one single sky-blue painted wooden ice cream stick (popsicle craft stick), perfectly vertical, long and thin with rounded ends, same size as the plain one"
+  },
+  {
+   "id": "ikat_stik",
+   "desc": "a tidy bundle of ten plain natural light-wood ice cream sticks standing vertical, tied together around the middle with one green rubber band"
+  },
+  {
+   "id": "kue_stroberi",
+   "desc": "one small cupcake with pink strawberry cream swirl and a strawberry on top, front view"
+  },
+  {
+   "id": "kue_cokelat",
+   "desc": "one small cupcake with chocolate cream swirl and a chocolate chip on top, front view, same size and pose as the pink one"
+  },
+  {
+   "id": "kelereng_biru",
+   "desc": "one round glass marble with a blue swirl inside, shiny"
+  },
+  {
+   "id": "kelereng_kuning",
+   "desc": "one round glass marble with a yellow-orange swirl inside, shiny, same size as the blue one"
+  },
+  {
+   "id": "jeruk",
+   "desc": "one round orange fruit with a small green leaf, front view"
+  },
+  {
+   "id": "buku_merah",
+   "desc": "one closed red hardcover children's book standing upright, front cover seen straight on, blank cover with a simple cream star shape"
+  },
+  {
+   "id": "buku_biru",
+   "desc": "one closed blue hardcover children's book standing upright, front cover seen straight on, blank cover with a simple cream moon shape"
+  },
+  {
+   "id": "boneka",
+   "desc": "one small brown teddy bear toy sitting, front view (a teddy bear may have its simple face)"
+  },
+  {
+   "id": "mobil",
+   "desc": "one small green wooden toy car, side view"
+  },
+  {
+   "id": "keranjang",
+   "desc": "one empty wide shallow woven rattan basket without a tall handle, seen from the front slightly above, open top"
+  },
+  {
+   "id": "mangga",
+   "desc": "one ripe yellow-green mango fruit with a small stem and one leaf"
+  }
+ ]
+}

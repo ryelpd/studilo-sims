@@ -1,0 +1,17 @@
+{
+ "sheet": true,
+ "grid": [
+  1,
+  1
+ ],
+ "aspect": "16:9",
+ "size": "2K",
+ "outWidth": 1280,
+ "prompt": "Premium children's picture-book illustration of ONE single object, refined soft gouache look, natural rich colours, gentle light from the upper left, clean silhouette, no outline, perfectly straight-on orthographic front view with no perspective. NO text, NO letters, NO numbers, NO logos, NO people. ",
+ "items": [
+  {
+   "id": "rak",
+   "desc": "one wide low wooden classroom bookshelf seen exactly from the front, light oak wood: a sturdy rectangular frame around ONE single large plain flat empty cream-coloured rectangular back panel, short round feet, no shelves inside, no dividers, completely empty"
+  }
+ ]
+}

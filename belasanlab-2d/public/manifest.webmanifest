@@ -1,0 +1,16 @@
+{
+  "name": "BelasanLab 2D — Laboratorium Bilangan 11–20",
+  "short_name": "BelasanLab",
+  "description": "Simulasi Matematika SD Kelas I: membilang sampai 20, puluhan dan satuan, membandingkan dan mengurutkan, penjumlahan dan pengurangan, serta soal cerita sampai 20.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#26477d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

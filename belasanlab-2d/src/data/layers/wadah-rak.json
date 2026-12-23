@@ -1,0 +1,11 @@
+{
+ "set": "wadah-rak",
+ "sheet": true,
+ "items": {
+  "rak": {
+   "file": "rak.webp",
+   "w": 1280,
+   "h": 745
+  }
+ }
+}

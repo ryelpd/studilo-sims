@@ -1,0 +1,86 @@
+{
+ "set": "benda",
+ "sheet": true,
+ "items": {
+  "apel_merah": {
+   "file": "apel_merah.webp",
+   "w": 270,
+   "h": 320
+  },
+  "apel_hijau": {
+   "file": "apel_hijau.webp",
+   "w": 271,
+   "h": 320
+  },
+  "stik_kayu": {
+   "file": "stik_kayu.webp",
+   "w": 82,
+   "h": 320
+  },
+  "stik_biru": {
+   "file": "stik_biru.webp",
+   "w": 82,
+   "h": 320
+  },
+  "ikat_stik": {
+   "file": "ikat_stik.webp",
+   "w": 187,
+   "h": 320
+  },
+  "kue_stroberi": {
+   "file": "kue_stroberi.webp",
+   "w": 251,
+   "h": 320
+  },
+  "kue_cokelat": {
+   "file": "kue_cokelat.webp",
+   "w": 253,
+   "h": 320
+  },
+  "kelereng_biru": {
+   "file": "kelereng_biru.webp",
+   "w": 318,
+   "h": 318
+  },
+  "kelereng_kuning": {
+   "file": "kelereng_kuning.webp",
+   "w": 318,
+   "h": 318
+  },
+  "jeruk": {
+   "file": "jeruk.webp",
+   "w": 278,
+   "h": 320
+  },
+  "buku_merah": {
+   "file": "buku_merah.webp",
+   "w": 259,
+   "h": 320
+  },
+  "buku_biru": {
+   "file": "buku_biru.webp",
+   "w": 259,
+   "h": 320
+  },
+  "boneka": {
+   "file": "boneka.webp",
+   "w": 256,
+   "h": 320
+  },
+  "mobil": {
+   "file": "mobil.webp",
+   "w": 320,
+   "h": 207
+  },
+  "keranjang": {
+   "file": "keranjang.webp",
+   "w": 320,
+   "h": 220
+  },
+  "mangga": {
+   "file": "mangga.webp",
+   "w": 313,
+   "h": 320
+  }
+ }
+}

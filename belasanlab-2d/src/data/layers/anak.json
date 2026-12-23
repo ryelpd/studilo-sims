@@ -1,0 +1,36 @@
+{
+ "set": "anak",
+ "sheet": true,
+ "items": {
+  "anak_1": {
+   "file": "anak_1.webp",
+   "w": 182,
+   "h": 420
+  },
+  "anak_2": {
+   "file": "anak_2.webp",
+   "w": 231,
+   "h": 420
+  },
+  "anak_3": {
+   "file": "anak_3.webp",
+   "w": 186,
+   "h": 420
+  },
+  "anak_4": {
+   "file": "anak_4.webp",
+   "w": 183,
+   "h": 420
+  },
+  "anak_5": {
+   "file": "anak_5.webp",
+   "w": 187,
+   "h": 420
+  },
+  "anak_6": {
+   "file": "anak_6.webp",
+   "w": 184,
+   "h": 420
+  }
+ }
+}

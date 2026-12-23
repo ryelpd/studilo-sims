@@ -1,0 +1,38 @@
+{
+ "sheet": true,
+ "grid": [
+  3,
+  2
+ ],
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 420,
+ "refs": [],
+ "prompt": "Premium children's picture-book sticker illustration for an Indonesian grade-1 maths app: refined soft gouache-like shading, natural rich colours, gentle light from the upper left, clean silhouette, a slim even pure-white die-cut sticker border around each figure, no dark outline. Six different cheerful Indonesian first-grade school children (about 6 to 7 years old) in white shirts and red school uniform bottoms, each standing upright facing the viewer, full body, arms relaxed close to the body, same height, same scale, same head size. NO text, NO letters, NO numbers, NO logos.",
+ "items": [
+  {
+   "id": "anak_1",
+   "desc": "a boy with short black hair and a small backpack"
+  },
+  {
+   "id": "anak_2",
+   "desc": "a girl with two black pigtails and yellow hair ties"
+  },
+  {
+   "id": "anak_3",
+   "desc": "a girl wearing a white hijab"
+  },
+  {
+   "id": "anak_4",
+   "desc": "a boy with curly hair and dark brown skin"
+  },
+  {
+   "id": "anak_5",
+   "desc": "a girl with a black bob haircut and a blue hair clip"
+  },
+  {
+   "id": "anak_6",
+   "desc": "a boy with round glasses and neat black hair"
+  }
+ ]
+}

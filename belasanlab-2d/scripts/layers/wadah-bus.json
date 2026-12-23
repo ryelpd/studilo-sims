@@ -1,0 +1,17 @@
+{
+ "sheet": true,
+ "grid": [
+  1,
+  1
+ ],
+ "aspect": "16:9",
+ "size": "2K",
+ "outWidth": 1280,
+ "prompt": "Premium children's picture-book illustration of ONE single object, refined soft gouache look, natural rich colours, gentle light from the upper left, clean silhouette, no outline, perfectly straight-on orthographic front view with no perspective. NO text, NO letters, NO numbers, NO logos, NO people. ",
+ "items": [
+  {
+   "id": "bus",
+   "desc": "one long friendly yellow school bus seen exactly from the side, facing right, filling almost the full width. IMPORTANT: the bus has NO passenger windows: the entire upper body side from the rear to the driver's cab is ONE single large plain flat empty yellow rectangular panel (tall, about 55 percent of the bus height). Only the driver's cab at the far right has a windscreen and a door. Two dark wheels at the bottom, a thin darker stripe low on the body, a round headlight"
+  }
+ ]
+}
