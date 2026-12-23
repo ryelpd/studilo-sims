@@ -1,0 +1,16 @@
+{
+  "name": "RumahCeria 2D–3D — Tempat Tinggalku",
+  "short_name": "RumahCeria",
+  "description": "Simulasi SD Kelas I: membedakan rumah sehat dan tidak sehat, merawat rumah dan halaman, mengenal letak rumah, dan menggambar denah lingkungan.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#26477d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
