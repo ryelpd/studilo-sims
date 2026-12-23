@@ -1,0 +1,66 @@
+{
+ "set": "benda",
+ "sheet": true,
+ "items": {
+  "buku_tulis": {
+   "file": "buku_tulis.webp",
+   "w": 894,
+   "h": 346
+  },
+  "krayon": {
+   "file": "krayon.webp",
+   "w": 893,
+   "h": 139
+  },
+  "meja_mini": {
+   "file": "meja_mini.webp",
+   "w": 848,
+   "h": 254
+  },
+  "penggaris": {
+   "file": "penggaris.webp",
+   "w": 849,
+   "h": 135
+  },
+  "penghapus": {
+   "file": "penghapus.webp",
+   "w": 591,
+   "h": 160
+  },
+  "pensil": {
+   "file": "pensil.webp",
+   "w": 843,
+   "h": 64
+  },
+  "pita_biru": {
+   "file": "pita_biru.webp",
+   "w": 841,
+   "h": 95
+  },
+  "pita_merah": {
+   "file": "pita_merah.webp",
+   "w": 841,
+   "h": 95
+  },
+  "ranting": {
+   "file": "ranting.webp",
+   "w": 833,
+   "h": 163
+  },
+  "sendok": {
+   "file": "sendok.webp",
+   "w": 847,
+   "h": 177
+  },
+  "sikat_gigi": {
+   "file": "sikat_gigi.webp",
+   "w": 844,
+   "h": 106
+  },
+  "spidol": {
+   "file": "spidol.webp",
+   "w": 847,
+   "h": 109
+  }
+ }
+}

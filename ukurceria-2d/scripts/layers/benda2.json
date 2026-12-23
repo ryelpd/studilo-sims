@@ -1,0 +1,21 @@
+{
+ "sheet": true,
+ "grid": [
+  1,
+  2
+ ],
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 900,
+ "prompt": "Premium children's picture-book illustration for an Indonesian grade-1 maths app: refined soft gouache-like shading, natural rich colours, gentle light from the upper left, clean crisp silhouette. Every object lies perfectly HORIZONTAL (exactly 0 degrees, not tilted at all), seen exactly from the side / straight above with no perspective, its left end and right end clean and clearly visible. NO white sticker border, NO outline, NO shadow. NO text, NO letters, NO numbers, NO logos, NO faces. Twelve separate objects, each long and spanning about 85 percent of the width of its cell.",
+ "items": [
+  {
+   "id": "krayon",
+   "desc": "one plain orange wax crayon with a simple smooth paler-orange paper sleeve without any pattern, stripes or marks, blunt cone tip at the right, about six times as long as thick"
+  },
+  {
+   "id": "buku_tulis",
+   "desc": "one closed blue exercise book in wide landscape format, scanned perfectly flat from directly above like on a flatbed scanner: an exact rectangle with four right angles and parallel edges, two and a half times as wide as tall, darker blue spine strip along the left edge, one blank cream label in the middle. Absolutely NO perspective, NO trapezoid"
+  }
+ ]
+}

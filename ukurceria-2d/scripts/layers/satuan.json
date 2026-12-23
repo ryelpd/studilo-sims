@@ -1,0 +1,29 @@
+{
+ "sheet": true,
+ "grid": [
+  2,
+  2
+ ],
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 520,
+ "prompt": "Premium children's picture-book illustration for an Indonesian grade-1 maths app: refined soft gouache-like shading, natural rich colours, gentle light from the upper left, clean crisp silhouette. Every object lies perfectly HORIZONTAL (exactly 0 degrees, not tilted at all), seen exactly from the side / straight above with no perspective, its left end and right end clean and clearly visible. NO white sticker border, NO outline, NO shadow. NO text, NO letters, NO numbers, NO logos, NO faces. Four separate objects.",
+ "items": [
+  {
+   "id": "klip",
+   "desc": "one silver metal paper clip lying horizontally, rounded loops at both ends"
+  },
+  {
+   "id": "penghapus_mini",
+   "desc": "one small white-and-green rectangular rubber eraser, two and a half times as long as thick"
+  },
+  {
+   "id": "stik",
+   "desc": "one plain natural light-wood ice cream stick (popsicle craft stick) lying horizontally, long and thin with rounded ends"
+  },
+  {
+   "id": "jengkal",
+   "desc": "one child's right hand seen from above, palm down, making a hand span (jengkal): the thumb stretched fully out to the LEFT and the little finger stretched fully out to the RIGHT on one horizontal line, the middle fingers pointing up, short white sleeve cuff at the bottom, natural light brown skin, the whole hand about twice as wide as tall"
+  }
+ ]
+}

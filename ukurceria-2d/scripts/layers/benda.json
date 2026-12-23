@@ -1,0 +1,57 @@
+{
+ "sheet": true,
+ "grid": [
+  2,
+  6
+ ],
+ "aspect": "1:1",
+ "size": "2K",
+ "outWidth": 900,
+ "prompt": "Premium children's picture-book illustration for an Indonesian grade-1 maths app: refined soft gouache-like shading, natural rich colours, gentle light from the upper left, clean crisp silhouette. Every object lies perfectly HORIZONTAL (exactly 0 degrees, not tilted at all), seen exactly from the side / straight above with no perspective, its left end and right end clean and clearly visible. NO white sticker border, NO outline, NO shadow. NO text, NO letters, NO numbers, NO logos, NO faces. Twelve separate objects, each long and spanning about 85 percent of the width of its cell.",
+ "items": [
+  {
+   "id": "pensil",
+   "desc": "one yellow hexagonal wooden pencil, sharpened tip at the right end, pink eraser at the left end, long and thin"
+  },
+  {
+   "id": "krayon",
+   "desc": "one orange wax crayon with a paper sleeve, blunt cone tip at the right, about six times as long as thick"
+  },
+  {
+   "id": "penghapus",
+   "desc": "one rectangular pink-and-blue rubber eraser, about two and a half times as long as thick"
+  },
+  {
+   "id": "sendok",
+   "desc": "one shiny metal tablespoon, handle end at the left, bowl at the right, seen from above"
+  },
+  {
+   "id": "sikat_gigi",
+   "desc": "one turquoise children's toothbrush seen from the side, handle at the left, white bristles pointing up at the right end"
+  },
+  {
+   "id": "penggaris",
+   "desc": "one plain light wooden ruler, a long flat rectangle with evenly spaced small tick marks along the top edge and no numbers, very long and thin"
+  },
+  {
+   "id": "pita_merah",
+   "desc": "one straight flat strip of red satin ribbon, perfectly straight, both ends cut straight, very long and thin"
+  },
+  {
+   "id": "spidol",
+   "desc": "one green felt-tip marker pen with its cap on, about eight times as long as thick"
+  },
+  {
+   "id": "ranting",
+   "desc": "one straight slim natural brown twig with one small green leaf near the middle, very long and thin"
+  },
+  {
+   "id": "buku_tulis",
+   "desc": "one closed blue landscape-format exercise book seen from straight above, a wide rectangle two and a half times as wide as tall, with a blank cream label"
+  },
+  {
+   "id": "meja_mini",
+   "desc": "one very long low light-wood children's table seen exactly from the front, long flat tabletop and four short legs, four times as wide as tall"
+  }
+ ]
+}

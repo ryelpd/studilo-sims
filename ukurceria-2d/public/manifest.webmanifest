@@ -1,0 +1,16 @@
+{
+  "name": "UkurCeria 2D — Laboratorium Panjang & Satuan Tak Baku",
+  "short_name": "UkurCeria",
+  "description": "Simulasi Matematika SD Kelas I: membandingkan dan mengurutkan panjang benda, mengukur dengan satuan tak baku, serta menebak panjang.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#26477d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

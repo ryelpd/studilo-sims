@@ -1,0 +1,26 @@
+{
+ "set": "satuan",
+ "sheet": true,
+ "items": {
+  "jengkal": {
+   "file": "jengkal.webp",
+   "w": 513,
+   "h": 272
+  },
+  "klip": {
+   "file": "klip.webp",
+   "w": 512,
+   "h": 142
+  },
+  "penghapus_mini": {
+   "file": "penghapus_mini.webp",
+   "w": 508,
+   "h": 227
+  },
+  "stik": {
+   "file": "stik.webp",
+   "w": 512,
+   "h": 68
+  }
+ }
+}
