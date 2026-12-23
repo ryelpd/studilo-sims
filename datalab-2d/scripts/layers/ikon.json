@@ -1,0 +1,61 @@
+{
+ "sheet": true,
+ "grid": [
+  4,
+  3
+ ],
+ "aspect": "4:3",
+ "size": "2K",
+ "outWidth": 220,
+ "prompt": "Premium children's picture-book illustration for an Indonesian grade-4 maths app: refined soft gouache-like shading, natural rich colours, clean crisp silhouette that stays readable when very small. Every object is compact, seen straight from the front, upright, centred, and fills about 82 percent of its cell. NO white sticker border, NO outline, NO drop shadow, NO hands, NO people. NO text, NO letters, NO numbers, NO logos. Twelve separate objects.",
+ "items": [
+  {
+   "id": "bola",
+   "desc": "one classic black and white football"
+  },
+  {
+   "id": "raket",
+   "desc": "one red badminton racket crossed with one white feather shuttlecock, compact"
+  },
+  {
+   "id": "renang",
+   "desc": "one pair of blue swimming goggles above one small blue water wave"
+  },
+  {
+   "id": "basket",
+   "desc": "one orange basketball with dark seams"
+  },
+  {
+   "id": "sepeda",
+   "desc": "one small green bicycle seen exactly from the side"
+  },
+  {
+   "id": "sepatu",
+   "desc": "one blue children's sneaker with white sole, seen from the side"
+  },
+  {
+   "id": "bintang",
+   "desc": "one plump golden yellow five-pointed star"
+  },
+  {
+   "id": "hati",
+   "desc": "one plump red heart"
+  },
+  {
+   "id": "daun",
+   "desc": "one single fresh green leaf"
+  },
+  {
+   "id": "awan",
+   "desc": "one fluffy light-blue cloud"
+  },
+  {
+   "id": "matahari",
+   "desc": "one friendly orange sun with short rounded rays, no face"
+  },
+  {
+   "id": "bunga",
+   "desc": "one purple flower with five round petals and yellow centre"
+  }
+ ]
+}

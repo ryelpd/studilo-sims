@@ -1,0 +1,16 @@
+{
+  "name": "DataLab 2D — Laboratorium Pengolahan Data",
+  "short_name": "DataLab",
+  "description": "Simulasi Matematika SD Kelas IV: menyajikan dan menganalisis data dalam tabel, piktogram, dan diagram batang.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#26477d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

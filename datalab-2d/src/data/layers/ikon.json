@@ -1,0 +1,66 @@
+{
+ "set": "ikon",
+ "sheet": true,
+ "items": {
+  "bola": {
+   "file": "bola.webp",
+   "w": 220,
+   "h": 220
+  },
+  "raket": {
+   "file": "raket.webp",
+   "w": 202,
+   "h": 220
+  },
+  "renang": {
+   "file": "renang.webp",
+   "w": 220,
+   "h": 153
+  },
+  "basket": {
+   "file": "basket.webp",
+   "w": 220,
+   "h": 219
+  },
+  "sepeda": {
+   "file": "sepeda.webp",
+   "w": 220,
+   "h": 159
+  },
+  "sepatu": {
+   "file": "sepatu.webp",
+   "w": 220,
+   "h": 135
+  },
+  "bintang": {
+   "file": "bintang.webp",
+   "w": 220,
+   "h": 212
+  },
+  "hati": {
+   "file": "hati.webp",
+   "w": 220,
+   "h": 193
+  },
+  "daun": {
+   "file": "daun.webp",
+   "w": 187,
+   "h": 220
+  },
+  "awan": {
+   "file": "awan.webp",
+   "w": 220,
+   "h": 144
+  },
+  "matahari": {
+   "file": "matahari.webp",
+   "w": 220,
+   "h": 220
+  },
+  "bunga": {
+   "file": "bunga.webp",
+   "w": 220,
+   "h": 212
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "set": "ikon3",
+ "sheet": true,
+ "items": {
+  "matahari": {
+   "file": "matahari.webp",
+   "w": 220,
+   "h": 220
+  },
+  "pelangi": {
+   "file": "pelangi.webp",
+   "w": 220,
+   "h": 136
+  }
+ }
+}

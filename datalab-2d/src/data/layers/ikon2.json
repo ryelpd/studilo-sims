@@ -1,0 +1,56 @@
+{
+ "set": "ikon2",
+ "sheet": true,
+ "items": {
+  "rakyat": {
+   "file": "rakyat.webp",
+   "w": 162,
+   "h": 220
+  },
+  "sains": {
+   "file": "sains.webp",
+   "w": 162,
+   "h": 220
+  },
+  "komik": {
+   "file": "komik.webp",
+   "w": 162,
+   "h": 220
+  },
+  "ensiklopedia": {
+   "file": "ensiklopedia.webp",
+   "w": 187,
+   "h": 220
+  },
+  "majalah": {
+   "file": "majalah.webp",
+   "w": 162,
+   "h": 220
+  },
+  "tomat": {
+   "file": "tomat.webp",
+   "w": 215,
+   "h": 220
+  },
+  "cabai": {
+   "file": "cabai.webp",
+   "w": 211,
+   "h": 220
+  },
+  "bayam": {
+   "file": "bayam.webp",
+   "w": 204,
+   "h": 220
+  },
+  "terong": {
+   "file": "terong.webp",
+   "w": 164,
+   "h": 220
+  },
+  "wortel": {
+   "file": "wortel.webp",
+   "w": 170,
+   "h": 220
+  }
+ }
+}
