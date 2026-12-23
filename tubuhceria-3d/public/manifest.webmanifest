@@ -1,0 +1,16 @@
+{
+  "name": "TubuhCeria 2D–3D — Tubuhku",
+  "short_name": "TubuhCeria",
+  "description": "Simulasi SD Kelas I: mengenal dua belas bagian tubuh dan kegunaannya, bergerak bersama irama, lalu membuat poster tubuhku.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d8d5d0",
+  "theme_color": "#26477d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
